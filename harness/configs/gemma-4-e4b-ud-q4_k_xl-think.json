@@ -1,0 +1,23 @@
+{
+  "id": "gemma-4-e4b-ud-q4_k_xl-think",
+  "family": "gemma",
+  "source": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+    "file": "gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+    "sha256": "3cf61de12daa015ee0f7b68e7b7c541405bf220e1e942bad8b47cab827d7df80",
+    "bytes": 5126306944
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  },
+  "notes": "Same file as gemma-4-e4b-ud-q4_k_xl with thinking on. Thinking time counts toward time to first token.",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

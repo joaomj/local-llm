@@ -1,0 +1,15 @@
+{
+  "id": "gemma-4-12b-qat",
+  "family": "gemma",
+  "source": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf",
+  "gguf": {
+    "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf",
+    "file": "gemma-4-12b-it-qat-q4_0.gguf",
+    "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+    "bytes": 6975879296
+  },
+  "sampling": {"temperature": 1.0, "top_p": 0.95, "top_k": 64},
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "chat_template_kwargs": {"enable_thinking": false},
+  "notes": "Google's quantization-aware-trained Q4_0. Thinking off for chat latency."
+}

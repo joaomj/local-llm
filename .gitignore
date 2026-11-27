@@ -26,7 +26,11 @@ __pycache__/
 *.jsonl
 !benchmarks/reference/lfm-qad-published.json
 !benchmarks/mt-bench/question.jsonl
-/results/
+!harness/**/*.json
+!harness/**/*.jsonl
+!results/**
+/results/.lock
+/logs/
 /.benchmark/
 
 # Local planning artifacts

@@ -1,0 +1,23 @@
+{
+  "id": "lfm3-1.7b-qad-q4_0-think",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-QAD-Q4_0.gguf",
+    "file": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "bytes": 1049615680
+  },
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.1
+  },
+  "sampling_source": "LiquidAI LFM3-1.7B-GGUF model card: temperature 0.1, top_k 50, repeat penalty 1.1",
+  "notes": "Liquid's quantization-aware distilled Q4_0. Thinking on, as Liquid recommends; thinking time counts toward time to first token. 1.73B dense.",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048,
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  }
+}

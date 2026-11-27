@@ -1,0 +1,20 @@
+{
+  "id": "lfm2.5-8b-a1b-ud-iq2_m",
+  "family": "lfm",
+  "source": "https://huggingface.co/unsloth/LFM2.5-8B-A1B-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/unsloth/LFM2.5-8B-A1B-GGUF/resolve/main/LFM2.5-8B-A1B-UD-IQ2_M.gguf",
+    "file": "LFM2.5-8B-A1B-UD-IQ2_M.gguf",
+    "sha256": "463670a7140a5d9e2a05f05afce1cd55e81ec764bbfd26e80287727d3e48645f",
+    "bytes": 2754588256
+  },
+  "sampling": {
+    "temperature": 0.2,
+    "top_k": 80,
+    "repeat_penalty": 1.05
+  },
+  "sampling_source": "LiquidAI model card, Generation parameters: temperature 0.2, top_k 80, repetition_penalty 1.05",
+  "notes": "Reasoning model with no thinking switch. Thinking time counts toward time to first token. 8.3B total, 1.5B active.",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

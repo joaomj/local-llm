@@ -1,0 +1,6 @@
+- people/jordan.md: Jordan, Alex's partner: work schedule, preferences, important dates.
+- people/mia.md: Mia, Alex's younger sister in Denver.
+- health.md: Running, knee issues, allergies, doctors.
+- work.md: Job, team, current projects, manager.
+- money.md: Savings goals, budget, investments.
+- travel.md: Past trips and plans.
