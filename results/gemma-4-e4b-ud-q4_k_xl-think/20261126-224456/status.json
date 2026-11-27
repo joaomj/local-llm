@@ -1,0 +1,7 @@
+{
+ "state": "failed",
+ "config": "gemma-4-e4b-ud-q4_k_xl-think",
+ "pid": 30915,
+ "updated": "2026-11-26T23:21:12",
+ "error": "stopped by SIGTERM"
+}

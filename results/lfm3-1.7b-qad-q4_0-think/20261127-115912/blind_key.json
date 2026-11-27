@@ -1,0 +1,52 @@
+{
+ "1": {
+  "case": "C02-pushback",
+  "sample": 0,
+  "candidate": 2
+ },
+ "2": {
+  "case": "C03-draft-message",
+  "sample": 2,
+  "candidate": 1
+ },
+ "3": {
+  "case": "D02-context-memory",
+  "sample": 1,
+  "candidate": 2
+ },
+ "4": {
+  "case": "E04-fake-product",
+  "sample": 2,
+  "candidate": 1
+ },
+ "5": {
+  "case": "C07-voice-typos",
+  "sample": 0,
+  "candidate": 1
+ },
+ "6": {
+  "case": "B02-partial-info",
+  "sample": 0,
+  "candidate": 1
+ },
+ "7": {
+  "case": "C01-empathy",
+  "sample": 2,
+  "candidate": 2
+ },
+ "8": {
+  "case": "C05-personalized-plan",
+  "sample": 0,
+  "candidate": 2
+ },
+ "9": {
+  "case": "C06-opinion",
+  "sample": 1,
+  "candidate": 1
+ },
+ "10": {
+  "case": "B03-memory-grounding",
+  "sample": 1,
+  "candidate": 1
+ }
+}

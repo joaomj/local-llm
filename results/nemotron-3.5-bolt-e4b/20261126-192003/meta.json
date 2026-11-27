@@ -1,0 +1,159 @@
+{
+ "config": {
+  "id": "nemotron-3.5-bolt-e4b",
+  "family": "nemotron",
+  "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+  "gguf": {
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/resolve/main/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+   "file": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+   "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+   "bytes": 6180446208
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95
+  },
+  "sampling_source": "Model card, Recommended Sampling: temperature 1.0, top_p 0.95 in both thinking modes",
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "notes": "Thinking off for chat latency; conversational_mode left at the template default."
+ },
+ "runtime": {
+  "llama_cpp_build": "b12785",
+  "llama_server": "~/llm-eval/bin/b12785/llama-b12785/llama-server",
+  "models_dir": "~/llm-eval/models",
+  "results_dir": "~/llm-eval/results",
+  "port": 8090,
+  "server_args": [
+   "-ngl",
+   "99",
+   "-c",
+   "32768",
+   "-np",
+   "1",
+   "-fa",
+   "on",
+   "--cache-ram",
+   "0",
+   "--jinja",
+   "--no-webui"
+  ],
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 300,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 60,
+   "abort_free_pct": 8,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v1",
+ "samples": 3,
+ "only": "",
+ "start_free_pct": 83,
+ "start_swap_mb": 0,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "version: 1.1.0-dev (build 12785, commit 55d482814)",
+ "props": {
+  "default_generation_settings": {
+   "params": {
+    "seed": 4294967295,
+    "temperature": 1.0,
+    "dynatemp_range": 0.0,
+    "dynatemp_exponent": 1.0,
+    "top_k": 64,
+    "top_p": 0.949999988079071,
+    "min_p": 0.05000000074505806,
+    "top_n_sigma": -1.0,
+    "xtc_probability": 0.0,
+    "xtc_threshold": 0.10000000149011612,
+    "typical_p": 1.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "dry_multiplier": 0.0,
+    "dry_base": 1.75,
+    "dry_allowed_length": 2,
+    "dry_penalty_last_n": 64,
+    "mirostat": 0,
+    "mirostat_tau": 5.0,
+    "mirostat_eta": 0.10000000149011612,
+    "adaptive_target": -1.0,
+    "adaptive_decay": 0.8999999761581421,
+    "max_tokens": -1,
+    "n_predict": -1,
+    "n_keep": 0,
+    "n_discard": 0,
+    "ignore_eos": false,
+    "stream": false,
+    "n_probs": 0,
+    "min_keep": 0,
+    "chat_format": "Content-only",
+    "reasoning_format": "none",
+    "reasoning_in_content": false,
+    "generation_prompt": "",
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "speculative.types": "none",
+    "timings_per_token": false,
+    "post_sampling_probs": false,
+    "backend_sampling": false,
+    "lora": []
+   },
+   "n_ctx": 32768
+  },
+  "total_slots": 1,
+  "model_alias": "/Users/joao/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "model_ftype": "Q4_K - Medium",
+  "model_path": "/Users/joao/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "modalities": {
+   "vision": false,
+   "video": false,
+   "audio": false
+  },
+  "media_marker": "<__media_ZDc3u7AJCNspqeKrRW8L6WzSk2Ye3VNI__>",
+  "endpoint_slots": true,
+  "endpoint_props": false,
+  "endpoint_metrics": false,
+  "ui": false,
+  "ui_settings": {},
+  "chat_template_caps": {
+   "supports_object_arguments": true,
+   "supports_parallel_tool_calls": true,
+   "supports_preserve_reasoning": false,
+   "supports_reasoning_effort": false,
+   "supports_string_content": true,
+   "supports_system_role": true,
+   "supports_tool_calls": true,
+   "supports_tools": true,
+   "supports_typed_content": true,
+   "reasoning_effort_levels": [],
+   "reasoning_effort_rejected": []
+  },
+  "bos_token": "<bos>",
+  "eos_token": "<eos>",
+  "build_info": "b12785-55d482814",
+  "is_sleeping": false,
+  "cors_proxy_enabled": false,
+  "ui_agent": false
+ }
+}

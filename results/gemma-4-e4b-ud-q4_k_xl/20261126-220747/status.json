@@ -1,0 +1,50 @@
+{
+ "state": "done",
+ "config": "gemma-4-e4b-ud-q4_k_xl",
+ "pid": 24170,
+ "updated": "2026-11-26T22:16:15",
+ "speed": {
+  "after_search": {
+   "prompt_n": 1681,
+   "ttft_s": 3.15,
+   "total_s": 3.8,
+   "prompt_per_s": 533.545439598911,
+   "predicted_per_s": 26.02651642732478
+  },
+  "cold": {
+   "prompt_n": 1507,
+   "ttft_s": 2.76,
+   "total_s": 3.93,
+   "prompt_per_s": 545.849748970691,
+   "predicted_per_s": 26.45827785629912
+  },
+  "long_cold": {
+   "prompt_n": 21583,
+   "ttft_s": 47.48,
+   "total_s": 49.28,
+   "prompt_per_s": 454.5717240591463,
+   "predicted_per_s": 21.824262088123014
+  },
+  "long_warm": {
+   "prompt_n": 58,
+   "ttft_s": 0.29,
+   "total_s": 0.97,
+   "prompt_per_s": 202.6229187482096,
+   "predicted_per_s": 22.049258042466874
+  },
+  "warm": {
+   "prompt_n": 48,
+   "ttft_s": 0.21,
+   "total_s": 2.28,
+   "prompt_per_s": 225.71665036490856,
+   "predicted_per_s": 26.610362365399947
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 6086,
+  "min_free_pct": 59,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 458
+ }
+}

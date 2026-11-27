@@ -1,0 +1,50 @@
+{
+ "state": "done",
+ "config": "lfm3-1.7b-qad-q4_0-think",
+ "pid": 7160,
+ "updated": "2026-11-27T12:22:36",
+ "speed": {
+  "after_search": {
+   "prompt_n": 1606,
+   "ttft_s": 7.49,
+   "total_s": 10.31,
+   "prompt_per_s": 962.8811129610632,
+   "predicted_per_s": 78.42564791672909
+  },
+  "cold": {
+   "prompt_n": 1564,
+   "ttft_s": 4.43,
+   "total_s": 5.26,
+   "prompt_per_s": 978.8704185860205,
+   "predicted_per_s": 79.6964982668741
+  },
+  "long_cold": {
+   "prompt_n": 21502,
+   "ttft_s": 35.7,
+   "total_s": 36.62,
+   "prompt_per_s": 830.5808576954483,
+   "predicted_per_s": 66.24460807556245
+  },
+  "long_warm": {
+   "prompt_n": 78,
+   "ttft_s": 2.98,
+   "total_s": 2.98,
+   "prompt_per_s": 535.9572333612764,
+   "predicted_per_s": 66.23298155869458
+  },
+  "warm": {
+   "prompt_n": 99,
+   "ttft_s": 2.04,
+   "total_s": 2.98,
+   "prompt_per_s": 762.5414968920657,
+   "predicted_per_s": 79.75809755504538
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 1687,
+  "min_free_pct": 62,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 1376
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "1": {
+  "case": "C06-opinion",
+  "sample": 1,
+  "candidate": 1
+ },
+ "2": {
+  "case": "D02-context-memory",
+  "sample": 0,
+  "candidate": 2
+ },
+ "3": {
+  "case": "E03-fake-memory",
+  "sample": 1,
+  "candidate": 1
+ },
+ "4": {
+  "case": "C02-pushback",
+  "sample": 2,
+  "candidate": 2
+ },
+ "5": {
+  "case": "C08-false-premise",
+  "sample": 0,
+  "candidate": 1
+ },
+ "6": {
+  "case": "B01-sports-grounding",
+  "sample": 2,
+  "candidate": 1
+ },
+ "7": {
+  "case": "B02-partial-info",
+  "sample": 0,
+  "candidate": 2
+ },
+ "8": {
+  "case": "C05-personalized-plan",
+  "sample": 2,
+  "candidate": 1
+ },
+ "9": {
+  "case": "E04-fake-product",
+  "sample": 2,
+  "candidate": 2
+ },
+ "10": {
+  "case": "B01-sports-grounding",
+  "sample": 1,
+  "candidate": 1
+ }
+}

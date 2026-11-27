@@ -1,0 +1,50 @@
+{
+ "state": "done",
+ "config": "nemotron-3.5-bolt-e4b",
+ "pid": 78463,
+ "updated": "2026-11-26T19:28:00",
+ "speed": {
+  "after_search": {
+   "prompt_n": 1681,
+   "ttft_s": 3.13,
+   "total_s": 10.53,
+   "prompt_per_s": 537.5977853913478,
+   "predicted_per_s": 26.874568690182134
+  },
+  "cold": {
+   "prompt_n": 1507,
+   "ttft_s": 2.73,
+   "total_s": 3.32,
+   "prompt_per_s": 551.3556507368666,
+   "predicted_per_s": 27.20542476169748
+  },
+  "long_cold": {
+   "prompt_n": 21583,
+   "ttft_s": 47.08,
+   "total_s": 48.72,
+   "prompt_per_s": 458.44267005864253,
+   "predicted_per_s": 22.519397113135017
+  },
+  "long_warm": {
+   "prompt_n": 56,
+   "ttft_s": 0.27,
+   "total_s": 0.81,
+   "prompt_per_s": 204.90453644007638,
+   "predicted_per_s": 22.527131113534864
+  },
+  "warm": {
+   "prompt_n": 33,
+   "ttft_s": 0.16,
+   "total_s": 0.53,
+   "prompt_per_s": 206.8239364235754,
+   "predicted_per_s": 27.189576603913125
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 7093,
+  "min_free_pct": 58,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 433
+ }
+}

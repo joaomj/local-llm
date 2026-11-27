@@ -1,0 +1,14 @@
+{
+ "state": "failed",
+ "config": "gemma-4-12b-qat",
+ "pid": 84242,
+ "updated": "2026-11-26T20:14:04",
+ "error": "watchdog stopped the server: swap grew 1229 MB > 1024 MB",
+ "memory": {
+  "peak_rss_mb": 8880,
+  "min_free_pct": 15,
+  "swap_growth_mb": 1229,
+  "max_pressure_level": 2,
+  "samples": 35
+ }
+}
