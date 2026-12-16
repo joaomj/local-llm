@@ -3,7 +3,7 @@
 Runs on the Mac, detached (see run.sh). One run at a time (lock file). Rerunning with
 --run-dir resumes: finished (case, sample) pairs are skipped.
 
-    python3 -m lleval.collect --config configs/<id>.json [--run-dir DIR] [--only A01-weather,...] [--samples N] [--skip-speed]
+    python3 -m lleval.collect --config configs/<id>.json [--run-dir DIR] [--only W01-weather,...] [--samples N] [--skip-speed]
 """
 import argparse
 import fcntl
@@ -180,7 +180,7 @@ def run_cases(suite, server, run_dir, samples, only):
             t0 = time.time()
             transcript, stats = run_case(suite, case, lambda m, off: server.complete(m, suite.tools, seed=1000 + sample, tools_off=off))
             row = {"case": case["id"], "group": case["group"], "sample": sample, "secs": round(time.time() - t0, 1),
-                   "checks": check_case(case, transcript), "transcript": transcript, "stats": stats}
+                   "checks": check_case(case, transcript, suite.tools), "transcript": transcript, "stats": stats}
             with open(out, "a") as fh:
                 fh.write(json.dumps(row) + "\n")
             done.add((case["id"], sample))
@@ -194,7 +194,7 @@ def run_speed(suite, server, run_dir):
     rows = []
 
     def measure(name, rep, messages, cache):
-        r = server.complete(messages, suite.tools, seed=1, max_tokens=server.cfg.get("speed_max_tokens", sp["max_tokens"]), cache=cache)
+        r = server.complete(suite.prepare(messages), suite.tools, seed=1, max_tokens=server.cfg.get("speed_max_tokens", sp["max_tokens"]), cache=cache)
         t = r["timings"] or {}
         # The user sees nothing while the model thinks, so thinking time counts toward the first token.
         # Thinking tokens are not reported separately; estimate their share of writing time by characters.
@@ -218,17 +218,17 @@ def run_speed(suite, server, run_dir):
     for rep in range(sp["repeats"]):
         m1 = [system, {"role": "user", "content": sp["cold_prompt"]}]
         reply = measure("cold", rep, m1, cache=False)
-        server.complete(m1, suite.tools, seed=1, max_tokens=1, cache=True)  # prime the cache
+        server.complete(suite.prepare(m1), suite.tools, seed=1, max_tokens=1, cache=True)  # prime the cache
         m2 = m1 + [{"role": "assistant", "content": reply.get("content") or ""}, {"role": "user", "content": sp["warm_followup"]}]
         measure("warm", rep, m2, cache=True)
         m3 = [system, {"role": "user", "content": sp["search_question"]}]
-        server.complete(m3, suite.tools, seed=1, max_tokens=1, cache=True)  # the request that made the tool call
+        server.complete(suite.prepare(m3), suite.tools, seed=1, max_tokens=1, cache=True)  # the request that made the tool call
         m3 += [{"role": "assistant", "content": "", "tool_calls": [call]},
                {"role": "tool", "tool_call_id": "call_speed", "name": "web_search", "content": suite.fixture(sp["search_fixture"])}]
         measure("after_search", rep, m3, cache=True)
         m4 = [system] + history + [{"role": "user", "content": sp["long_followup"]}]
         reply = measure("long_cold", rep, m4, cache=False)
-        server.complete(m4, suite.tools, seed=1, max_tokens=1, cache=True)
+        server.complete(suite.prepare(m4), suite.tools, seed=1, max_tokens=1, cache=True)
         m5 = m4 + [{"role": "assistant", "content": reply.get("content") or ""}, {"role": "user", "content": "ok thanks, and one tip for tomorrow?"}]
         measure("long_warm", rep, m5, cache=True)
     (run_dir / "speed.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -265,7 +265,7 @@ def write_status(run_dir, **kw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
-    ap.add_argument("--suite", default="v1")
+    ap.add_argument("--suite", default="v2")
     ap.add_argument("--run-dir")
     ap.add_argument("--only", default="")
     ap.add_argument("--samples", type=int, default=RUNTIME["samples"])

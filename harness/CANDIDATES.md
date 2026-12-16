@@ -57,8 +57,8 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. That 
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Check the size limits above. No download is needed.
-2. Run the suite on the Mac mini (`./run.sh queue <config-id>`). The automatic pass rules cover memory, speed, and tool choice, and they cost nothing.
-3. Judge with the council (`python3 -m lleval.judge <run-dir>`), at about $3 per run. `judge.py` refuses a run that fails an automatic pass rule. Use `--force` only to judge a near miss on purpose.
+2. Run the suite on the Mac mini (`./run.sh queue <config-id>`). The automatic pass rules cover memory and speed, and they cost nothing.
+3. Read the behavior scores in `report.md` (`python3 -m lleval.report <run-dir>`). Suite v2 has no model judges; every score is an automatic check (see `suite/v2/README.md`). Chat quality is judged by the user in real use.
 
 ## Other rules
 
