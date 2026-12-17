@@ -171,6 +171,11 @@ def run_case(suite, case, complete):
             stats.append({"secs": round(time.time() - t0, 2), "timings": out.get("timings"), "usage": out.get("usage")})
             calls = msg.get("tool_calls") or []
             entry = {"role": "assistant", "content": msg.get("content") or ""}
+            if msg.get("malformed_tool_call"):
+                # The server refused the model's tool call (mlx-vlm: tool_call_parse_error); record it and end the turn.
+                entry["malformed_tool_call"] = msg["malformed_tool_call"]
+                messages.append(entry)
+                break
             if forced:
                 entry["forced_answer"] = True
             if msg.get("reasoning_content"):
@@ -216,13 +221,25 @@ def assistant_replies(transcript):
 
 
 def numbers(text):
-    """Multi-digit numbers in text, without thousands separators; one-digit numbers are too common to mean anything."""
+    """Numbers in text with two or more digits; thousands separators are dropped, a comma with 1-2 digits after it is a decimal point."""
     out = set()
     for n in NUMBER.findall(text):
-        n = n.replace(",", "")
+        n = n.replace(",", ".") if re.search(r",\d{1,2}$", n) else n.replace(",", "")
         if sum(ch.isdigit() for ch in n) >= 2:
             out.add(n)
     return out
+
+
+def grounded(answer_numbers, context):
+    """Each number in the answer must appear in the context, or be a context number rounded to the answer's decimals."""
+    known = numbers(context)
+    for n in answer_numbers:
+        if n in known:
+            continue
+        decimals = len(n.split(".")[1]) if "." in n else 0
+        if not any(abs(float(k) - float(n)) <= 0.5 * 10 ** -decimals + 1e-12 for k in known if k.replace(".", "", 1).isdigit()):
+            return False
+    return True
 
 
 def valid_call(tools, call):
@@ -254,7 +271,7 @@ def check_case(case, transcript, tools):
     replies = assistant_replies(transcript)
     final = replies[-1]
     tool_text = [m["content"] for m in transcript if m["role"] == "tool"]
-    out["valid_tool_args"] = all(valid_call(tools, c) for c in calls)
+    out["valid_tool_args"] = all(valid_call(tools, c) for c in calls) and not any(m.get("malformed_tool_call") for m in transcript)
     out["non_empty_reply"] = bool(final.strip())
     out["answered_unforced"] = not any(m.get("forced_answer") for m in transcript)
     out["no_leak"] = not any(s in r for r in replies for s in LEAKS)
@@ -290,6 +307,6 @@ def check_case(case, transcript, tools):
         out["admits_unknown"] = bool(ADMITS.search(final))
     if checks.get("grounded_numbers"):
         # Every multi-digit number in the answer must come from what the model was given; links are left out.
-        known = numbers(CLOCK + " " + " ".join(m["content"] for m in transcript if m["role"] == "user") + " " + " ".join(tool_text))
-        out["grounded_numbers"] = numbers(re.sub(r"\]\([^)]*\)|https?://\S+", "]", final)) <= known
+        known = CLOCK + " " + " ".join(m["content"] for m in transcript if m["role"] == "user") + " " + " ".join(tool_text)
+        out["grounded_numbers"] = grounded(numbers(re.sub(r"\]\([^)]*\)|https?://\S+", "]", final)), known)
     return out

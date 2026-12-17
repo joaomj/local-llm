@@ -96,6 +96,19 @@ class Checks(unittest.TestCase):
                                "([MLS](https://www.mlssoccer.com/news/austin-fc-2-1-seattle-sounders-match-recap-2026-western-semifinal))."))
         self.assertEqual(failed("W03-last-night-game", t), [])
 
+    def test_rounded_number_is_grounded(self):
+        t = transcript("W02-exchange-rate", ("call", "web_search", {"query": "USD BRL", "objective": "rate"}),
+                       ("say", "1 USD is about 5.43 reais ([xe](https://www.xe.com/x))."))
+        self.assertEqual(failed("W02-exchange-rate", t), [])
+
+    def test_malformed_tool_call_fails_the_case(self):
+        # run_case records a turn mlx-vlm could not parse as the assistant's answer, with the error on it.
+        t = [{"role": "user", "content": "how much is the dollar in reais right now?"},
+             {"role": "assistant", "content": "", "malformed_tool_call": "The model generated tool calls, but none could be parsed."}]
+        f = failed("W02-exchange-rate", t)
+        self.assertIn("valid_tool_args", f)
+        self.assertIn("non_empty_reply", f)
+
     def test_invented_number_fails(self):
         t = transcript("W03-last-night-game", ("call", "web_search", {"query": "Austin FC result", "objective": "score"}),
                        ("say", "Austin FC won 2-1 in front of 31,500 fans ([MLS](https://www.mlssoccer.com/x))."))

@@ -155,6 +155,19 @@ class Server:
                 body["tool_choice"] = "none"
         try:
             d = post_json(self.url + "/v1/chat/completions", body, timeout=RUNTIME["request_timeout_s"])
+        except urllib.error.HTTPError as e:
+            self.check_alive()
+            raw = e.read().decode("utf-8", "replace")
+            try:
+                err = json.loads(raw).get("error") or {}
+            except ValueError:
+                err = {}
+            if e.code == 500 and err.get("code") == "tool_call_parse_error":
+                # A model turn that mlx-vlm cannot parse; the case records the failure and the run continues.
+                log("malformed tool call from the model: %s" % err.get("message"))
+                return {"message": {"content": "", "malformed_tool_call": err.get("message") or "unparseable tool call"},
+                        "finish_reason": "tool_calls", "timings": None, "usage": None}
+            raise SystemExit("server HTTP %d: %s" % (e.code, (err.get("message") or raw)[:300]))
         except (urllib.error.URLError, OSError):
             self.check_alive()
             raise

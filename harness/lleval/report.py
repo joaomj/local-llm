@@ -93,7 +93,8 @@ def write_report(s):
 
 def compare():
     runs = [p.parent for p in sorted(RESULTS.glob("*/*/meta.json")) if json.loads(p.read_text()).get("suite") == "v2"
-            and (p.parent / "cases.jsonl").exists()]
+            and (p.parent / "cases.jsonl").exists()
+            and json.loads((p.parent / "status.json").read_text()).get("state") == "done"]
     groups = list(GROUPS)
     lines = ["# Model comparison", "", "Suite v2: automatic checks only. Group columns are the share of samples passing every check.", "",
              "| Model | Run | Rules passed | All | %s | Write tok/s | Warm TTFT | After-search TTFT | Peak RSS | MLX peak |" % " | ".join(groups),

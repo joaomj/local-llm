@@ -26,6 +26,16 @@ class FakeMLX(http.server.BaseHTTPRequestHandler):
         FakeMLX.log.append((self.path, body))
         if self.path == "/v1/cache/reset":
             out = {"enabled": True, "status": "cleared"}
+        elif body.get("messages", [{}])[-1].get("content") == "malformed":
+            # mlx-vlm 0.8.4 answers 500 with this body when no tool call parses (tools/types.py).
+            data = json.dumps({"error": {"type": "server_error", "code": "tool_call_parse_error",
+                                         "message": "The model generated tool calls, but none could be parsed."}}).encode()
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         else:
             # Fields as mlx-vlm 0.8.4 returns them (GenerationTimings in server/schemas.py).
             out = {"choices": [{"message": {"role": "assistant", "content": "Monstera Mash."}, "finish_reason": "stop"}],
@@ -90,6 +100,15 @@ class Collect(unittest.TestCase):
         (self.run_dir / "memory.csv").write_text("epoch,rss_mb,free_pct,swap_used_mb,pressure_level\n1,900,70,300,1\n2,950,68,300,1\n")
         m = collect.memory_summary(self.run_dir)
         self.assertEqual((m["peak_rss_mb"], m["mlx_peak_mb"], m["swap_growth_mb"]), (950, 2100, 0))
+
+    def test_malformed_tool_call_does_not_abort_the_run(self):
+        out = self.server.complete([{"role": "user", "content": "malformed"}], [{"type": "function"}])
+        self.assertIn("none could be parsed", out["message"]["malformed_tool_call"])
+
+    def test_other_server_errors_stop_the_run(self):
+        self.httpd.RequestHandlerClass = type("Broken", (FakeMLX,), {"do_POST": lambda self: (self.send_error(500, "boom"))})
+        with self.assertRaises(SystemExit):
+            self.server.complete([{"role": "user", "content": "anything"}], [])
 
     def test_config_without_mlx_is_refused(self):
         with self.assertRaises(SystemExit) as e:
