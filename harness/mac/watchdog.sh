@@ -1,5 +1,5 @@
 #!/bin/sh
-# Samples memory every second while llama-server runs; kills it before macOS runs out of memory.
+# Samples memory every second while the model server runs; kills it before macOS runs out of memory.
 # Usage: watchdog.sh <server-pid> <csv> <abort-file> <swap-base-mb> <abort-free-pct> <abort-swap-growth-mb> <abort-pressure-level>
 pid=$1 csv=$2 abort=$3 base=$4 min_free=$5 max_growth=$6 max_level=$7
 echo "epoch,rss_mb,free_pct,swap_used_mb,pressure_level" > "$csv"

@@ -1,0 +1,21 @@
+{
+  "id": "lfm3-1.7b-mlx-8bit",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-8bit",
+  "mlx": {
+    "repo": "LiquidAI/LFM3-1.7B-MLX-8bit",
+    "revision": "4d6d94c9c2c2f249f1f740f4f08e071b0dbfe099"
+  },
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repetition_penalty": 1.1
+  },
+  "sampling_source": "LiquidAI LFM3-1.7B model card, General: temperature 0.1, top_k 50, repetition_penalty 1.1",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048,
+  "notes": "Liquid's 8-bit MLX weights (1.84 GB), served by mlx-vlm. Thinking off, the low-latency setting; Liquid's card calls it inconsistent on reasoning-heavy tasks. 1.73B dense.",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

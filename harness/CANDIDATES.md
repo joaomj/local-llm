@@ -2,13 +2,13 @@
 
 A model is a candidate for Finrod's local chat model only if it meets every rule below on the Mac mini.
 
-Target machine: Apple M4, 16 GB unified memory, llama.cpp `b12785` with Metal, 32k context, one request at a time.
+Target machine: Apple M4, 16 GB unified memory, mlx-vlm `0.8.4` (see `runtime.json`), one request at a time. The size limits below come from earlier llama.cpp `b12785` runs.
 
 ## Size limits
 
 | Rule | Limit | Why |
 |---|---|---|
-| Model file (GGUF) | 6.5 GB or less | Larger files push the Mac into swap. |
+| Model weights | 6.5 GB or less | Larger files push the Mac into swap. |
 | Weights read per token | 4.5 GB or less | Writing speed stays at 15 tok/s or more, also with a long history. |
 | Active parameters per token | 5B or less | Reading a 3k-token search result takes 15 s or less. |
 
@@ -63,8 +63,8 @@ Each step is cheaper than the next. A candidate goes to the next step only if it
 ## Other rules
 
 - Released in the last 6 months, with newer releases preferred.
-- A GGUF file exists. Unsloth quantizations come first; the vendor's file is the second choice.
-- Chat and tool calls work through llama.cpp's chat template.
+- MLX weights exist that mlx-vlm loads. The vendor's own MLX repository comes first.
+- Chat and tool calls work through mlx-vlm: `/health` must report a tool parser for the model's chat template.
 
 ## Candidates checked against the size limits
 

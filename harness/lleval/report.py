@@ -85,8 +85,8 @@ def write_report(s):
         if v:
             lines.append("| %s | %d | %.2f s | %.2f s | %.0f | %.1f |" % (name, v["prompt_n"], v["ttft_s"], v["total_s"], v["prompt_per_s"], v["predicted_per_s"]))
     m = s["memory"]
-    lines += ["", "## Memory", "", "Peak server RSS %s MB, lowest free memory %s%%, swap growth %s MB, highest pressure level %s." % (
-        m.get("peak_rss_mb"), m.get("min_free_pct"), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
+    lines += ["", "## Memory", "", "Peak server RSS %s MB, MLX peak %s MB, lowest free memory %s%%, swap growth %s MB, highest pressure level %s." % (
+        m.get("peak_rss_mb"), m.get("mlx_peak_mb"), m.get("min_free_pct"), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
     (rd / "report.md").write_text("\n".join(lines) + "\n")
     return rd / "report.md"
 
@@ -96,16 +96,16 @@ def compare():
             and (p.parent / "cases.jsonl").exists()]
     groups = list(GROUPS)
     lines = ["# Model comparison", "", "Suite v2: automatic checks only. Group columns are the share of samples passing every check.", "",
-             "| Model | Run | Rules passed | All | %s | Write tok/s | Warm TTFT | After-search TTFT | Peak RSS |" % " | ".join(groups),
-             "|---|---|---|---|%s---|---|---|---|" % ("---|" * len(groups))]
+             "| Model | Run | Rules passed | All | %s | Write tok/s | Warm TTFT | After-search TTFT | Peak RSS | MLX peak |" % " | ".join(groups),
+             "|---|---|---|---|%s---|---|---|---|---|" % ("---|" * len(groups))]
     for rd in runs:
         s = score(rd)
         sp = s["speed"]
-        lines.append("| %s | %s | %d/%d | %s | %s | %s | %s s | %s s | %s MB |" % (
+        lines.append("| %s | %s | %d/%d | %s | %s | %s | %s s | %s s | %s MB | %s MB |" % (
             s["config"], rd.name, sum(s["gates"].values()), len(GATES), pct(s["all"]),
             " | ".join(pct(s["groups"].get(g)) for g in groups),
             round((sp.get("warm") or {}).get("predicted_per_s", 0), 1), (sp.get("warm") or {}).get("ttft_s", "-"),
-            (sp.get("after_search") or {}).get("ttft_s", "-"), s["memory"].get("peak_rss_mb", "-")))
+            (sp.get("after_search") or {}).get("ttft_s", "-"), s["memory"].get("peak_rss_mb", "-"), s["memory"].get("mlx_peak_mb", "-")))
     (RESULTS / "COMPARISON-v2.md").write_text("\n".join(lines) + "\n")
     return RESULTS / "COMPARISON-v2.md"
 

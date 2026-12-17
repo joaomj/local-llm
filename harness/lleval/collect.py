@@ -1,4 +1,4 @@
-"""Run the suite and the speed scenarios against one model on the Mac mini.
+"""Run the suite and the speed scenarios against one model on the Mac mini, served by mlx-vlm.
 
 Runs on the Mac, detached (see run.sh). One run at a time (lock file). Rerunning with
 --run-dir resumes: finished (case, sample) pairs are skipped.
@@ -7,7 +7,6 @@ Runs on the Mac, detached (see run.sh). One run at a time (lock file). Rerunning
 """
 import argparse
 import fcntl
-import hashlib
 import json
 import os
 import pathlib
@@ -50,16 +49,19 @@ def pressure():
     return int(sh("sysctl -n kern.memorystatus_vm_pressure_level"))
 
 
+STRAY = "pgrep -f 'llm-eval/mlx-vlm-.*mlx_vlm.server'"
+
+
 def kill_strays():
-    """Stop any llama-server this harness started earlier (only binaries under ~/llm-eval/bin)."""
-    pids = sh("pgrep -f 'llm-eval/bin/.*/llama-server'").split()
+    """Stop any MLX server this harness started earlier (only the Python under ~/llm-eval/mlx-vlm-*)."""
+    pids = sh(STRAY).split()
     for pid in pids:
-        log("stopping leftover llama-server %s" % pid)
+        log("stopping leftover MLX server %s" % pid)
         sh("kill %s" % pid)
     deadline = time.time() + 20
-    while pids and time.time() < deadline and sh("pgrep -f 'llm-eval/bin/.*/llama-server'"):
+    while pids and time.time() < deadline and sh(STRAY):
         time.sleep(1)
-    for pid in sh("pgrep -f 'llm-eval/bin/.*/llama-server'").split():
+    for pid in sh(STRAY).split():
         sh("kill -9 %s" % pid)
 
 
@@ -75,21 +77,18 @@ def wait_for_memory(min_free, timeout):
         time.sleep(10)
 
 
-def verify_model(cfg):
-    f = path(RUNTIME["models_dir"]) / cfg["gguf"]["file"]
-    if not f.exists() or f.stat().st_size != cfg["gguf"]["bytes"]:
-        raise SystemExit("model file missing or incomplete: %s" % f)
-    stamp = f.with_suffix(".sha256")
-    key = "%d %d" % (f.stat().st_size, int(f.stat().st_mtime))
-    if not (stamp.exists() and stamp.read_text().startswith(key + " " + cfg["gguf"]["sha256"])):
-        h = hashlib.sha256()
-        with open(f, "rb") as fh:
-            for block in iter(lambda: fh.read(1 << 24), b""):
-                h.update(block)
-        if h.hexdigest() != cfg["gguf"]["sha256"]:
-            raise SystemExit("sha256 mismatch for %s: %s" % (f, h.hexdigest()))
-        stamp.write_text(key + " " + h.hexdigest())
-    return f
+def model_dir(cfg):
+    """The local snapshot of the config's pinned revision; queue.sh downloads it."""
+    if "mlx" not in cfg:
+        raise SystemExit("config %s has no \"mlx\" section (repo and revision); the harness serves MLX models only" % cfg["id"])
+    repo, rev = cfg["mlx"]["repo"], cfg["mlx"]["revision"]
+    out = subprocess.run([str(path(RUNTIME["python"])), "-c",
+                          "import sys; from huggingface_hub import snapshot_download; "
+                          "print(snapshot_download(sys.argv[1], revision=sys.argv[2], local_files_only=True))", repo, rev],
+                         capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit("model %s@%s is not downloaded; run mac/queue.sh %s: %s" % (repo, rev, cfg["id"], out.stderr.strip()[-300:]))
+    return out.stdout.strip()
 
 
 class Server:
@@ -101,12 +100,12 @@ class Server:
     def start(self, model):
         if self.abort_file.exists():
             self.abort_file.unlink()
-        cmd = [str(path(RUNTIME["llama_server"])), "-m", str(model), "--host", "127.0.0.1",
-               "--port", str(RUNTIME["port"])] + RUNTIME["server_args"] + self.cfg.get("server_args", [])
-        if self.cfg.get("chat_template_kwargs"):
-            cmd += ["--chat-template-kwargs", json.dumps(self.cfg["chat_template_kwargs"])]
+        self.model = model
+        cmd = [str(path(RUNTIME["python"])), "-m", "mlx_vlm.server", "--host", "127.0.0.1", "--port", str(RUNTIME["port"]),
+               "--model", model] + RUNTIME["server_args"] + self.cfg.get("server_args", [])
         log("starting: " + " ".join(cmd))
-        self.proc = subprocess.Popen(cmd, stdout=open(self.run_dir / "server.log", "a"), stderr=subprocess.STDOUT)
+        self.proc = subprocess.Popen(cmd, stdout=open(self.run_dir / "server.log", "a"), stderr=subprocess.STDOUT,
+                                     env=dict(os.environ, **RUNTIME["server_env"]))
         self.watchdog = subprocess.Popen(
             ["sh", str(ROOT / "mac" / "watchdog.sh"), str(self.proc.pid), str(self.run_dir / "memory.csv"),
              str(self.abort_file), str(swap_mb()), str(MEM["abort_free_pct"]), str(MEM["abort_swap_growth_mb"]),
@@ -115,27 +114,38 @@ class Server:
         while time.time() < deadline:
             self.check_alive()
             try:
-                with urllib.request.urlopen(self.url + "/health", timeout=5) as r:
-                    if r.status == 200:
-                        return
-            except (urllib.error.URLError, OSError):
-                pass
+                health = self.health()
+            except (urllib.error.URLError, OSError, ValueError):
+                health = {}
+            if health.get("preload_failures"):
+                raise SystemExit("mlx-vlm could not load the model: %s" % health["preload_failures"])
+            if health.get("model_ready"):
+                # Without a parser, tool calls arrive as text; without the prefix cache, warm timings are cold ones.
+                if not health.get("loaded_tool_parser"):
+                    raise SystemExit("mlx-vlm found no tool parser for this model's chat template")
+                if not health.get("apc_enabled"):
+                    raise SystemExit("mlx-vlm's prefix cache is off; runtime.json server_env must set APC_ENABLED=1")
+                return
             time.sleep(2)
-        raise SystemExit("server did not become healthy in %ds" % RUNTIME["load_timeout_s"])
+        raise SystemExit("server did not load the model in %ds" % RUNTIME["load_timeout_s"])
 
     def check_alive(self):
         if self.abort_file.exists():
             raise SystemExit("watchdog stopped the server: " + self.abort_file.read_text().strip())
         if self.proc.poll() is not None:
-            raise SystemExit("llama-server exited with code %s; see server.log" % self.proc.returncode)
+            raise SystemExit("MLX server exited with code %s; see server.log" % self.proc.returncode)
 
-    def props(self):
-        with urllib.request.urlopen(self.url + "/props", timeout=10) as r:
+    def health(self):
+        with urllib.request.urlopen(self.url + "/health", timeout=5) as r:
             return json.load(r)
 
     def complete(self, messages, tools=None, seed=1, max_tokens=None, cache=True, tools_off=False):
         self.check_alive()
-        body = dict(self.cfg["sampling"], messages=messages, seed=seed, cache_prompt=cache,
+        if not cache:
+            # mlx-vlm has no per-request cache switch; a cold request starts from an empty prefix cache.
+            post_json(self.url + "/v1/cache/reset", {}, timeout=30)
+        # The request names the loaded model; another name would make mlx-vlm load that one.
+        body = dict(self.cfg["sampling"], model=self.model, messages=messages, seed=seed,
                     max_tokens=max_tokens or self.cfg.get("max_tokens", RUNTIME["max_tokens"]))
         if self.cfg.get("chat_template_kwargs"):
             body["chat_template_kwargs"] = self.cfg["chat_template_kwargs"]
@@ -203,7 +213,7 @@ def run_speed(suite, server, run_dir):
         row = {"scenario": name, "repeat": rep, "cache": cache, "prompt_n": t.get("prompt_n"), "cache_n": t.get("cache_n"),
                "prompt_ms": t.get("prompt_ms"), "prompt_per_s": t.get("prompt_per_second"),
                "predicted_n": t.get("predicted_n"), "predicted_per_s": t.get("predicted_per_second"),
-               "thinking_chars": think,
+               "thinking_chars": think, "peak_memory_gb": t.get("peak_memory"),
                "ttft_s": round(((t.get("prompt_ms") or 0) + share * (t.get("predicted_ms") or 0)) / 1000, 2),
                "total_s": round(((t.get("prompt_ms") or 0) + (t.get("predicted_ms") or 0)) / 1000, 2)}
         rows.append(row)
@@ -246,7 +256,15 @@ def memory_summary(run_dir):
     rows = [[int(x) for x in r] for r in rows if len(r) == 5 and all(x.lstrip("-").isdigit() for x in r)]
     if not rows:
         return {}
-    return {"peak_rss_mb": max(r[1] for r in rows), "min_free_pct": min(r[2] for r in rows),
+    # MLX's own peak (weights, KV cache, activations) from the timings of every request; RSS may not count Metal buffers.
+    peaks = []
+    for name in ("cases.jsonl", "speed.jsonl"):
+        f = run_dir / name
+        for r in map(json.loads, f.read_text().splitlines() if f.exists() else []):
+            peaks += [(st.get("timings") or {}).get("peak_memory") for st in r.get("stats", [])] + [r.get("peak_memory_gb")]
+    peaks = [p for p in peaks if p]
+    return {"peak_rss_mb": max(r[1] for r in rows), "mlx_peak_mb": round(max(peaks) * 1000) if peaks else None,
+            "min_free_pct": min(r[2] for r in rows),
             "swap_growth_mb": max(r[3] for r in rows) - rows[0][3], "max_pressure_level": max(r[4] for r in rows),
             "samples": len(rows)}
 
@@ -287,14 +305,15 @@ def main():
     server = Server(cfg, run_dir)
     try:
         kill_strays()
-        model = verify_model(cfg)
+        model = model_dir(cfg)
         base_free = wait_for_memory(MEM["min_free_pct_to_start"], MEM["recover_timeout_s"])
         meta = {"config": cfg, "runtime": RUNTIME, "suite": a.suite, "samples": a.samples, "only": a.only,
                 "start_free_pct": base_free, "start_swap_mb": swap_mb(),
                 "mac": sh("sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion").split("\n"),
-                "server_version": sh("%s --version 2>&1 | head -1" % path(RUNTIME["llama_server"]))}
+                "server_version": sh("%s -c 'import mlx_vlm, mlx.core; print(\"mlx-vlm\", mlx_vlm.__version__, \"mlx\", mlx.core.__version__)'"
+                                     % path(RUNTIME["python"]))}
         server.start(model)
-        meta["props"] = {k: v for k, v in server.props().items() if k != "chat_template"}
+        meta["server"] = server.health()
         (run_dir / "meta.json").write_text(json.dumps(meta, indent=1))
         write_status(run_dir, state="cases")
         run_cases(suite, server, run_dir, a.samples, set(filter(None, a.only.split(","))))
