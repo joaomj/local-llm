@@ -1,0 +1,21 @@
+{
+  "id": "lfm3-1.7b-mlx-4bit-think",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit",
+  "mlx": {
+    "repo": "LiquidAI/LFM3-1.7B-MLX-4bit",
+    "revision": "91f34088d6946482cbcae11b85d4657093618c34"
+  },
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repetition_penalty": 1.1
+  },
+  "sampling_source": "LiquidAI LFM3-1.7B model card, General: temperature 0.1, top_k 50, repetition_penalty 1.1",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048,
+  "notes": "Liquid's 4-bit MLX weights (0.97 GB), served by mlx-vlm; 4-bit is the size Liquid's MLX guide uses for LFM3-1.7B. Thinking on, as Liquid recommends; thinking time counts toward time to first token. 1.73B dense.",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  }
+}

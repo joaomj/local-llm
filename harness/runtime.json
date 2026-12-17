@@ -2,8 +2,16 @@
   "mlx_vlm": "0.8.4",
   "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
   "port": 8090,
-  "server_args": [],
-  "server_env": {"APC_ENABLED": "1", "APC_DISK_ENABLED": "0", "HF_HUB_OFFLINE": "1"},
+  "server_args": [
+    "--max-kv-size",
+    "32768"
+  ],
+  "server_env": {
+    "APC_ENABLED": "1",
+    "APC_DISK_ENABLED": "0",
+    "HF_HUB_OFFLINE": "1",
+    "MLX_VLM_MAX_NUM_SEQS": "1"
+  },
   "samples": 3,
   "max_tokens": 1024,
   "request_timeout_s": 600,
