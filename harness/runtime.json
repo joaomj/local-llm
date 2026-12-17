@@ -9,8 +9,7 @@
   "server_env": {
     "APC_ENABLED": "1",
     "APC_DISK_ENABLED": "0",
-    "HF_HUB_OFFLINE": "1",
-    "MLX_VLM_MAX_NUM_SEQS": "1"
+    "HF_HUB_OFFLINE": "1"
   },
   "samples": 3,
   "max_tokens": 1024,
