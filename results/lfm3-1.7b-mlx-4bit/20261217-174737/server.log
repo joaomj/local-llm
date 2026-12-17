@@ -1,0 +1,397 @@
+INFO:     Started server process [2535]
+INFO:     Waiting for application startup.
+2026-12-17 17:47:42,121 - INFO - Pre-loading language model: /Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34
+2026-12-17 17:47:42,121 - INFO - APC enabled (block_size=16, num_blocks=2048, hash=fast, disk=False)
+INFO:     Application startup complete.
+2026-12-17 17:47:42,122 - INFO - Loading model: /Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34
+INFO:     Uvicorn running on http://127.0.0.1:8090 (Press CTRL+C to quit)
+2026-12-17 17:47:42,849 - INFO - Model and processor loaded successfully.
+2026-12-17 17:47:42,855 - INFO - APC self-check ok mode=exact schema=v4 layers=24 types=[ArraysCache,ArraysCache,KVCache,ArraysCache,RotatingKVCache,ArraysCache,KVCache,ArraysCache,RotatingKVCache,ArraysCache,KVCache,ArraysCache,RotatingKVCache,ArraysCache,KVCache,ArraysCache,RotatingKVCache,ArraysCache,KVCache,ArraysCache,RotatingKVCache,ArraysCache,KVCache,ArraysCache] caps=[checkpoint,checkpoint,pageable,checkpoint,windowed,checkpoint,pageable,checkpoint,windowed,checkpoint,pageable,checkpoint,windowed,checkpoint,pageable,checkpoint,windowed,checkpoint,pageable,checkpoint,windowed,checkpoint,pageable,checkpoint]
+2026-12-17 17:47:42,864 - INFO - Language model ready.
+INFO:     127.0.0.1:64415 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64416 - "GET /health HTTP/1.1" 200 OK
+2026-12-17 17:47:42,898 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:42,900 - INFO - Generation queued: request=1158abd70 prompt_tokens=2450 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:42,900 - INFO - Prefill started: request=1158abd70 backend=continuous_batching prompt_tokens=2450 images=0 audio=0 videos=0
+2026-12-17 17:47:45,053 - INFO - Prefill progress: request=1158abd70 tokens=2048/2450 (83.6%)
+2026-12-17 17:47:45,443 - INFO - Prefill progress: request=1158abd70 tokens=2449/2450 (100.0%)
+2026-12-17 17:47:45,632 - INFO - Prefill completed: request=1158abd70 prompt_tokens=2450 cached_tokens=0 elapsed=2.685s rate=912.4 tok/s
+2026-12-17 17:47:45,694 - INFO - Decode started: request=1158abd70 time_to_first_token=2.796s
+2026-12-17 17:47:45,802 - INFO - Decode progress: request=1158abd70 generated_tokens=10 elapsed=0.108s rate=83.5 tok/s
+2026-12-17 17:47:45,919 - INFO - Decode progress: request=1158abd70 generated_tokens=20 elapsed=0.225s rate=85.7 tok/s
+2026-12-17 17:47:46,037 - INFO - Decode progress: request=1158abd70 generated_tokens=30 elapsed=0.343s rate=83.3 tok/s
+2026-12-17 17:47:46,066 - INFO - Decode completed: request=1158abd70 generated_tokens=32 elapsed=0.371s rate=83.5 tok/s finish_reason=stop
+2026-12-17 17:47:46,110 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2450 generated_tokens=32 elapsed=3.235s prefill=912.4 tok/s decode=86.1 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64417 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:46,118 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:46,120 - INFO - Generation queued: request=1545e06e0 prompt_tokens=2779 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:46,120 - INFO - Prefill started: request=1545e06e0 backend=continuous_batching prompt_tokens=2779 images=0 audio=0 videos=0
+2026-12-17 17:47:46,563 - INFO - Prefill progress: request=1545e06e0 tokens=2778/2779 (100.0%)
+2026-12-17 17:47:46,578 - INFO - Prefill completed: request=1545e06e0 prompt_tokens=2779 cached_tokens=2449 elapsed=0.376s rate=7395.0 tok/s
+2026-12-17 17:47:46,587 - INFO - Decode started: request=1545e06e0 time_to_first_token=0.469s
+2026-12-17 17:47:46,694 - INFO - Decode progress: request=1545e06e0 generated_tokens=10 elapsed=0.107s rate=85.7 tok/s
+2026-12-17 17:47:46,815 - INFO - Decode progress: request=1545e06e0 generated_tokens=20 elapsed=0.228s rate=85.5 tok/s
+2026-12-17 17:47:46,933 - INFO - Decode progress: request=1545e06e0 generated_tokens=30 elapsed=0.346s rate=84.9 tok/s
+2026-12-17 17:47:47,052 - INFO - Decode progress: request=1545e06e0 generated_tokens=40 elapsed=0.465s rate=82.4 tok/s
+2026-12-17 17:47:47,170 - INFO - Decode progress: request=1545e06e0 generated_tokens=50 elapsed=0.583s rate=84.1 tok/s
+2026-12-17 17:47:47,289 - INFO - Decode progress: request=1545e06e0 generated_tokens=60 elapsed=0.702s rate=84.0 tok/s
+2026-12-17 17:47:47,390 - INFO - Decode completed: request=1545e06e0 generated_tokens=68 elapsed=0.803s rate=83.5 tok/s finish_reason=stop
+2026-12-17 17:47:47,435 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2779 generated_tokens=68 elapsed=1.322s prefill=7395.0 tok/s decode=84.7 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:47,442 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:47,444 - INFO - Generation queued: request=1158cb650 prompt_tokens=2451 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:47,444 - INFO - Prefill started: request=1158cb650 backend=continuous_batching prompt_tokens=2451 images=0 audio=0 videos=0
+2026-12-17 17:47:49,091 - INFO - Prefill progress: request=1158cb650 tokens=2048/2451 (83.6%)
+2026-12-17 17:47:49,737 - INFO - Prefill progress: request=1158cb650 tokens=2376/2451 (96.9%)
+2026-12-17 17:47:49,850 - INFO - Prefill progress: request=1158cb650 tokens=2450/2451 (100.0%)
+2026-12-17 17:47:49,864 - INFO - Prefill completed: request=1158cb650 prompt_tokens=2451 cached_tokens=0 elapsed=2.370s rate=1034.3 tok/s
+2026-12-17 17:47:49,872 - INFO - Decode started: request=1158cb650 time_to_first_token=2.430s
+2026-12-17 17:47:49,982 - INFO - Decode progress: request=1158cb650 generated_tokens=10 elapsed=0.110s rate=79.7 tok/s
+2026-12-17 17:47:50,103 - INFO - Decode progress: request=1158cb650 generated_tokens=20 elapsed=0.231s rate=85.3 tok/s
+2026-12-17 17:47:50,225 - INFO - Decode progress: request=1158cb650 generated_tokens=30 elapsed=0.352s rate=84.8 tok/s
+2026-12-17 17:47:50,348 - INFO - Decode progress: request=1158cb650 generated_tokens=40 elapsed=0.476s rate=76.8 tok/s
+2026-12-17 17:47:50,428 - INFO - Decode completed: request=1158cb650 generated_tokens=46 elapsed=0.556s rate=81.0 tok/s finish_reason=stop
+2026-12-17 17:47:50,478 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2451 generated_tokens=46 elapsed=3.040s prefill=1034.3 tok/s decode=82.8 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64419 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:50,485 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:50,487 - INFO - Generation queued: request=1545e34d0 prompt_tokens=2765 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:50,487 - INFO - Prefill started: request=1545e34d0 backend=continuous_batching prompt_tokens=2765 images=0 audio=0 videos=0
+2026-12-17 17:47:50,909 - INFO - Prefill progress: request=1545e34d0 tokens=2764/2765 (100.0%)
+2026-12-17 17:47:50,924 - INFO - Prefill completed: request=1545e34d0 prompt_tokens=2765 cached_tokens=2450 elapsed=0.353s rate=7839.6 tok/s
+2026-12-17 17:47:50,933 - INFO - Decode started: request=1545e34d0 time_to_first_token=0.448s
+2026-12-17 17:47:51,045 - INFO - Decode progress: request=1545e34d0 generated_tokens=10 elapsed=0.112s rate=77.3 tok/s
+2026-12-17 17:47:51,166 - INFO - Decode progress: request=1545e34d0 generated_tokens=20 elapsed=0.234s rate=84.2 tok/s
+2026-12-17 17:47:51,282 - INFO - Decode completed: request=1545e34d0 generated_tokens=29 elapsed=0.349s rate=80.2 tok/s finish_reason=stop
+2026-12-17 17:47:51,321 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2765 generated_tokens=29 elapsed=0.841s prefill=7839.6 tok/s decode=83.1 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:51,328 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:51,330 - INFO - Generation queued: request=115401ee0 prompt_tokens=2450 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:51,330 - INFO - Prefill started: request=115401ee0 backend=continuous_batching prompt_tokens=2450 images=0 audio=0 videos=0
+2026-12-17 17:47:52,971 - INFO - Prefill progress: request=115401ee0 tokens=2048/2450 (83.6%)
+2026-12-17 17:47:53,600 - INFO - Prefill progress: request=115401ee0 tokens=2376/2450 (97.0%)
+2026-12-17 17:47:53,701 - INFO - Prefill progress: request=115401ee0 tokens=2449/2450 (100.0%)
+2026-12-17 17:47:53,715 - INFO - Prefill completed: request=115401ee0 prompt_tokens=2450 cached_tokens=0 elapsed=2.333s rate=1050.2 tok/s
+2026-12-17 17:47:53,723 - INFO - Decode started: request=115401ee0 time_to_first_token=2.394s
+2026-12-17 17:47:53,829 - INFO - Decode progress: request=115401ee0 generated_tokens=10 elapsed=0.106s rate=84.7 tok/s
+2026-12-17 17:47:53,949 - INFO - Decode progress: request=115401ee0 generated_tokens=20 elapsed=0.227s rate=83.4 tok/s
+2026-12-17 17:47:54,069 - INFO - Decode progress: request=115401ee0 generated_tokens=30 elapsed=0.346s rate=85.7 tok/s
+2026-12-17 17:47:54,187 - INFO - Decode progress: request=115401ee0 generated_tokens=40 elapsed=0.464s rate=84.7 tok/s
+2026-12-17 17:47:54,203 - INFO - Decode completed: request=115401ee0 generated_tokens=41 elapsed=0.481s rate=83.2 tok/s finish_reason=stop
+2026-12-17 17:47:54,248 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2450 generated_tokens=41 elapsed=2.924s prefill=1050.2 tok/s decode=85.3 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64421 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:54,257 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:54,260 - INFO - Generation queued: request=115402090 prompt_tokens=4056 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:54,260 - INFO - Prefill started: request=115402090 backend=continuous_batching prompt_tokens=4056 images=0 audio=0 videos=0
+2026-12-17 17:47:55,944 - INFO - Prefill progress: request=115402090 tokens=4055/4056 (100.0%)
+2026-12-17 17:47:55,959 - INFO - Prefill completed: request=115402090 prompt_tokens=4056 cached_tokens=2449 elapsed=1.613s rate=2514.3 tok/s
+2026-12-17 17:47:55,968 - INFO - Decode started: request=115402090 time_to_first_token=1.711s
+2026-12-17 17:47:56,075 - INFO - Decode progress: request=115402090 generated_tokens=10 elapsed=0.107s rate=84.2 tok/s
+2026-12-17 17:47:56,194 - INFO - Decode progress: request=115402090 generated_tokens=20 elapsed=0.226s rate=84.1 tok/s
+2026-12-17 17:47:56,312 - INFO - Decode progress: request=115402090 generated_tokens=30 elapsed=0.344s rate=84.4 tok/s
+2026-12-17 17:47:56,433 - INFO - Decode progress: request=115402090 generated_tokens=40 elapsed=0.465s rate=84.9 tok/s
+2026-12-17 17:47:56,550 - INFO - Decode progress: request=115402090 generated_tokens=50 elapsed=0.582s rate=85.2 tok/s
+2026-12-17 17:47:56,578 - INFO - Decode completed: request=115402090 generated_tokens=52 elapsed=0.610s rate=83.6 tok/s finish_reason=stop
+2026-12-17 17:47:56,599 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=4056 generated_tokens=52 elapsed=2.348s prefill=2514.3 tok/s decode=85.2 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64422 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:56,605 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:56,606 - INFO - Generation queued: request=115401a90 prompt_tokens=2446 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:56,606 - INFO - Prefill started: request=115401a90 backend=continuous_batching prompt_tokens=2446 images=0 audio=0 videos=0
+2026-12-17 17:47:58,229 - INFO - Prefill progress: request=115401a90 tokens=2048/2446 (83.7%)
+2026-12-17 17:47:58,860 - INFO - Prefill progress: request=115401a90 tokens=2376/2446 (97.1%)
+2026-12-17 17:47:58,975 - INFO - Prefill progress: request=115401a90 tokens=2445/2446 (100.0%)
+2026-12-17 17:47:58,990 - INFO - Prefill completed: request=115401a90 prompt_tokens=2446 cached_tokens=0 elapsed=2.336s rate=1047.1 tok/s
+2026-12-17 17:47:58,998 - INFO - Decode started: request=115401a90 time_to_first_token=2.393s
+2026-12-17 17:47:59,104 - INFO - Decode progress: request=115401a90 generated_tokens=10 elapsed=0.106s rate=85.7 tok/s
+2026-12-17 17:47:59,221 - INFO - Decode progress: request=115401a90 generated_tokens=20 elapsed=0.224s rate=85.5 tok/s
+2026-12-17 17:47:59,339 - INFO - Decode progress: request=115401a90 generated_tokens=30 elapsed=0.341s rate=85.0 tok/s
+2026-12-17 17:47:59,460 - INFO - Decode progress: request=115401a90 generated_tokens=40 elapsed=0.463s rate=85.0 tok/s
+2026-12-17 17:47:59,536 - INFO - Decode completed: request=115401a90 generated_tokens=46 elapsed=0.538s rate=83.6 tok/s finish_reason=stop
+2026-12-17 17:47:59,581 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2446 generated_tokens=46 elapsed=2.980s prefill=1047.1 tok/s decode=85.5 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64423 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:47:59,589 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:47:59,591 - INFO - Generation queued: request=1154026f0 prompt_tokens=3080 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:47:59,591 - INFO - Prefill started: request=1154026f0 backend=continuous_batching prompt_tokens=3080 images=0 audio=0 videos=0
+2026-12-17 17:48:00,301 - INFO - Prefill progress: request=1154026f0 tokens=3079/3080 (100.0%)
+2026-12-17 17:48:00,318 - INFO - Prefill completed: request=1154026f0 prompt_tokens=3080 cached_tokens=2445 elapsed=0.642s rate=4795.0 tok/s
+2026-12-17 17:48:00,327 - INFO - Decode started: request=1154026f0 time_to_first_token=0.738s
+2026-12-17 17:48:00,435 - INFO - Decode progress: request=1154026f0 generated_tokens=10 elapsed=0.108s rate=86.4 tok/s
+2026-12-17 17:48:00,554 - INFO - Decode progress: request=1154026f0 generated_tokens=20 elapsed=0.228s rate=84.4 tok/s
+2026-12-17 17:48:00,672 - INFO - Decode progress: request=1154026f0 generated_tokens=30 elapsed=0.346s rate=78.9 tok/s
+2026-12-17 17:48:00,791 - INFO - Decode progress: request=1154026f0 generated_tokens=40 elapsed=0.465s rate=83.5 tok/s
+2026-12-17 17:48:00,856 - INFO - Decode completed: request=1154026f0 generated_tokens=45 elapsed=0.530s rate=83.1 tok/s finish_reason=stop
+2026-12-17 17:48:00,878 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=3080 generated_tokens=45 elapsed=1.294s prefill=4795.0 tok/s decode=85.0 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:00,885 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:00,887 - INFO - Generation queued: request=1154024e0 prompt_tokens=3713 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:00,887 - INFO - Prefill started: request=1154024e0 backend=continuous_batching prompt_tokens=3713 images=0 audio=0 videos=0
+2026-12-17 17:48:01,606 - INFO - Prefill progress: request=1154024e0 tokens=3712/3713 (100.0%)
+2026-12-17 17:48:01,620 - INFO - Prefill completed: request=1154024e0 prompt_tokens=3713 cached_tokens=3079 elapsed=0.656s rate=5655.8 tok/s
+2026-12-17 17:48:01,628 - INFO - Decode started: request=1154024e0 time_to_first_token=0.743s
+2026-12-17 17:48:01,737 - INFO - Decode progress: request=1154024e0 generated_tokens=10 elapsed=0.108s rate=84.8 tok/s
+2026-12-17 17:48:01,859 - INFO - Decode progress: request=1154024e0 generated_tokens=20 elapsed=0.230s rate=84.9 tok/s
+2026-12-17 17:48:01,981 - INFO - Decode progress: request=1154024e0 generated_tokens=30 elapsed=0.352s rate=79.5 tok/s
+2026-12-17 17:48:02,109 - INFO - Decode completed: request=1154024e0 generated_tokens=40 elapsed=0.480s rate=81.2 tok/s finish_reason=stop
+2026-12-17 17:48:02,143 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=3713 generated_tokens=40 elapsed=1.263s prefill=5655.8 tok/s decode=83.3 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64425 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:02,155 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:02,159 - INFO - Generation queued: request=115402810 prompt_tokens=4341 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:02,159 - INFO - Prefill started: request=115402810 backend=continuous_batching prompt_tokens=4341 images=0 audio=0 videos=0
+2026-12-17 17:48:02,644 - INFO - Prefill progress: request=115402810 tokens=4096/4341 (94.4%)
+2026-12-17 17:48:02,943 - INFO - Prefill progress: request=115402810 tokens=4340/4341 (100.0%)
+2026-12-17 17:48:02,959 - INFO - Prefill completed: request=115402810 prompt_tokens=4341 cached_tokens=3712 elapsed=0.713s rate=6085.5 tok/s
+2026-12-17 17:48:02,974 - INFO - Decode started: request=115402810 time_to_first_token=0.819s
+2026-12-17 17:48:03,084 - INFO - Decode progress: request=115402810 generated_tokens=10 elapsed=0.110s rate=78.2 tok/s
+2026-12-17 17:48:03,209 - INFO - Decode progress: request=115402810 generated_tokens=20 elapsed=0.235s rate=77.3 tok/s
+2026-12-17 17:48:03,333 - INFO - Decode progress: request=115402810 generated_tokens=30 elapsed=0.359s rate=83.0 tok/s
+2026-12-17 17:48:03,457 - INFO - Decode progress: request=115402810 generated_tokens=40 elapsed=0.483s rate=82.0 tok/s
+2026-12-17 17:48:03,550 - INFO - Decode completed: request=115402810 generated_tokens=47 elapsed=0.576s rate=79.9 tok/s finish_reason=stop
+2026-12-17 17:48:03,595 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=4341 generated_tokens=47 elapsed=1.449s prefill=6085.5 tok/s decode=81.6 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:03,605 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:03,609 - INFO - Generation queued: request=11591bf80 prompt_tokens=4976 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:03,609 - INFO - Prefill started: request=11591bf80 backend=continuous_batching prompt_tokens=4976 images=0 audio=0 videos=0
+2026-12-17 17:48:04,382 - INFO - Prefill progress: request=11591bf80 tokens=4975/4976 (100.0%)
+2026-12-17 17:48:04,398 - INFO - Prefill completed: request=11591bf80 prompt_tokens=4976 cached_tokens=4340 elapsed=0.701s rate=7099.8 tok/s
+2026-12-17 17:48:04,407 - INFO - Decode started: request=11591bf80 time_to_first_token=0.802s
+2026-12-17 17:48:04,519 - INFO - Decode progress: request=11591bf80 generated_tokens=10 elapsed=0.112s rate=82.9 tok/s
+2026-12-17 17:48:04,643 - INFO - Decode progress: request=11591bf80 generated_tokens=20 elapsed=0.236s rate=83.3 tok/s
+2026-12-17 17:48:04,767 - INFO - Decode progress: request=11591bf80 generated_tokens=30 elapsed=0.360s rate=82.7 tok/s
+2026-12-17 17:48:04,892 - INFO - Decode progress: request=11591bf80 generated_tokens=40 elapsed=0.485s rate=82.1 tok/s
+2026-12-17 17:48:04,971 - INFO - Decode completed: request=11591bf80 generated_tokens=46 elapsed=0.564s rate=79.8 tok/s finish_reason=stop
+2026-12-17 17:48:05,016 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=4976 generated_tokens=46 elapsed=1.418s prefill=7099.8 tok/s decode=81.6 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64427 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:05,026 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:05,030 - INFO - Generation queued: request=1159ebe30 prompt_tokens=5610 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:05,030 - INFO - Prefill started: request=1159ebe30 backend=continuous_batching prompt_tokens=5610 images=0 audio=0 videos=0
+2026-12-17 17:48:05,784 - INFO - Prefill progress: request=1159ebe30 tokens=5609/5610 (100.0%)
+2026-12-17 17:48:05,798 - INFO - Prefill completed: request=1159ebe30 prompt_tokens=5610 cached_tokens=4975 elapsed=0.678s rate=8274.6 tok/s
+2026-12-17 17:48:05,806 - INFO - Decode started: request=1159ebe30 time_to_first_token=0.780s
+2026-12-17 17:48:05,918 - INFO - Decode progress: request=1159ebe30 generated_tokens=10 elapsed=0.111s rate=82.9 tok/s
+2026-12-17 17:48:06,040 - INFO - Decode progress: request=1159ebe30 generated_tokens=20 elapsed=0.234s rate=79.1 tok/s
+2026-12-17 17:48:06,165 - INFO - Decode progress: request=1159ebe30 generated_tokens=30 elapsed=0.359s rate=82.3 tok/s
+2026-12-17 17:48:06,293 - INFO - Decode progress: request=1159ebe30 generated_tokens=40 elapsed=0.486s rate=81.9 tok/s
+2026-12-17 17:48:06,373 - INFO - Decode completed: request=1159ebe30 generated_tokens=46 elapsed=0.567s rate=79.4 tok/s finish_reason=stop
+2026-12-17 17:48:06,418 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=5610 generated_tokens=46 elapsed=1.399s prefill=8274.6 tok/s decode=81.2 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64429 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:06,428 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:06,432 - INFO - Generation queued: request=1159eba70 prompt_tokens=6244 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:06,433 - INFO - Prefill started: request=1159eba70 backend=continuous_batching prompt_tokens=6244 images=0 audio=0 videos=0
+2026-12-17 17:48:07,097 - INFO - Prefill progress: request=1159eba70 tokens=6144/6244 (98.4%)
+2026-12-17 17:48:07,257 - INFO - Prefill progress: request=1159eba70 tokens=6243/6244 (100.0%)
+2026-12-17 17:48:07,272 - INFO - Prefill completed: request=1159eba70 prompt_tokens=6244 cached_tokens=5609 elapsed=0.752s rate=8305.3 tok/s
+2026-12-17 17:48:07,280 - INFO - Decode started: request=1159eba70 time_to_first_token=0.852s
+2026-12-17 17:48:07,393 - INFO - Decode progress: request=1159eba70 generated_tokens=10 elapsed=0.113s rate=80.7 tok/s
+2026-12-17 17:48:07,520 - INFO - Decode progress: request=1159eba70 generated_tokens=20 elapsed=0.240s rate=79.7 tok/s
+2026-12-17 17:48:07,647 - INFO - Decode progress: request=1159eba70 generated_tokens=30 elapsed=0.366s rate=76.5 tok/s
+2026-12-17 17:48:07,773 - INFO - Decode progress: request=1159eba70 generated_tokens=40 elapsed=0.492s rate=76.7 tok/s
+2026-12-17 17:48:07,840 - INFO - Decode completed: request=1159eba70 generated_tokens=45 elapsed=0.560s rate=78.6 tok/s finish_reason=stop
+2026-12-17 17:48:07,883 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=6244 generated_tokens=45 elapsed=1.463s prefill=8305.3 tok/s decode=80.4 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:07,895 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:07,899 - INFO - Generation queued: request=115402180 prompt_tokens=6877 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:07,899 - INFO - Prefill started: request=115402180 backend=continuous_batching prompt_tokens=6877 images=0 audio=0 videos=0
+2026-12-17 17:48:08,668 - INFO - Prefill progress: request=115402180 tokens=6876/6877 (100.0%)
+2026-12-17 17:48:08,683 - INFO - Prefill completed: request=115402180 prompt_tokens=6877 cached_tokens=6243 elapsed=0.696s rate=9879.7 tok/s
+2026-12-17 17:48:08,692 - INFO - Decode started: request=115402180 time_to_first_token=0.797s
+2026-12-17 17:48:08,804 - INFO - Decode progress: request=115402180 generated_tokens=10 elapsed=0.113s rate=79.9 tok/s
+2026-12-17 17:48:08,929 - INFO - Decode progress: request=115402180 generated_tokens=20 elapsed=0.237s rate=82.6 tok/s
+2026-12-17 17:48:09,052 - INFO - Decode progress: request=115402180 generated_tokens=30 elapsed=0.361s rate=80.6 tok/s
+2026-12-17 17:48:09,179 - INFO - Decode progress: request=115402180 generated_tokens=40 elapsed=0.487s rate=74.7 tok/s
+2026-12-17 17:48:09,313 - INFO - Decode completed: request=115402180 generated_tokens=50 elapsed=0.621s rate=78.9 tok/s finish_reason=stop
+2026-12-17 17:48:09,351 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=6877 generated_tokens=50 elapsed=1.465s prefill=9879.7 tok/s decode=80.5 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64431 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:09,364 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:09,369 - INFO - Generation queued: request=115402000 prompt_tokens=7515 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:09,369 - INFO - Prefill started: request=115402000 backend=continuous_batching prompt_tokens=7515 images=0 audio=0 videos=0
+2026-12-17 17:48:10,143 - INFO - Prefill progress: request=115402000 tokens=7514/7515 (100.0%)
+2026-12-17 17:48:10,159 - INFO - Prefill completed: request=115402000 prompt_tokens=7515 cached_tokens=6876 elapsed=0.702s rate=10710.4 tok/s
+2026-12-17 17:48:10,167 - INFO - Decode started: request=115402000 time_to_first_token=0.803s
+2026-12-17 17:48:10,282 - INFO - Decode progress: request=115402000 generated_tokens=10 elapsed=0.115s rate=75.8 tok/s
+2026-12-17 17:48:10,414 - INFO - Decode progress: request=115402000 generated_tokens=20 elapsed=0.247s rate=75.6 tok/s
+2026-12-17 17:48:10,542 - INFO - Decode progress: request=115402000 generated_tokens=30 elapsed=0.376s rate=75.5 tok/s
+2026-12-17 17:48:10,670 - INFO - Decode progress: request=115402000 generated_tokens=40 elapsed=0.503s rate=80.2 tok/s
+2026-12-17 17:48:10,740 - INFO - Decode completed: request=115402000 generated_tokens=45 elapsed=0.573s rate=76.8 tok/s finish_reason=stop
+2026-12-17 17:48:10,784 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=7515 generated_tokens=45 elapsed=1.430s prefill=10710.4 tok/s decode=78.5 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:10,797 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:10,802 - INFO - Generation queued: request=1159e81a0 prompt_tokens=8148 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:10,802 - INFO - Prefill started: request=1159e81a0 backend=continuous_batching prompt_tokens=8148 images=0 audio=0 videos=0
+2026-12-17 17:48:11,589 - INFO - Prefill progress: request=1159e81a0 tokens=8147/8148 (100.0%)
+2026-12-17 17:48:11,604 - INFO - Prefill completed: request=1159e81a0 prompt_tokens=8148 cached_tokens=7514 elapsed=0.711s rate=11462.7 tok/s
+2026-12-17 17:48:11,612 - INFO - Decode started: request=1159e81a0 time_to_first_token=0.815s
+2026-12-17 17:48:11,725 - INFO - Decode progress: request=1159e81a0 generated_tokens=10 elapsed=0.113s rate=80.4 tok/s
+2026-12-17 17:48:11,851 - INFO - Decode progress: request=1159e81a0 generated_tokens=20 elapsed=0.239s rate=81.1 tok/s
+2026-12-17 17:48:11,978 - INFO - Decode progress: request=1159e81a0 generated_tokens=30 elapsed=0.366s rate=77.3 tok/s
+2026-12-17 17:48:12,104 - INFO - Decode progress: request=1159e81a0 generated_tokens=40 elapsed=0.492s rate=79.5 tok/s
+2026-12-17 17:48:12,147 - INFO - Decode completed: request=1159e81a0 generated_tokens=43 elapsed=0.535s rate=78.5 tok/s finish_reason=stop
+2026-12-17 17:48:12,169 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=8148 generated_tokens=43 elapsed=1.382s prefill=11462.7 tok/s decode=80.4 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64433 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:12,179 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:12,183 - INFO - Generation queued: request=1159eb1d0 prompt_tokens=7431 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:12,183 - INFO - Prefill started: request=1159eb1d0 backend=continuous_batching prompt_tokens=7431 images=0 audio=0 videos=0
+2026-12-17 17:48:13,182 - INFO - Prefill progress: request=1159eb1d0 tokens=1022/7431 (13.8%)
+2026-12-17 17:48:14,892 - INFO - Prefill progress: request=1159eb1d0 tokens=3070/7431 (41.3%)
+2026-12-17 17:48:16,902 - INFO - Prefill progress: request=1159eb1d0 tokens=5118/7431 (68.9%)
+2026-12-17 17:48:18,975 - INFO - Prefill progress: request=1159eb1d0 tokens=7166/7431 (96.4%)
+2026-12-17 17:48:19,554 - INFO - Prefill progress: request=1159eb1d0 tokens=7430/7431 (100.0%)
+2026-12-17 17:48:19,572 - INFO - Prefill completed: request=1159eb1d0 prompt_tokens=7431 cached_tokens=0 elapsed=7.335s rate=1013.1 tok/s
+2026-12-17 17:48:19,584 - INFO - Decode started: request=1159eb1d0 time_to_first_token=7.405s
+2026-12-17 17:48:19,699 - INFO - Decode progress: request=1159eb1d0 generated_tokens=10 elapsed=0.115s rate=80.1 tok/s
+2026-12-17 17:48:19,827 - INFO - Decode progress: request=1159eb1d0 generated_tokens=20 elapsed=0.243s rate=77.8 tok/s
+2026-12-17 17:48:19,957 - INFO - Decode progress: request=1159eb1d0 generated_tokens=30 elapsed=0.374s rate=100.2 tok/s
+2026-12-17 17:48:20,086 - INFO - Decode progress: request=1159eb1d0 generated_tokens=40 elapsed=0.502s rate=77.8 tok/s
+2026-12-17 17:48:20,215 - INFO - Decode progress: request=1159eb1d0 generated_tokens=50 elapsed=0.631s rate=75.1 tok/s
+2026-12-17 17:48:20,344 - INFO - Decode progress: request=1159eb1d0 generated_tokens=60 elapsed=0.760s rate=73.3 tok/s
+2026-12-17 17:48:20,477 - INFO - Decode progress: request=1159eb1d0 generated_tokens=70 elapsed=0.893s rate=77.7 tok/s
+2026-12-17 17:48:20,606 - INFO - Decode progress: request=1159eb1d0 generated_tokens=80 elapsed=1.023s rate=106.5 tok/s
+2026-12-17 17:48:20,663 - INFO - Decode completed: request=1159eb1d0 generated_tokens=84 elapsed=1.079s rate=76.9 tok/s finish_reason=stop
+2026-12-17 17:48:20,706 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=7431 generated_tokens=84 elapsed=8.535s prefill=1013.1 tok/s decode=77.9 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64434 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:20,714 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:20,716 - INFO - Generation queued: request=115403dd0 prompt_tokens=2448 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:20,716 - INFO - Prefill started: request=115403dd0 backend=continuous_batching prompt_tokens=2448 images=0 audio=0 videos=0
+2026-12-17 17:48:22,199 - INFO - Prefill progress: request=115403dd0 tokens=2447/2448 (100.0%)
+2026-12-17 17:48:22,215 - INFO - Prefill completed: request=115403dd0 prompt_tokens=2448 cached_tokens=1022 elapsed=1.414s rate=1731.8 tok/s
+2026-12-17 17:48:22,224 - INFO - Decode started: request=115403dd0 time_to_first_token=1.509s
+2026-12-17 17:48:22,331 - INFO - Decode progress: request=115403dd0 generated_tokens=10 elapsed=0.107s rate=83.4 tok/s
+2026-12-17 17:48:22,453 - INFO - Decode progress: request=115403dd0 generated_tokens=20 elapsed=0.230s rate=84.4 tok/s
+2026-12-17 17:48:22,579 - INFO - Decode progress: request=115403dd0 generated_tokens=30 elapsed=0.355s rate=78.5 tok/s
+2026-12-17 17:48:22,706 - INFO - Decode completed: request=115403dd0 generated_tokens=40 elapsed=0.482s rate=80.9 tok/s finish_reason=stop
+2026-12-17 17:48:22,752 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2448 generated_tokens=40 elapsed=2.042s prefill=1731.8 tok/s decode=83.0 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64435 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:22,759 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:22,761 - INFO - Generation queued: request=1154033b0 prompt_tokens=2706 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:22,761 - INFO - Prefill started: request=1154033b0 backend=continuous_batching prompt_tokens=2706 images=0 audio=0 videos=0
+2026-12-17 17:48:23,151 - INFO - Prefill progress: request=1154033b0 tokens=2705/2706 (100.0%)
+2026-12-17 17:48:23,166 - INFO - Prefill completed: request=1154033b0 prompt_tokens=2706 cached_tokens=2447 elapsed=0.317s rate=8543.8 tok/s
+2026-12-17 17:48:23,175 - INFO - Decode started: request=1154033b0 time_to_first_token=0.416s
+2026-12-17 17:48:23,283 - INFO - Decode progress: request=1154033b0 generated_tokens=10 elapsed=0.109s rate=85.0 tok/s
+2026-12-17 17:48:23,404 - INFO - Decode progress: request=1154033b0 generated_tokens=20 elapsed=0.229s rate=85.4 tok/s
+2026-12-17 17:48:23,528 - INFO - Decode progress: request=1154033b0 generated_tokens=30 elapsed=0.353s rate=74.9 tok/s
+2026-12-17 17:48:23,653 - INFO - Decode progress: request=1154033b0 generated_tokens=40 elapsed=0.478s rate=81.9 tok/s
+2026-12-17 17:48:23,775 - INFO - Decode progress: request=1154033b0 generated_tokens=50 elapsed=0.600s rate=82.0 tok/s
+2026-12-17 17:48:23,842 - INFO - Decode completed: request=1154033b0 generated_tokens=55 elapsed=0.667s rate=80.9 tok/s finish_reason=stop
+2026-12-17 17:48:23,885 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2706 generated_tokens=55 elapsed=1.131s prefill=8543.8 tok/s decode=82.4 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:23,892 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:23,894 - INFO - Generation queued: request=115403ec0 prompt_tokens=2455 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:23,894 - INFO - Prefill started: request=115403ec0 backend=continuous_batching prompt_tokens=2455 images=0 audio=0 videos=0
+2026-12-17 17:48:25,561 - INFO - Prefill progress: request=115403ec0 tokens=2048/2455 (83.4%)
+2026-12-17 17:48:26,202 - INFO - Prefill progress: request=115403ec0 tokens=2376/2455 (96.8%)
+2026-12-17 17:48:26,299 - INFO - Prefill progress: request=115403ec0 tokens=2454/2455 (100.0%)
+2026-12-17 17:48:26,314 - INFO - Prefill completed: request=115403ec0 prompt_tokens=2455 cached_tokens=0 elapsed=2.365s rate=1037.9 tok/s
+2026-12-17 17:48:26,322 - INFO - Decode started: request=115403ec0 time_to_first_token=2.430s
+2026-12-17 17:48:26,431 - INFO - Decode progress: request=115403ec0 generated_tokens=10 elapsed=0.109s rate=82.8 tok/s
+2026-12-17 17:48:26,553 - INFO - Decode progress: request=115403ec0 generated_tokens=20 elapsed=0.232s rate=84.3 tok/s
+2026-12-17 17:48:26,675 - INFO - Decode progress: request=115403ec0 generated_tokens=30 elapsed=0.353s rate=79.3 tok/s
+2026-12-17 17:48:26,796 - INFO - Decode progress: request=115403ec0 generated_tokens=40 elapsed=0.474s rate=82.3 tok/s
+2026-12-17 17:48:26,850 - INFO - Decode completed: request=115403ec0 generated_tokens=44 elapsed=0.528s rate=81.4 tok/s finish_reason=stop
+2026-12-17 17:48:26,895 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2455 generated_tokens=44 elapsed=3.007s prefill=1037.9 tok/s decode=83.3 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64437 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:26,903 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:26,906 - INFO - Generation queued: request=1159eaea0 prompt_tokens=4064 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:26,906 - INFO - Prefill started: request=1159eaea0 backend=continuous_batching prompt_tokens=4064 images=0 audio=0 videos=0
+2026-12-17 17:48:28,625 - INFO - Prefill progress: request=1159eaea0 tokens=4063/4064 (100.0%)
+2026-12-17 17:48:28,640 - INFO - Prefill completed: request=1159eaea0 prompt_tokens=4064 cached_tokens=2454 elapsed=1.648s rate=2466.4 tok/s
+2026-12-17 17:48:28,649 - INFO - Decode started: request=1159eaea0 time_to_first_token=1.746s
+2026-12-17 17:48:28,760 - INFO - Decode progress: request=1159eaea0 generated_tokens=10 elapsed=0.111s rate=82.9 tok/s
+2026-12-17 17:48:28,883 - INFO - Decode progress: request=1159eaea0 generated_tokens=20 elapsed=0.234s rate=79.1 tok/s
+2026-12-17 17:48:29,006 - INFO - Decode progress: request=1159eaea0 generated_tokens=30 elapsed=0.357s rate=79.1 tok/s
+2026-12-17 17:48:29,127 - INFO - Decode progress: request=1159eaea0 generated_tokens=40 elapsed=0.478s rate=84.5 tok/s
+2026-12-17 17:48:29,249 - INFO - Decode progress: request=1159eaea0 generated_tokens=50 elapsed=0.600s rate=79.7 tok/s
+2026-12-17 17:48:29,364 - INFO - Decode completed: request=1159eaea0 generated_tokens=59 elapsed=0.715s rate=81.1 tok/s finish_reason=stop
+2026-12-17 17:48:29,387 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=4064 generated_tokens=59 elapsed=2.489s prefill=2466.4 tok/s decode=82.5 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64439 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:29,393 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:29,394 - INFO - Generation queued: request=115401d90 prompt_tokens=2452 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:29,394 - INFO - Prefill started: request=115401d90 backend=continuous_batching prompt_tokens=2452 images=0 audio=0 videos=0
+2026-12-17 17:48:31,055 - INFO - Prefill progress: request=115401d90 tokens=2048/2452 (83.5%)
+2026-12-17 17:48:31,706 - INFO - Prefill progress: request=115401d90 tokens=2376/2452 (96.9%)
+2026-12-17 17:48:31,815 - INFO - Prefill progress: request=115401d90 tokens=2451/2452 (100.0%)
+2026-12-17 17:48:31,830 - INFO - Prefill completed: request=115401d90 prompt_tokens=2452 cached_tokens=0 elapsed=2.385s rate=1028.2 tok/s
+2026-12-17 17:48:31,837 - INFO - Decode started: request=115401d90 time_to_first_token=2.445s
+2026-12-17 17:48:31,946 - INFO - Decode progress: request=115401d90 generated_tokens=10 elapsed=0.108s rate=79.4 tok/s
+2026-12-17 17:48:32,049 - INFO - Decode completed: request=115401d90 generated_tokens=18 elapsed=0.211s rate=80.4 tok/s finish_reason=stop
+2026-12-17 17:48:32,093 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2452 generated_tokens=18 elapsed=2.704s prefill=1028.2 tok/s decode=85.2 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:32,100 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:32,101 - INFO - Generation queued: request=1159e8860 prompt_tokens=2498 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:32,101 - INFO - Prefill started: request=1159e8860 backend=continuous_batching prompt_tokens=2498 images=0 audio=0 videos=0
+2026-12-17 17:48:32,279 - INFO - Prefill progress: request=1159e8860 tokens=2497/2498 (100.0%)
+2026-12-17 17:48:32,293 - INFO - Prefill completed: request=1159e8860 prompt_tokens=2498 cached_tokens=2451 elapsed=0.105s rate=23690.2 tok/s
+2026-12-17 17:48:32,302 - INFO - Decode started: request=1159e8860 time_to_first_token=0.202s
+2026-12-17 17:48:32,410 - INFO - Decode progress: request=1159e8860 generated_tokens=10 elapsed=0.108s rate=80.6 tok/s
+2026-12-17 17:48:32,531 - INFO - Decode progress: request=1159e8860 generated_tokens=20 elapsed=0.229s rate=85.0 tok/s
+2026-12-17 17:48:32,559 - INFO - Decode completed: request=1159e8860 generated_tokens=22 elapsed=0.257s rate=81.6 tok/s finish_reason=stop
+2026-12-17 17:48:32,595 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2498 generated_tokens=22 elapsed=0.500s prefill=23690.2 tok/s decode=85.5 tok/s finish_reason=stop in_flight=0
+INFO:     127.0.0.1:64441 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:32,602 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:32,604 - INFO - Generation queued: request=1154025a0 prompt_tokens=2449 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:32,604 - INFO - Prefill started: request=1154025a0 backend=continuous_batching prompt_tokens=2449 images=0 audio=0 videos=0
+2026-12-17 17:48:34,269 - INFO - Prefill progress: request=1154025a0 tokens=2048/2449 (83.6%)
+2026-12-17 17:48:34,914 - INFO - Prefill progress: request=1154025a0 tokens=2377/2449 (97.1%)
+2026-12-17 17:48:35,087 - INFO - Prefill progress: request=1154025a0 tokens=2448/2449 (100.0%)
+2026-12-17 17:48:35,100 - INFO - Prefill completed: request=1154025a0 prompt_tokens=2449 cached_tokens=0 elapsed=2.443s rate=1002.3 tok/s
+2026-12-17 17:48:35,109 - INFO - Decode started: request=1154025a0 time_to_first_token=2.506s
+2026-12-17 17:48:35,219 - INFO - Decode progress: request=1154025a0 generated_tokens=10 elapsed=0.111s rate=82.4 tok/s
+2026-12-17 17:48:35,340 - INFO - Decode progress: request=1154025a0 generated_tokens=20 elapsed=0.231s rate=80.0 tok/s
+2026-12-17 17:48:35,417 - INFO - Decode completed: request=1154025a0 generated_tokens=26 elapsed=0.309s rate=81.0 tok/s finish_reason=stop
+2026-12-17 17:48:35,460 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2449 generated_tokens=26 elapsed=2.862s prefill=1002.3 tok/s decode=84.3 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64442 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:35,467 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:35,469 - INFO - Generation queued: request=1159ebe00 prompt_tokens=2504 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:35,469 - INFO - Prefill started: request=1159ebe00 backend=continuous_batching prompt_tokens=2504 images=0 audio=0 videos=0
+2026-12-17 17:48:35,649 - INFO - Prefill progress: request=1159ebe00 tokens=2503/2504 (100.0%)
+2026-12-17 17:48:35,663 - INFO - Prefill completed: request=1159ebe00 prompt_tokens=2504 cached_tokens=2448 elapsed=0.108s rate=23195.9 tok/s
+2026-12-17 17:48:35,672 - INFO - Decode started: request=1159ebe00 time_to_first_token=0.205s
+2026-12-17 17:48:35,780 - INFO - Decode progress: request=1159ebe00 generated_tokens=10 elapsed=0.108s rate=83.4 tok/s
+2026-12-17 17:48:35,900 - INFO - Decode progress: request=1159ebe00 generated_tokens=20 elapsed=0.228s rate=85.1 tok/s
+2026-12-17 17:48:36,020 - INFO - Decode progress: request=1159ebe00 generated_tokens=30 elapsed=0.348s rate=83.5 tok/s
+2026-12-17 17:48:36,144 - INFO - Decode progress: request=1159ebe00 generated_tokens=40 elapsed=0.472s rate=79.0 tok/s
+2026-12-17 17:48:36,185 - INFO - Decode completed: request=1159ebe00 generated_tokens=43 elapsed=0.513s rate=81.8 tok/s finish_reason=stop
+2026-12-17 17:48:36,228 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2504 generated_tokens=43 elapsed=0.765s prefill=23195.9 tok/s decode=83.8 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64443 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:36,235 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:36,237 - INFO - Generation queued: request=1159e9640 prompt_tokens=2565 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:36,237 - INFO - Prefill started: request=1159e9640 backend=continuous_batching prompt_tokens=2565 images=0 audio=0 videos=0
+2026-12-17 17:48:36,417 - INFO - Prefill progress: request=1159e9640 tokens=2564/2565 (100.0%)
+2026-12-17 17:48:36,431 - INFO - Prefill completed: request=1159e9640 prompt_tokens=2565 cached_tokens=2503 elapsed=0.107s rate=24067.8 tok/s
+2026-12-17 17:48:36,440 - INFO - Decode started: request=1159e9640 time_to_first_token=0.205s
+2026-12-17 17:48:36,547 - INFO - Decode progress: request=1159e9640 generated_tokens=10 elapsed=0.108s rate=80.7 tok/s
+2026-12-17 17:48:36,668 - INFO - Decode progress: request=1159e9640 generated_tokens=20 elapsed=0.229s rate=80.2 tok/s
+2026-12-17 17:48:36,789 - INFO - Decode progress: request=1159e9640 generated_tokens=30 elapsed=0.350s rate=82.4 tok/s
+2026-12-17 17:48:36,912 - INFO - Decode progress: request=1159e9640 generated_tokens=40 elapsed=0.472s rate=85.2 tok/s
+2026-12-17 17:48:37,033 - INFO - Decode progress: request=1159e9640 generated_tokens=50 elapsed=0.594s rate=84.2 tok/s
+2026-12-17 17:48:37,155 - INFO - Decode progress: request=1159e9640 generated_tokens=60 elapsed=0.715s rate=80.0 tok/s
+2026-12-17 17:48:37,183 - INFO - Decode completed: request=1159e9640 generated_tokens=62 elapsed=0.743s rate=82.1 tok/s finish_reason=stop
+2026-12-17 17:48:37,227 - INFO - Request completed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False backend=continuous_batching prompt_tokens=2565 generated_tokens=62 elapsed=0.997s prefill=24067.8 tok/s decode=83.4 tok/s finish_reason=tool_calls in_flight=0
+INFO:     127.0.0.1:64444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-17 17:48:37,234 - INFO - Request started: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False in_flight=1
+2026-12-17 17:48:37,236 - INFO - Generation queued: request=115402ed0 prompt_tokens=2645 max_tokens=4096 images=0 audio=0 videos=0
+2026-12-17 17:48:37,236 - INFO - Prefill started: request=115402ed0 backend=continuous_batching prompt_tokens=2645 images=0 audio=0 videos=0
+2026-12-17 17:48:37,439 - INFO - Prefill progress: request=115402ed0 tokens=2644/2645 (100.0%)
+2026-12-17 17:48:37,453 - INFO - Prefill completed: request=115402ed0 prompt_tokens=2645 cached_tokens=2564 elapsed=0.130s rate=20376.5 tok/s
+2026-12-17 17:48:37,461 - INFO - Decode started: request=115402ed0 time_to_first_token=0.226s
+2026-12-17 17:48:37,569 - INFO - Decode progress: request=115402ed0 generated_tokens=10 elapsed=0.108s rate=84.7 tok/s
+2026-12-17 17:48:37,692 - INFO - Decode progress: request=115402ed0 generated_tokens=20 elapsed=0.231s rate=82.9 tok/s
+2026-12-17 17:48:37,796 - INFO - Decode completed: request=115402ed0 generated_tokens=28 elapsed=0.335s rate=80.6 tok/s finish_reason=stop
+2026-12-17 17:48:37,827 - WARNING - Invalid tool call '\n<function=memory>\n<parameter=params>\n{"query": "thai", "source_id: \'all\'"}\n</parameter>\n</function>\n': ':' expected after dictionary key (<unknown>, line 1)
+2026-12-17 17:48:37,827 - WARNING - Request failed: endpoint=/chat/completions model=/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 stream=False error=The model generated tool calls, but none could be parsed. in_flight=0
+2026-12-17 17:48:37,827 - ERROR - Chat completion generation failed: The model generated tool calls, but none could be parsed.
+Traceback (most recent call last):
+  File "/Users/joao/llm-eval/mlx-vlm-0.8.4/lib/python3.12/site-packages/mlx_vlm/server/openai.py", line 2904, in chat_completions_endpoint
+    tc = parse_tools(full_text, finish_reason=finish_reason)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/joao/llm-eval/mlx-vlm-0.8.4/lib/python3.12/site-packages/mlx_vlm/server/responses_state.py", line 608, in parse_assistant_tool_calls
+    result.raise_if_failed(finish_reason)
+  File "/Users/joao/llm-eval/mlx-vlm-0.8.4/lib/python3.12/site-packages/mlx_vlm/tools/types.py", line 32, in raise_if_failed
+    raise ToolCallParseError(
+mlx_vlm.tools.types.ToolCallParseError: The model generated tool calls, but none could be parsed.
+INFO:     127.0.0.1:64445 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-17 17:48:38,053 - INFO - Unloading text_generation model: /Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34 (adapter=None)
+2026-12-17 17:48:38,056 - INFO - Stopping response generator.
+2026-12-17 17:48:38,132 - INFO - Model caches cleared.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2535]

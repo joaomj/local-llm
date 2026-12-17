@@ -1,0 +1,89 @@
+{
+ "config": {
+  "id": "lfm3-1.7b-mlx-4bit",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit",
+  "mlx": {
+   "repo": "LiquidAI/LFM3-1.7B-MLX-4bit",
+   "revision": "91f34088d6946482cbcae11b85d4657093618c34"
+  },
+  "sampling": {
+   "temperature": 0.1,
+   "top_k": 50,
+   "repetition_penalty": 1.1
+  },
+  "sampling_source": "LiquidAI LFM3-1.7B model card, General: temperature 0.1, top_k 50, repetition_penalty 1.1",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048,
+  "notes": "Liquid's 4-bit MLX weights (0.97 GB), served by mlx-vlm; 4-bit is the size Liquid's MLX guide uses for LFM3-1.7B. Thinking off, the low-latency setting; Liquid's card calls it inconsistent on reasoning-heavy tasks. 1.73B dense.",
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "runtime": {
+  "mlx_vlm": "0.8.4",
+  "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "port": 8090,
+  "server_args": [
+   "--max-kv-size",
+   "32768"
+  ],
+  "server_env": {
+   "APC_ENABLED": "1",
+   "APC_DISK_ENABLED": "0",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 300,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 60,
+   "abort_free_pct": 8,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v2",
+ "samples": 3,
+ "only": "",
+ "start_free_pct": 78,
+ "start_swap_mb": 119,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "mlx-vlm 0.8.4 mlx 0.32.5",
+ "server": {
+  "status": "healthy",
+  "loaded_model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+  "model_ready": true,
+  "preload_in_progress": false,
+  "preload_failures": {},
+  "model_load_progress": {
+   "stage": "ready",
+   "stage_percent": null,
+   "model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+   "elapsed_seconds": 0.7327490829920862,
+   "updated_at": 1797540462.8551402,
+   "adapter_path": null
+  },
+  "loaded_adapter": null,
+  "loaded_models": {
+   "text_generation": {
+    "model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+    "adapter": null,
+    "model_kind": "text_generation"
+   }
+  },
+  "loaded_context_size": null,
+  "configured_context_limit": 32768,
+  "effective_context_limit": 32768,
+  "loaded_tool_parser": "qwen3_coder",
+  "continuous_batching_enabled": true,
+  "apc_enabled": true
+ }
+}

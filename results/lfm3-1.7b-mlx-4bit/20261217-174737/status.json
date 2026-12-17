@@ -1,0 +1,15 @@
+{
+ "state": "failed",
+ "config": "lfm3-1.7b-mlx-4bit",
+ "pid": 2512,
+ "updated": "2026-12-17T17:48:38",
+ "error": "HTTP Error 500: Internal Server Error",
+ "memory": {
+  "peak_rss_mb": 1396,
+  "mlx_peak_mb": 2068,
+  "min_free_pct": 65,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 57
+ }
+}
