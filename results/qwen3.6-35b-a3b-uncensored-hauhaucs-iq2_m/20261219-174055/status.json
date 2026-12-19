@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "qwen3.6-35b-a3b-uncensored-hauhaucs-iq2_m",
+ "pid": 30612,
+ "updated": "2026-12-19T17:41:29",
+ "error": "watchdog stopped the server: free memory 7% < 8%",
+ "memory": {
+  "peak_rss_mb": 7813,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_free_pct": 7,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 2,
+  "samples": 30
+ },
+ "memory_after": {
+  "cleaned": true,
+  "free_pct": 79,
+  "pressure_level": 1,
+  "swap_mb": 0
+ }
+}

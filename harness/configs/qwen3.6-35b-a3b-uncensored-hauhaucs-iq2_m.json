@@ -1,0 +1,26 @@
+{
+  "id": "qwen3.6-35b-a3b-uncensored-hauhaucs-iq2_m",
+  "family": "qwen3.6",
+  "source": "https://huggingface.co/HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+  "gguf": {
+    "url": "https://huggingface.co/HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive/resolve/main/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf",
+    "file": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf",
+    "repo": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+    "sha256": "ba3a1d47a604f17ef74d913f9a9d9a2b456acc6925e7b168bfa2e6527246011c",
+    "bytes": 11659235456
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "sampling_source": "Model card, thinking mode (default), general: temperature 1.0, top_p 0.95, top_k 20, presence_penalty 1.5",
+  "notes": "Uncensored (HauhauCS Aggressive abliteration) Qwen3.6 MoE: 35B total, about 3B active, Apache-2.0, served by llama.cpp, thinking on by default. File 11.66 GB fails the 6.5 GB limit in CANDIDATES.md, but active parameters and per-token reads (about 3B active at IQ2_M, roughly 1 GB per token) pass; the question is whether file plus KV fits the 16 GB Mac without swap. The card says keep at least 128K context to preserve thinking quality; the user caps context at 32K (the hardware-sensible maximum here), so ctx_size is 32768 and thinking quality may suffer. Vision projector not used; text only. KV cache is q8_0 (about 340 MB at 32K instead of 671 MB at f16, near-lossless at these lengths). abort_swap_growth_mb 4096 and abort_pressure_level 99 override the global watchdog aborts for this config only: the 11.66 GB file plus KV swaps about 1 GB and hits OS pressure level 4 on the 16 GB Mac (observed 2026-12-19), and the run should finish to measure quality; the report still scores the no-swap gate as FAIL. At pressure 4 macOS may jetsam other apps on the mini, so run nothing else there meanwhile.",
+  "ctx_size": 32768,
+  "server_args": ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0"],
+  "abort_swap_growth_mb": 4096,
+  "abort_pressure_level": 99,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

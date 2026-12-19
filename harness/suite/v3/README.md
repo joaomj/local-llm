@@ -24,7 +24,7 @@ Run one model, end to end (queue on the Mac mini, wait, fetch, report):
 ./run_one.sh CONFIG_ID
 ```
 
-That is suite v3 plus vibes recording, with hard turn limits (4 tool steps, the same
+That is suite v3 only, with hard turn limits (4 tool steps, the same
 call at most twice, 240 s per turn — small models doomloop) and Mac memory handed
 back afterwards. Weights are downloaded once and never deleted by the harness.
 Extra collect flags go after the config id, e.g. `./run_one.sh CONFIG_ID --samples 1`.
@@ -37,7 +37,8 @@ Imladris SQL — v2 is kept for a later integration check on a winner, not as a 
 ## Vibes
 
 `vibes.json` holds 12 short conversational cases, adapted from finrod's model
-`-eval. They are recorded by default (skip with `--skip-vibes`) into vibes.jsonl and are **not** scored by
+`-eval. They are recorded only on request (`./run_one.sh CONFIG_ID --vibes`; collect skips them
+with `--skip-vibes`, which `run_one.sh` passes by default) into vibes.jsonl and are **not** scored by
 `check_case`. After two runs exist, judge them blind and pairwise:
 
     python3 -m lleval.vibes build RUN_A RUN_B --out /tmp/vibes-packets

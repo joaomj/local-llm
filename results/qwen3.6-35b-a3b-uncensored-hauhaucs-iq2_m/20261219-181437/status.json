@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "qwen3.6-35b-a3b-uncensored-hauhaucs-iq2_m",
+ "pid": 31703,
+ "updated": "2026-12-19T18:17:32",
+ "error": "watchdog stopped the server: swap grew 1058 MB > 1024 MB",
+ "memory": {
+  "peak_rss_mb": 11027,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 4,
+  "swap_growth_mb": 1058,
+  "max_pressure_level": 2,
+  "samples": 159
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 81,
+  "pressure_level": 1,
+  "swap_mb": 1050
+ }
+}

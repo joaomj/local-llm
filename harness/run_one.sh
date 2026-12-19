@@ -5,9 +5,12 @@
 #   ./run_one.sh CONFIG_ID [extra collect flags...]
 #   ./run_one.sh lfm3-1.7b-mlx-4bit
 #   ./run_one.sh muse-glimmer-15-30b-uncensored-iq2_xxs --samples 1
+#   ./run_one.sh lfm3-1.7b-mlx-4bit --vibes          # also record vibes cases
 #
-# Defaults: suite v3 (neutral tools: web search, emulated memory search, conversation,
-# hallucination checks) plus vibes recording, 4 tool steps and 240 s per turn at most.
+# Defaults: suite v3 only (neutral tools: web search, emulated memory search, conversation,
+# hallucination checks), 4 tool steps and 240 s per turn at most. Vibes recording is separate
+# because it costs generation time and tokens: pass --vibes to ./run_one.sh to record it,
+# e.g. ./run_one.sh CONFIG_ID --vibes (judging afterwards is lleval.vibes, also separate).
 # Weights are only downloaded, never deleted. The Mac's memory is handed back after the run
 # (see mac/cleanup.sh and memory_after in the run's status.json). Re-running is safe:
 # downloads are skipped when present, and a resumed run dir skips finished cases.
@@ -21,7 +24,7 @@ export MAC
 # Local interruption does not stop the Mac run: it continues in tmux; reattach to watch or let it finish.
 trap 'echo "interrupted locally; the run continues in tmux session lleval-queue on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue)" >&2; exit 130' INT TERM
 
-COLLECT_ARGS="--suite v3 --vibes $*"
+COLLECT_ARGS="--suite v3 --skip-vibes $*"
 export COLLECT_ARGS
 echo "== queue $id on the Mac mini in tmux lleval-queue (collect: $COLLECT_ARGS)"
 ./run.sh queue "$id"
@@ -59,6 +62,13 @@ if [ "$rc" -eq 0 ]; then
   ssh -o BatchMode=yes -o ConnectTimeout=5 "$MAC" "export PATH=\$HOME/homebrew/bin:\$PATH; tmux kill-session -t lleval-queue 2>/dev/null; true"
   echo "tmux session lleval-queue closed on $MAC"
 else
-  echo "run did not finish; tmux session lleval-queue may still be running on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue)" >&2
+  # Queue finished but the run failed: the tmux pane is dead (session may linger via remain-on-exit), so close it.
+  # Queue still alive (wait timed out): leave the session running and say how to reattach.
+  if ssh -o BatchMode=yes -o ConnectTimeout=5 "$MAC" "p=\$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null); [ -n \"\$p\" ] && kill -0 \"\$p\" 2>/dev/null"; then
+    echo "run did not finish; tmux session lleval-queue is still running on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue)" >&2
+  else
+    ssh -o BatchMode=yes -o ConnectTimeout=5 "$MAC" "export PATH=\$HOME/homebrew/bin:\$PATH; tmux kill-session -t lleval-queue 2>/dev/null; true"
+    echo "run did not finish; tmux session lleval-queue closed on $MAC" >&2
+  fi
 fi
 exit "$rc"

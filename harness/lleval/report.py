@@ -30,14 +30,18 @@ SUITE_GROUPS = {
 
 def load(run_dir):
     rd = pathlib.Path(run_dir)
-    rows = [json.loads(l) for l in (rd / "cases.jsonl").read_text().splitlines()]
+    cases_file = rd / "cases.jsonl"
+    rows = [json.loads(l) for l in cases_file.read_text().splitlines()] if cases_file.exists() else []
     status = json.loads((rd / "status.json").read_text())
-    meta = json.loads((rd / "meta.json").read_text())
+    # A run killed during model load has no meta.json yet; report what status.json knows.
+    meta_file = rd / "meta.json"
+    meta = json.loads(meta_file.read_text()) if meta_file.exists() else {"config": {"id": status.get("config", "?")}, "suite": status.get("suite", "unknown")}
     # Re-score from the saved transcripts so a fixed check applies to every past run.
-    suite = Suite(meta["suite"])
-    cases = {c["id"]: c for c in suite.cases}
-    for r in rows:
-        r["checks"] = check_case(cases[r["case"]], r["transcript"], suite.tools)
+    if rows:
+        suite = Suite(meta["suite"])
+        cases = {c["id"]: c for c in suite.cases}
+        for r in rows:
+            r["checks"] = check_case(cases[r["case"]], r["transcript"], suite.tools)
     return rd, rows, status, meta
 
 
@@ -93,8 +97,8 @@ def write_report(s):
         if v:
             lines.append("| %s | %d | %.2f s | %.2f s | %.0f | %.1f |" % (name, v["prompt_n"], v["ttft_s"], v["total_s"], v["prompt_per_s"], v["predicted_per_s"]))
     m = s["memory"]
-    lines += ["", "## Memory", "", "Peak server RSS %s MB, server peak %s MB, lowest free memory %s%%, swap growth %s MB, highest pressure level %s." % (
-        m.get("peak_rss_mb"), m.get("server_peak_mb") or m.get("mlx_peak_mb"), m.get("min_free_pct"), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
+    lines += ["", "## Memory", "", "Peak server RSS %s MB, server peak %s MB, lowest available memory %s%%, swap growth %s MB, highest pressure level %s." % (
+        m.get("peak_rss_mb"), m.get("server_peak_mb") or m.get("mlx_peak_mb"), m.get("min_available_pct", m.get("min_free_pct")), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
     if (rd / "vibes.jsonl").exists():
         lines += ["", "Vibes cases were recorded in vibes.jsonl; judge them with `python3 -m lleval.vibes` against another run."]
     (rd / "report.md").write_text("\n".join(lines) + "\n")

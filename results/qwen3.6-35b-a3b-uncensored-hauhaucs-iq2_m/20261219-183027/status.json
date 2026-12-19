@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "qwen3.6-35b-a3b-uncensored-hauhaucs-iq2_m",
+ "pid": 34222,
+ "updated": "2026-12-19T18:34:00",
+ "error": "watchdog stopped the server: memory pressure level 4",
+ "memory": {
+  "peak_rss_mb": 12397,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 3,
+  "swap_growth_mb": 252,
+  "max_pressure_level": 4,
+  "samples": 189
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 82,
+  "pressure_level": 1,
+  "swap_mb": 1239
+ }
+}

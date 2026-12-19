@@ -97,7 +97,7 @@ class Collect(unittest.TestCase):
 
     def test_memory_summary_reports_the_mlx_peak(self):
         collect.run_speed(Suite("v2"), self.server, self.run_dir)
-        (self.run_dir / "memory.csv").write_text("epoch,rss_mb,free_pct,swap_used_mb,pressure_level\n1,900,70,300,1\n2,950,68,300,1\n")
+        (self.run_dir / "memory.csv").write_text("epoch,rss_mb,available_pct,swap_used_mb,pressure_level\n1,900,70,300,1\n2,950,68,300,1\n")
         m = collect.memory_summary(self.run_dir)
         self.assertEqual((m["peak_rss_mb"], m["mlx_peak_mb"], m["swap_growth_mb"]), (950, 2100, 0))
 

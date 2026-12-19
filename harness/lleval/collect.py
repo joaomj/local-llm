@@ -44,8 +44,14 @@ def sh(cmd):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
 
 
-def free_pct():
-    return int(sh("memory_pressure -Q | awk -F': ' '/free percentage/ {sub(\"%\", \"\", $2); print $2}'"))
+# Available memory: (free + inactive) pages as a percentage of total. Inactive pages are
+# reclaimable at no cost, and an mmap'd model file sits largely there. Used for the start gate
+# and sampled for the report. It no longer aborts a run (abort_available_pct is 0): under a big
+# mmap'd model even free+inactive collapses while swap stays at zero (Qwen3.6 aborts, 2026-12-19),
+# so pressure level and swap growth are the watchdog's real backstops. Same awk in mac/watchdog.sh.
+def available_pct():
+    return int(sh("memory_pressure | awk '/^The system has/ {t=$5; sub(/^[^0-9]*/, \"\", t)} "
+                  "/^Pages free:/ {f=$3} /^Pages inactive:/ {i=$3} END {printf \"%d\", (f+i)*100/t}'"))
 
 
 def swap_mb():
@@ -74,15 +80,15 @@ def kill_strays():
             sh("kill -9 %s" % pid)
 
 
-def wait_for_memory(min_free, timeout):
+def wait_for_memory(min_available, timeout):
     deadline = time.time() + timeout
     while True:
-        free, level = free_pct(), pressure()
-        if free >= min_free and level == 1:
-            return free
+        avail, level = available_pct(), pressure()
+        if avail >= min_available and level == 1:
+            return avail
         if time.time() > deadline:
-            raise SystemExit("memory not available: free %d%% (need %d%%), pressure level %d" % (free, min_free, level))
-        log("waiting for memory: free %d%%, pressure %d" % (free, level))
+            raise SystemExit("memory not available: available %d%% (need %d%%), pressure level %d" % (avail, min_available, level))
+        log("waiting for memory: available %d%%, pressure %d" % (avail, level))
         time.sleep(10)
 
 
@@ -139,8 +145,8 @@ class Server:
         self.proc = subprocess.Popen(cmd, stdout=open(self.run_dir / "server.log", "a"), stderr=subprocess.STDOUT, env=env)
         self.watchdog = subprocess.Popen(
             ["sh", str(ROOT / "mac" / "watchdog.sh"), str(self.proc.pid), str(self.run_dir / "memory.csv"),
-             str(self.abort_file), str(swap_mb()), str(MEM["abort_free_pct"]), str(MEM["abort_swap_growth_mb"]),
-             str(MEM["abort_pressure_level"])])
+             str(self.abort_file), str(swap_mb()), str(MEM["abort_available_pct"]), str(self.cfg.get("abort_swap_growth_mb", MEM["abort_swap_growth_mb"])),
+             str(self.cfg.get("abort_pressure_level", MEM["abort_pressure_level"]))])
         deadline = time.time() + RUNTIME["load_timeout_s"]
         while time.time() < deadline:
             self.check_alive()
@@ -347,7 +353,7 @@ def memory_summary(run_dir):
     peaks = [p for p in peaks if p]
     peak_mb = round(max(peaks) * 1000) if peaks else None
     return {"peak_rss_mb": max(r[1] for r in rows), "server_peak_mb": peak_mb, "mlx_peak_mb": peak_mb,
-            "min_free_pct": min(r[2] for r in rows),
+            "min_available_pct": min(r[2] for r in rows),
             "swap_growth_mb": max(r[3] for r in rows) - rows[0][3], "max_pressure_level": max(r[4] for r in rows),
             "samples": len(rows)}
 
@@ -396,11 +402,11 @@ def release_memory():
     kill_strays()
     cleaned = True
     try:
-        free = wait_for_memory(MEM["min_free_pct_to_start"], MEM["recover_timeout_s"])
+        avail = wait_for_memory(MEM["min_free_pct_to_start"], MEM["recover_timeout_s"])
     except SystemExit as e:
         log(str(e))
-        cleaned, free = False, free_pct()
-    state = {"cleaned": cleaned, "free_pct": free, "pressure_level": pressure(), "swap_mb": swap_mb()}
+        cleaned, avail = False, available_pct()
+    state = {"cleaned": cleaned, "available_pct": avail, "pressure_level": pressure(), "swap_mb": swap_mb()}
     log("memory released: %s" % state)
     return state
 
@@ -453,7 +459,7 @@ def main():
         else:
             version = sh("%s --version 2>&1 | head -1" % RUNTIME.get("llama_server", {}).get("bin", "llama-server"))
         meta = {"config": cfg, "backend": server.backend, "runtime": RUNTIME, "suite": a.suite, "samples": a.samples, "only": a.only,
-                "start_free_pct": base_free, "start_swap_mb": swap_mb(),
+                "start_available_pct": base_free, "start_swap_mb": swap_mb(),
                 "mac": sh("sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion").split("\n"),
                 "server_version": version}
         server.start(model)
@@ -462,7 +468,8 @@ def main():
         write_status(run_dir, state="cases")
         run_cases(suite, server, run_dir, a.samples, set(filter(None, a.only.split(","))),
                   max_steps=a.max_tool_steps, deadline_s=a.case_timeout)
-        if suite.vibes and not a.skip_vibes and a.vibes is not False:
+        # Explicit --vibes wins over --skip-vibes, so callers can flip the default either way.
+        if suite.vibes and (a.vibes if a.vibes is not None else not a.skip_vibes):
             write_status(run_dir, state="vibes")
             run_vibes(suite, server, run_dir, a.samples, max_steps=a.max_tool_steps, deadline_s=a.case_timeout)
         if not a.skip_speed:
