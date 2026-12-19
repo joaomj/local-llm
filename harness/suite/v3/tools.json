@@ -1,0 +1,78 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_web",
+   "description": "Search the web for current or factual information: news, prices, exchange rates, schedules, people, companies, documentation. Returns page titles, URLs, dates, and highlights.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Describe the ideal page in natural language, not just keywords."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "fetch_url",
+   "description": "Read the full text of web pages by URL, when search highlights are not enough.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Page URLs to read."
+     }
+    },
+    "required": [
+     "urls"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "memory_search",
+   "description": "Search what the user told you in past conversations. Give plain words or a short phrase from the question, such as a name or a topic. Returns matching excerpts, or says that nothing matched.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain words to search past conversations for."
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_datetime",
+   "description": "Get the current date and time where the user lives.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ }
+]

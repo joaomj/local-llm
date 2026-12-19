@@ -1,6 +1,11 @@
 {
   "mlx_vlm": "0.8.4",
   "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "llama_server": {
+    "bin": "llama-server",
+    "args": ["--jinja", "-np", "1", "--flash-attn", "on", "--no-mmproj"]
+  },
+  "gguf_dir": "~/llm-eval/models",
   "port": 8090,
   "server_args": [
     "--max-kv-size",

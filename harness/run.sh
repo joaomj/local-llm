@@ -1,7 +1,9 @@
 #!/bin/sh
 # Drive runs on the Mac mini from this machine.
 #   ./run.sh collect <config-id> [collect args...]   sync code, start one detached run on the Mac
-#   ./run.sh queue <config-id>...                    sync code, download and run each config in order, detached
+#   ./run.sh queue <config-id>...                    sync code, download and run each config in order,
+#                                                    detached in tmux session lleval-queue on the Mac
+#                                                    (closes itself when the queue ends; nohup fallback if no tmux)
 #   ./run.sh wait [max-minutes] [regex]              poll the queue every 10 s until it ends, stalls, or dies,
 #                                                    or until a new queue log line matches regex
 #   ./run.sh status                                  latest run's status and log tail
@@ -31,8 +33,18 @@ case "${1:-}" in
       echo "a queue is already running" >&2; exit 1
     fi
     sync_code
-    mac "mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && \
-      nohup sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo started queue pid \$!"
+    cargs=$(printf %s "${COLLECT_ARGS:-}" | sed "s/'/'\\\\''/g")
+    # Run the queue inside a tmux session on the Mac: the run survives ssh drops and stays
+    # inspectable (ssh -t $MAC tmux attach -t lleval-queue). The session closes itself when
+    # queue.sh exits (output still lands in logs/queue.log). No tmux on the Mac: nohup fallback.
+    mac "export PATH=\$HOME/homebrew/bin:\$PATH; mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && \
+      if command -v tmux >/dev/null 2>&1; then \
+        tmux kill-session -t lleval-queue 2>/dev/null; \
+        tmux new-session -d -s lleval-queue \"COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1\"; \
+        echo \"started tmux session lleval-queue on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue)\"; \
+      else \
+        nohup env COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo \"started queue pid \$! (no tmux on Mac; nohup fallback)\"; \
+      fi"
     ;;
   wait)
     max_s=$(( ${2:-240} * 60 )); start=$(date +%s); seen=0; last_progress=$start; last_sig=""; first=yes
@@ -69,7 +81,8 @@ case "${1:-}" in
     ;;
   stop)
     # The [x] patterns keep pkill from matching this remote shell, whose command line contains the pattern.
-    mac 'p=$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null); [ -n "$p" ] && kill -TERM "$p" 2>/dev/null && echo "queue stopped"
+    mac 'export PATH="$HOME/homebrew/bin:$PATH"; tmux kill-session -t lleval-queue 2>/dev/null && echo "tmux session lleval-queue closed"
+      p=$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null); [ -n "$p" ] && kill -TERM "$p" 2>/dev/null && echo "queue stopped"
       pkill -TERM -f "[l]leval.collect" && echo "collect stop sent; cleanup takes about 90 s" || echo "no collect running"'
     ;;
   *) echo "usage: $0 collect <id> [args] | queue <id>... | wait [max-min] | status | fetch | stop" >&2; exit 2 ;;

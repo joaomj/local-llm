@@ -7,7 +7,7 @@ models=~/llm-eval/models
 p=$(cat logs/queue.pid 2>/dev/null)
 if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then echo ALIVE; else echo DEAD; fi
 stat -f %m logs/*.log "$models"/* 2>/dev/null | sort -n | tail -1
-ls -l "$models" | awk '{s += $5} END {print s}'
+ls -l "$models" 2>/dev/null | awk '{s += $5} END {print s}'
 latest=$(ls -t logs/collect-*.log 2>/dev/null | head -1)
 [ -n "$latest" ] && tail -1 "$latest" | cut -c1-120 || echo
 echo ---

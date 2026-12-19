@@ -2,12 +2,14 @@
 
 Objective checks only; no model judges. The suite mirrors Finrod as of finrod commit `a8b8d67` and imladris commit `45bdc9e`:
 
+> **Scope:** v2 is the Finrod-integration test. Its `memory`/`library` tools demand raw Imladris SQL, so a v2 failure can mean “bad tool design for a small model” rather than “bad model”. Run the neutral suite v3 first (`suite/v3/README.md`); use v2 to judge readiness for Finrod itself, not as the first gate.
+
 - `finrod.md`: Finrod's system prompt, `server/prompts/finrod.md`, verbatim.
 - `note.txt`: the note Finrod adds to the latest user message on every request (`noteFor(true)` in `server/chat.ts`).
 - `tools.json`: Finrod's five tools with their descriptions and parameters (`server/research.ts`, `server/memory.ts`, `server/clock.ts`).
 - `imladris.sql`: Imladris's schema; `memory.json` holds the rows. The harness builds a SQLite file from both and runs the model's SQL against it with Imladris's read-only rules.
 
-`python3 -m unittest discover -s tests` fails when the Finrod or Imladris copies drift from the repositories in `~/projects`.
+`python3 -m unittest discover -s tests` fails when the Finrod or Imladris copies drift from the repositories in `~/projects`. (That drift check is v2-only; v3 has no Finrod/Imladris copies to drift.)
 
 ## Groups
 

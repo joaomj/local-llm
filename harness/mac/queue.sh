@@ -1,39 +1,57 @@
 #!/bin/sh
-# Install the pinned mlx-vlm once, then download and run each config in order, one at a time.
+# Download each config's weights (pinned MLX snapshot or one GGUF file), then run them in order, one at a time.
+# The backend follows the config: an "mlx" section is served by the pinned mlx-vlm, a "gguf" section by llama-server.
 # Runs on the Mac, detached (see run.sh queue) or in a terminal.
-# Usage: queue.sh <config-id>...
+# Usage: queue.sh <config-id>...   (extra collect flags via COLLECT_ARGS, e.g. COLLECT_ARGS="--suite v3 --vibes")
+# Plain ssh PATH misses Joao's homebrew (~/homebrew/bin holds uv/hf); login shells get it, we add it here.
+export PATH="$HOME/homebrew/bin:$PATH"
 # Log: ~/projects/local-llm/logs/queue.log under run.sh. Lines starting with "QUEUE" mark progress; "QUEUE END" is always last.
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p ~/projects/local-llm/logs ~/projects/local-llm/results
 echo $$ > ~/projects/local-llm/logs/queue.pid
 trap 'echo "QUEUE END $(date +%H:%M:%S)"; rm -f ~/projects/local-llm/logs/queue.pid' EXIT
 trap 'echo "QUEUE stopped by signal"; kill $child 2>/dev/null; wait $child; exit 1' TERM INT
-read -r py version <<EOF2
-$(python3 -c "import json, os; r=json.load(open('runtime.json')); print(os.path.expanduser(r['python']), r['mlx_vlm'])")
+read -r py version gguf_dir <<EOF2
+$(python3 -c "import json, os; r=json.load(open('runtime.json')); print(os.path.expanduser(r['python']), r['mlx_vlm'], os.path.expanduser(r.get('gguf_dir', '~/llm-eval/models')))")
 EOF2
-if [ "$("$py" -c 'import mlx_vlm; print(mlx_vlm.__version__)' 2>/dev/null)" != "$version" ]; then
-  echo "QUEUE install mlx-vlm $version $(date +%H:%M:%S)"
-  venv=$(dirname "$(dirname "$py")")
-  uv venv -q --python 3.12 "$venv" && uv pip install -q --python "$py" "mlx-vlm==$version" || { echo "QUEUE install-failed"; exit 1; }
-fi
+mlx_ready=0
+ensure_mlx() {
+  [ "$mlx_ready" = 1 ] && return 0
+  if [ "$($py -c 'import mlx_vlm; print(mlx_vlm.__version__)' 2>/dev/null)" != "$version" ]; then
+    echo "QUEUE install mlx-vlm $version $(date +%H:%M:%S)"
+    venv=$(dirname "$(dirname "$py")")
+    uv venv -q --python 3.12 "$venv" && uv pip install -q --python "$py" "mlx-vlm==$version" || { echo "QUEUE install-failed"; exit 1; }
+  fi
+  mlx_ready=1
+}
 for id in "$@"; do
-  read -r repo rev <<EOF2
-$(python3 -c "import json; m=json.load(open('configs/$id.json')).get('mlx') or {}; print(m.get('repo', ''), m.get('revision', ''))")
+  read -r backend repo rev file <<EOF2
+$(python3 -c "import json; c=json.load(open('configs/$id.json')); m=c.get('mlx'); g=c.get('gguf'); print(('mlx '+m['repo']+' '+m['revision']+' -') if m else (('llama '+(g.get('repo') or g['url'].split('/resolve/')[0].replace('https://huggingface.co/',''))+' - '+g['file']) if g else ('none - - -')))")
 EOF2
-  if [ -z "$rev" ]; then
-    echo "QUEUE skip $id: no mlx repo and revision in configs/$id.json"
+  if [ "$backend" = none ]; then
+    echo "QUEUE skip $id: no mlx or gguf section in configs/$id.json"
     continue
   fi
   echo "QUEUE download $id $(date +%H:%M:%S)"
-  # Files already in the Hugging Face cache are not downloaded again.
-  "$(dirname "$py")/hf" download "$repo" --revision "$rev" > /dev/null &
+  if [ "$backend" = mlx ]; then
+    ensure_mlx
+    # Files already in the Hugging Face cache are not downloaded again.
+    "$(dirname "$py")/hf" download "$repo" --revision "$rev" > /dev/null &
+  else
+    mkdir -p "$gguf_dir"
+    hf_bin="$(command -v hf || echo "$(dirname "$py")/hf")"
+    "$hf_bin" download "$repo" "$file" --local-dir "$gguf_dir" > /dev/null &
+  fi
   child=$!
   if ! wait $child; then
     echo "QUEUE download-failed $id"
     continue
   fi
   echo "QUEUE collect $id $(date +%H:%M:%S)"
-  python3 -m lleval.collect --config "configs/$id.json" > ~/projects/local-llm/logs/collect-$id-$(date +%Y%m%d-%H%M%S).log 2>&1 &
+  # Intentional word splitting: COLLECT_ARGS carries flags such as --suite v3 --vibes.
+  python3 -m lleval.collect --config "configs/$id.json" $COLLECT_ARGS > ~/projects/local-llm/logs/collect-$id-$(date +%Y%m%d-%H%M%S).log 2>&1 &
   child=$!; wait $child
   echo "QUEUE collect-exit $id $?"
+  # Hand memory back before the next model, whatever happened above. Weights stay put.
+  sh mac/cleanup.sh || echo "QUEUE memory-cleanup-failed $id"
 done

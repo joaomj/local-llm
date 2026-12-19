@@ -2,7 +2,7 @@
 
 A model is a candidate for Finrod's local chat model only if it meets every rule below on the Mac mini.
 
-Target machine: Apple M4, 16 GB unified memory, mlx-vlm `0.8.4` (see `runtime.json`), one request at a time. The size limits below come from earlier llama.cpp `b12785` runs.
+Target machine: Apple M4, 16 GB unified memory, one request at a time, served by mlx-vlm `0.8.4` (MLX configs) or llama-server (GGUF configs) — see `runtime.json`. The size limits below come from earlier llama.cpp `b12785` runs.
 
 ## Size limits
 
@@ -57,14 +57,16 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. That 
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Check the size limits above. No download is needed.
-2. Run the suite on the Mac mini (`./run.sh queue <config-id>`). The automatic pass rules cover memory and speed, and they cost nothing.
-3. Read the behavior scores in `report.md` (`python3 -m lleval.report <run-dir>`). Suite v2 has no model judges; every score is an automatic check (see `suite/v2/README.md`). Chat quality is judged by the user in real use.
+2. Neutral suite v3 plus vibes on the Mac mini, one model at a time (`./run_one.sh <config-id>`). This is the whole gate for now: conversation quality and vibes, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's Imladris SQL tools. Many past v2 failures traced to that tool design, so v2 is not evidence about these models yet; it can return later as an integration test for a winner.
+3. Read the scores in `report.md` (`python3 -m lleval.report <run-dir>`; `--compare` writes one table per suite), then the blind vibes pairs (`python3 -m lleval.vibes`). Chat quality in real use is still judged by the user.
+
+Each run is self-contained and hardened: it takes the model as its one parameter, resumes instead of repeating finished cases, records a failed case and continues, caps every turn at 4 tool steps / 240 s with same-call doomloop detection (small models loop), and hands the Mac's memory back afterwards (`mac/cleanup.sh`; `memory_after` in status.json). **No model weights are deleted without the user's explicit permission** — downloads are kept and reused.
 
 ## Other rules
 
 - Released in the last 6 months, with newer releases preferred.
-- MLX weights exist that mlx-vlm loads. The vendor's own MLX repository comes first.
-- Chat and tool calls work through mlx-vlm: `/health` must report a tool parser for the model's chat template.
+- A backend the harness can serve: MLX weights that mlx-vlm loads (the vendor's own MLX repository first), or a GGUF file for llama-server (`--jinja`). The config names one; both run the same suites. A backend that cannot parse the model's tool calls fails the checks with the evidence recorded, it does not abort the run.
+- Chat and tool calls work through the serving stack: mlx-vlm must report a tool parser for the model's chat template; for llama.cpp the same template must parse under `--jinja`.
 
 ## Candidates checked against the size limits
 
@@ -74,3 +76,7 @@ Each step is cheaper than the next. A candidate goes to the next step only if it
 | Nemotron 3.5 Bolt E4B Q4_K_M | 6.18 GB | about 4B | Passes. Failed on quality. |
 | LFM2.5-8B-A1B (unsloth, 2.75 to 5.35 GB) | below 6.5 GB | about 1.5B | Passes. Next to test. |
 | LFM2.5-24B-A2B UD-IQ2_XXS (unsloth) | 7.47 GB | about 2.3B | Fails the file limit. Its smallest file is 7.47 GB. |
+| LFM2.5-1.2B-Instruct QAD Q4_0 (LiquidAI GGUF) | 0.70 GB | 1.2B (dense) | Passes. Lightest usable LFM chat model; in the pool to test on suite v3. |
+| LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; in the pool to test on suite v3. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
+| Gemma 4 E2B QAT UD-Q4_K_XL (unsloth GGUF) | 2.62 GB | 2.3B effective (5.1B with embeddings) | Passes. Lightest Gemma 4 variant; next to test on suite v3. |
+| Muse Glimmer 1.5 30B Uncensored IQ2_XXS (AtomicChat GGUF) | 7.96 GB | 27.8B (dense) | Fails all three limits. Its smallest file is 7.96 GB, and a dense model reads its whole file per token, so about 11 tok/s is expected. GGUF-only, so it runs on the llama.cpp backend, not mlx-vlm. |

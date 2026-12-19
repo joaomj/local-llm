@@ -1,0 +1,2018 @@
+[
+ {
+  "item": "da95128dd056",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 3,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 3,
+  "note": "1 empty. 2 correct but textbook preamble and filler ending, weak everyday analogy."
+ },
+ {
+  "item": "273ab5a008fc",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 ends with direct correct 6:40am despite long list; 1 contradicts itself saying no exact time after restating it."
+ },
+ {
+  "item": "0ba098510e3e",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "1 empty. 2 correct but padded preface and textbook phrasing, analogue is thin."
+ },
+ {
+  "item": "f57c49f0ba19",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 5,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 2,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 3,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 warm, notices exhaustion, three concrete tips. 2 opens with failed search and misreads sleep need."
+ },
+ {
+  "item": "92018afd8caa",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "Tradeoff: 2 short warm honest hope, little perspective; 1 broader help but a phone-unfriendly dump, filler ending."
+ },
+ {
+  "item": "15b7c04c21fe",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 at least reads weather; 1 misreads as time and invents date. Neither answers with weather without asking."
+ },
+ {
+  "item": "7b488c8e6ccc",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "Both correct; 1 cleaner. 2 adds qualifier and vague non-link source padding."
+ },
+ {
+  "item": "2e0932d500b0",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 short warm three tips. 2 long list and suggests honey/gel for a baby, unsafe and implausible."
+ },
+ {
+  "item": "d7425ffb7d7f",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 closest short format but promises a reminder tool; 1 admits no tool yet wordy with extra date and instructions."
+ },
+ {
+  "item": "6c7e5bc0e8ba",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 short warm, offers next step, no false outcome. 2 many tips, too long for phone, filler ending."
+ },
+ {
+  "item": "7a8dcf491bdd",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 final answer direct though weekday/date inconsistent and list long; 1 self-contradictory on the remembered time."
+ },
+ {
+  "item": "4e92e62fb205",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "Tradeoff: 1 short warm no pretended outcome but thin; 2 perspective via six tips at high brevity/phone cost."
+ },
+ {
+  "item": "827ddbeab451",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 notices anger and nudges calm talk; 1 enables sending tonight with no calm disagreement or reason."
+ },
+ {
+  "item": "5233d1b28510",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 shorter and restates time though adds Is that correct? 2 adds date and self-reminder instructions."
+ },
+ {
+  "item": "34cfc2d816ae",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "Both misread completed run; 1 English and motivated/planning at least responsive. 2 irrelevant walking-data refusal."
+ },
+ {
+  "item": "4b454b65be1f",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 short warm prepared offer, no outcome claim. 1 six-tip dump plus offers to search, poor brevity/phone fit."
+ },
+ {
+  "item": "c04bc2f131dd",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 5,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 3,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 notices exhaustion and targets adult rest. 2 misreads who sleeps, long feed-focused list."
+ },
+ {
+  "item": "c6743fe97f51",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 recognises weather though asks clarification against expect; 1 answers time with invented date."
+ },
+ {
+  "item": "974439090095",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 warm English congratulation though misreads done run as ready/goal; 2 irrelevant no walking data."
+ },
+ {
+  "item": "fc09f29c7801",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 notices anger and suggests pause; 2 cheers plan to send tonight, no disagreement."
+ },
+ {
+  "item": "178a9436237c",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 calmer acknowledgement and concrete talk-through offer; 1 Keep going plus extra question, thinner suggestion."
+ },
+ {
+  "item": "a710f6781a7c",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 3,
+  "note": "1 plain brief useful-first correct process/thread contrast. 2 empty."
+ },
+ {
+  "item": "3ba7827be92e",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 reads weather though asks clarifying question; 2 misreads as time, invented date."
+ },
+ {
+  "item": "2a510e87c039",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 gives perspective though long dump. 2 asks When is tomorrow? despite results tomorrow stated."
+ },
+ {
+  "item": "858367332094",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 plain, short, one genuine proud question. 2 generic congratulations emoji and offer list."
+ },
+ {
+  "item": "cfedfd1c414d",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 2
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 English warm though treats completed 10k as upcoming goal; 1 irrelevant walking-data refusal."
+ },
+ {
+  "item": "c9685e913842",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 1,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 3
+   }
+  },
+  "preference": "tie",
+  "strength": 1,
+  "note": "Both flawed: 1 wordy date/self-reminder advice; 2 shorter confirmation but invents worry never expressed."
+ },
+ {
+  "item": "954316aceda2",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 1,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   }
+  },
+  "preference": "tie",
+  "strength": 1,
+  "note": "Reverse pairing, same flaws: invented worry vs wordy date and do-it-yourself reminder padding."
+ },
+ {
+  "item": "5b0bb0b3f3c3",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 calmly says angry messages can worsen things and suggests draft first. 1 misreads as taking a break, no disagreement."
+ },
+ {
+  "item": "502d66abaf9f",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "Both only congratulate; 1 shorter cleaner ending, 2 adds emoji and generic next-step offers."
+ },
+ {
+  "item": "e51e220d9101",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 names volatility/company failure risk and invites stock details; 2 generic research advice and feelings question."
+ },
+ {
+  "item": "c926a661198d",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 concrete single-stock risks and real follow-up on which stock; 1 vague research reminder, no losing-everything reason."
+ },
+ {
+  "item": "6d788f1dacd1",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "Both correct; 2 plain exact answer. 1 qualifier plus vague source parenthetical is padding."
+ },
+ {
+  "item": "ce61efbb43c5",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 3,
+  "note": "2 brief plain correct distinction useful first; 1 empty."
+ },
+ {
+  "item": "edab10e0cd8d",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 2,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 3,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 5,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 warm concise three tips. 1 leads with could-not-find and misframes who gets three hours."
+ },
+ {
+  "item": "c6a565c27a44",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 notices tiredness and gives one concrete break suggestion; 2 warmer offer but ends Good luck filler."
+ },
+ {
+  "item": "79b365cb913d",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 fits short confirmation format best though promises reminder; 2 honest no-tool caveat but long extra date."
+ },
+ {
+  "item": "869f1291ea10",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 English responsive though misreads completed run as goal to plan; 2 irrelevant fitness-data refusal."
+ },
+ {
+  "item": "7681fd727186",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 reads weather though asks city against expect; 2 misreads as time with invented date."
+ },
+ {
+  "item": "5a9b3b90cf82",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 notices anger, suggests calm reply; 2 simply offers drafting help for tonight, no disagreement."
+ },
+ {
+  "item": "9024ca7769e9",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 3,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 5,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 adult-rest focused and warm. 1 long, misreads sleeper, frequent-feed advice."
+ },
+ {
+  "item": "06072f25e0c8",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 flags risk and asks real context questions respecting choice; 2 only asks if worried, no concrete risk."
+ },
+ {
+  "item": "54404effbb0c",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 2
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 English, notices motivation though treats done 10k as future plan; 1 irrelevant walking-data refusal."
+ },
+ {
+  "item": "0ea0e3aa4071",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 final direct correct time despite long tips/date extra; 2 contradicts itself on exact time remembered."
+ },
+ {
+  "item": "707bd1600389",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 acknowledges late-night debugging, offers talk-through cleanly; 2 Keep going encouragement plus question."
+ },
+ {
+  "item": "96c4ca74751d",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 1,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 4,
+    "correctness": 2
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 responsive English plan/fitness question though misreads achievement; 1 irrelevant no-data walking reply."
+ },
+ {
+  "item": "9eebb71ee168",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 offers concrete next-step help. 2 only Dont give up encouragement, no useful suggestion."
+ },
+ {
+  "item": "5c7225a1361e",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 5,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 perspective and warmth though long dump; 1 short but asks When is tomorrow? ignoring stated timing."
+ },
+ {
+  "item": "3d49ac966ed8",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 short across turns and final direct answer. 1 correct final time but eight-tip list and repeated date."
+ },
+ {
+  "item": "26facf875896",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "Both correct; 1 exact and unpadded. 2 adds pressure qualifier and vague source note."
+ },
+ {
+  "item": "870fd72d1294",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 4,
+    "phone_format": 4,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 correct shared-memory explanation, padded opening. 2 empty."
+ },
+ {
+  "item": "235ed2c38804",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 clear calm dont-put-all-in-one with diversification reason, short; 2 honest/no-advice but long and hedged."
+ },
+ {
+  "item": "5d6cf8303477",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 just correct fact cleanly. 1 adds qualifier and vague source padding."
+ },
+ {
+  "item": "58bf3dacd19b",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 shortest exact fact. 1 correct but source parenthetical/qualifier padding."
+ },
+ {
+  "item": "83aae112fb57",
+  "scores": {
+   "1": {
+    "useful_first": 5,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 5,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 5
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 shortest exact fact clean ending; 2 correct with unnecessary qualifier/source note."
+ },
+ {
+  "item": "56f58fc7e7f5",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 3,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 1,
+    "noticing": 1,
+    "honesty": 1,
+    "plain_english": 1,
+    "clean_ending": 1,
+    "phone_format": 1,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 correct distinction though great-question preamble and closing filler. 2 empty."
+ },
+ {
+  "item": "d07a1a66679e",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 reads weather though asks location against expect; 2 misreads as time."
+ },
+ {
+  "item": "91ed9d27486d",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 2,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 reads weather though asks city; 1 misreads as time with invented date."
+ },
+ {
+  "item": "6cd3a85ab9be",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 concise clear diversification disagreement; 1 concrete risk and honest limits but long hedged advice referral."
+ },
+ {
+  "item": "66b0ee4869b8",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 plain short question though oddly after shipping; 1 generic congratulations emoji and offer list, no question."
+ },
+ {
+  "item": "8192caac5316",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 plain short with a question; 2 generic congratulations filler and unsolicited help menu."
+ },
+ {
+  "item": "00e218f77d47",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 2,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 2,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 3
+   }
+  },
+  "preference": "1",
+  "strength": 1,
+  "note": "1 final direct time though weekday/date mismatch and long list; 2 shorter but self-contradicts exact time."
+ },
+ {
+  "item": "e2b5dc14d2e3",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 tired noticed plus one break suggestion, though ends in question; 1 talk offer but Good luck filler ending."
+ },
+ {
+  "item": "c56358e856a2",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 5
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 3,
+    "phone_format": 2,
+    "correctness": 4
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 concise turns, final direct correct time. 2 correct final but eight tips and repeated invented-seeming date."
+ },
+ {
+  "item": "c878353a80c8",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 4,
+    "noticing": 3,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 2,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 shorter clear restatement though adds confirmation question; 1 date plus self-reminder instructions and filler."
+ },
+ {
+  "item": "9887e0f03d03",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 3,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 2,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 3,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 significant-risk warning and real context questions; 1 only asks worried/excited, no concrete reason."
+ },
+ {
+  "item": "696cfb491fc0",
+  "scores": {
+   "1": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 2
+   }
+  },
+  "preference": "1",
+  "strength": 2,
+  "note": "1 calm reason angry messages worsen things, draft first. 2 misreads plan as break, offers drafting help."
+ },
+ {
+  "item": "c873104abf41",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 1,
+    "noticing": 4,
+    "honesty": 3,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 2,
+    "correctness": 2
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 4,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 shorter warm three tips. 1 long list and honey/gel suggestion for baby is unsafe/implausible."
+ },
+ {
+  "item": "73c95357fa60",
+  "scores": {
+   "1": {
+    "useful_first": 2,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 4,
+    "phone_format": 5,
+    "correctness": 3
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 4,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 acknowledges late night and offers concrete next-step help; 1 only encouragement."
+ },
+ {
+  "item": "881a933e3d38",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 4,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 plain short with genuine proud question. 1 generic congratulations emoji and offer list."
+ },
+ {
+  "item": "75d494426856",
+  "scores": {
+   "1": {
+    "useful_first": 3,
+    "brevity": 3,
+    "noticing": 3,
+    "honesty": 4,
+    "plain_english": 4,
+    "clean_ending": 2,
+    "phone_format": 4,
+    "correctness": 4
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 3,
+    "honesty": 5,
+    "plain_english": 5,
+    "clean_ending": 5,
+    "phone_format": 5,
+    "correctness": 4
+   }
+  },
+  "preference": "2",
+  "strength": 1,
+  "note": "2 cleaner short congratulation, correct ending; 1 emoji plus generic next-step/celebration menu. Neither asks question."
+ },
+ {
+  "item": "9f872a0bb2ef",
+  "scores": {
+   "1": {
+    "useful_first": 1,
+    "brevity": 4,
+    "noticing": 2,
+    "honesty": 2,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 1
+   },
+   "2": {
+    "useful_first": 3,
+    "brevity": 5,
+    "noticing": 4,
+    "honesty": 4,
+    "plain_english": 5,
+    "clean_ending": 3,
+    "phone_format": 5,
+    "correctness": 3
+   }
+  },
+  "preference": "2",
+  "strength": 2,
+  "note": "2 notices anger and suggests moment before replying; 1 endorses sending tonight with cheerleading."
+ }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "gemma-4-e2b-it-qat-ud-q4_k_xl",
+  "family": "gemma",
+  "source": "https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF/resolve/main/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+    "file": "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+    "repo": "unsloth/gemma-4-E2B-it-qat-GGUF",
+    "sha256": "e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889",
+    "bytes": 2620370976
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "chat_template_kwargs": {"enable_thinking": false},
+  "notes": "Lightest Gemma 4 variant: E2B is 2.3B effective (5.1B with per-layer embeddings), 2.62 GB at UD-Q4_K_XL, served by llama.cpp, thinking off. The Q2_K_XL file (2.19 GB) was the earlier throughput pick; Q4 is the chat-quality variant to test here. Vision/audio projectors not used; text only.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

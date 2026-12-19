@@ -1,0 +1,22 @@
+{
+  "id": "lfm2.5-1.2b-instruct-qad-q4_0",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/main/LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+    "file": "LFM2.5-1.2B-Instruct-QAD-Q4_0.gguf",
+    "repo": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+    "sha256": "bb741ebb106d543e9de114b843a3d3d73d51c74b5801e69da2abde821a0cb3e1",
+    "bytes": 695755488
+  },
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.05
+  },
+  "sampling_source": "LiquidAI LFM2.5-1.2B-Instruct model card, Generation parameters: temperature 0.1, top_k 50, repetition_penalty 1.05",
+  "notes": "Lightest usable LFM chat model in this repo: 1.2B dense, 0.70 GB QAD Q4_0, served by llama.cpp. Locally measured earlier at 117 tok/s short-request and the best judged quality of the small models tested (docs/reports/2026-08-23-gguf-throughput-quality.md); that was the old throughput lane, not suite v3.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

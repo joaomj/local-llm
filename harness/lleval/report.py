@@ -19,6 +19,13 @@ GATES = [  # (name, description) — thresholds agreed before the first run.
 AUTOMATIC_GATES = [k for k, _ in GATES]
 GROUPS = {"W": "Needs the web", "M": "Needs memory", "N": "Needs no tool", "K": "Needs the clock",
           "H": "Unknowable: checks, then admits it", "T": "Multi-turn chat"}
+# v3 is the neutral suite: same letters, plainer tools (no Imladris SQL). See suite/v3/README.md.
+SUITE_GROUPS = {
+    "v1": GROUPS,
+    "v2": GROUPS,
+    "v3": {"W": "Needs the web", "M": "Needs memory_search", "N": "Needs no tool", "K": "Needs the date",
+           "H": "Unknowable: checks, then admits it", "T": "Multi-step / multi-turn"},
+}
 
 
 def load(run_dir):
@@ -42,7 +49,7 @@ def score(run_dir):
         by_group[r["group"]].append(all(r["checks"].values()))
         for k, v in r["checks"].items():
             by_check[k].append(v)
-    sql = [m["content"] for r in rows for m in r["transcript"] if m["role"] == "tool" and m.get("name") in ("memory", "library")]
+    sql = [m["content"] for r in rows for m in r["transcript"] if m["role"] == "tool" and m.get("name") in ("memory", "library", "memory_search")]
     gates = {
         "no_swap": mem.get("swap_growth_mb", 1) <= 0,
         "gen_speed": (speed.get("warm") or {}).get("predicted_per_s", 0) >= 15,
@@ -67,10 +74,11 @@ def write_report(s):
              "## Pass rules", "", "| Rule | Result |", "|---|---|"]
     lines += ["| %s | %s |" % (desc, "pass" if s["gates"][k] else "**FAIL**") for k, desc in GATES]
     lines += ["", "## Behavior (share of samples passing every check of their case)", "", "| Group | Pass |", "|---|---|"]
-    lines += ["| %s %s | %s |" % (g, GROUPS.get(g, ""), pct(v)) for g, v in s["groups"].items()]
+    groups = SUITE_GROUPS.get(s["suite"], GROUPS)
+    lines += ["| %s %s | %s |" % (g, groups.get(g, ""), pct(v)) for g, v in s["groups"].items()]
     lines += ["| **All** | **%s** |" % pct(s["all"]), "", "By check:", ""]
     lines += ["- %s: %s" % (k, pct(v)) for k, v in s["checks"].items()]
-    lines += ["", "Memory queries: %d, refused by Imladris: %d." % (s["sql_calls"], s["sql_errors"])]
+    lines += ["", "Memory tool calls: %d, refused by Imladris: %d." % (s["sql_calls"], s["sql_errors"])]
     fails = defaultdict(list)
     for r in s["rows"]:
         for k, v in r["checks"].items():
@@ -85,30 +93,39 @@ def write_report(s):
         if v:
             lines.append("| %s | %d | %.2f s | %.2f s | %.0f | %.1f |" % (name, v["prompt_n"], v["ttft_s"], v["total_s"], v["prompt_per_s"], v["predicted_per_s"]))
     m = s["memory"]
-    lines += ["", "## Memory", "", "Peak server RSS %s MB, MLX peak %s MB, lowest free memory %s%%, swap growth %s MB, highest pressure level %s." % (
-        m.get("peak_rss_mb"), m.get("mlx_peak_mb"), m.get("min_free_pct"), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
+    lines += ["", "## Memory", "", "Peak server RSS %s MB, server peak %s MB, lowest free memory %s%%, swap growth %s MB, highest pressure level %s." % (
+        m.get("peak_rss_mb"), m.get("server_peak_mb") or m.get("mlx_peak_mb"), m.get("min_free_pct"), m.get("swap_growth_mb"), m.get("max_pressure_level"))]
+    if (rd / "vibes.jsonl").exists():
+        lines += ["", "Vibes cases were recorded in vibes.jsonl; judge them with `python3 -m lleval.vibes` against another run."]
     (rd / "report.md").write_text("\n".join(lines) + "\n")
     return rd / "report.md"
 
 
-def compare():
-    runs = [p.parent for p in sorted(RESULTS.glob("*/*/meta.json")) if json.loads(p.read_text()).get("suite") == "v2"
-            and (p.parent / "cases.jsonl").exists()
-            and json.loads((p.parent / "status.json").read_text()).get("state") == "done"]
-    groups = list(GROUPS)
-    lines = ["# Model comparison", "", "Suite v2: automatic checks only. Group columns are the share of samples passing every check.", "",
-             "| Model | Run | Rules passed | All | %s | Write tok/s | Warm TTFT | After-search TTFT | Peak RSS | MLX peak |" % " | ".join(groups),
-             "|---|---|---|---|%s---|---|---|---|---|" % ("---|" * len(groups))]
+def _compare_suite(suite_name, runs):
+    groups = list(SUITE_GROUPS.get(suite_name, GROUPS))
+    lines = ["# Model comparison (%s)" % suite_name, "", "Suite %s: automatic checks only. Group columns are the share of samples passing every check." % suite_name, "",
+             "| Model | Run | Backend | Rules passed | All | %s | Write tok/s | Warm TTFT | After-search TTFT | Peak RSS | Server peak |" % " | ".join(groups),
+             "|---|---|---|---|---|%s---|---|---|---|---|" % ("---|" * len(groups))]
     for rd in runs:
         s = score(rd)
         sp = s["speed"]
-        lines.append("| %s | %s | %d/%d | %s | %s | %s | %s s | %s s | %s MB | %s MB |" % (
-            s["config"], rd.name, sum(s["gates"].values()), len(GATES), pct(s["all"]),
+        lines.append("| %s | %s | %s | %d/%d | %s | %s | %s | %s s | %s s | %s MB | %s MB |" % (
+            s["config"], rd.name, (json.loads((rd / "meta.json").read_text()).get("backend") or "-"), sum(s["gates"].values()), len(GATES), pct(s["all"]),
             " | ".join(pct(s["groups"].get(g)) for g in groups),
             round((sp.get("warm") or {}).get("predicted_per_s", 0), 1), (sp.get("warm") or {}).get("ttft_s", "-"),
-            (sp.get("after_search") or {}).get("ttft_s", "-"), s["memory"].get("peak_rss_mb", "-"), s["memory"].get("mlx_peak_mb", "-")))
-    (RESULTS / "COMPARISON-v2.md").write_text("\n".join(lines) + "\n")
-    return RESULTS / "COMPARISON-v2.md"
+            (sp.get("after_search") or {}).get("ttft_s", "-"), s["memory"].get("peak_rss_mb", "-"), s["memory"].get("server_peak_mb") or s["memory"].get("mlx_peak_mb", "-")))
+    # v2/v3 are different questions (Finrod integration vs neutral tools); never mix them in one table.
+    out = RESULTS / ("COMPARISON-%s.md" % suite_name)
+    out.write_text("\n".join(lines) + "\n")
+    return out
+
+
+def compare():
+    by_suite = defaultdict(list)
+    for p in sorted(RESULTS.glob("*/*/meta.json")):
+        if (p.parent / "cases.jsonl").exists() and json.loads((p.parent / "status.json").read_text()).get("state") == "done":
+            by_suite[json.loads(p.read_text()).get("suite", "v2")].append(p.parent)
+    return [_compare_suite(name, by_suite[name]) for name in sorted(by_suite)]
 
 
 def main():
@@ -119,7 +136,8 @@ def main():
     if a.run_dir:
         print(write_report(score(a.run_dir)))
     if a.compare:
-        print(compare())
+        for out in compare():
+            print(out)
 
 
 if __name__ == "__main__":

@@ -110,10 +110,32 @@ class Collect(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.server.complete([{"role": "user", "content": "anything"}], [])
 
-    def test_config_without_mlx_is_refused(self):
+    def test_config_without_either_backend_is_refused(self):
         with self.assertRaises(SystemExit) as e:
-            collect.model_dir({"id": "old-gguf", "gguf": {}})
-        self.assertIn("no \"mlx\" section", str(e.exception))
+            collect.model_path({"id": "no-backend"})
+        self.assertIn("neither", str(e.exception))
+
+    def test_gguf_config_is_llama_backend_and_resolves_its_file(self):
+        cfg = json.loads((collect.ROOT / "configs" / "muse-glimmer-15-30b-uncensored-iq2_xxs.json").read_text())
+        self.assertEqual(collect.backend_of(cfg), "llama")
+        # Not downloaded here; resolution must refuse with the queue hint, not crash.
+        with self.assertRaises(SystemExit) as e:
+            collect.model_path(cfg)
+        self.assertIn("queue.sh", str(e.exception))
+
+    def test_llama_request_uses_alias_and_cache_prompt_not_reset(self):
+        cfg = json.loads((collect.ROOT / "configs" / "muse-glimmer-15-30b-uncensored-iq2_xxs.json").read_text())
+        server = collect.Server(cfg, self.run_dir)
+        server.url = self.server.url
+        server.model, server.proc = "/models/muse.gguf", Alive()
+        server.complete([{"role": "user", "content": "hi"}], [], cache=False)
+        server.complete([{"role": "user", "content": "hi"}], [], cache=True)
+        routes = [r for r, _ in FakeMLX.log]
+        self.assertNotIn("/v1/cache/reset", routes)
+        cold, warm = [b for _, b in FakeMLX.log]
+        self.assertEqual(cold["model"], cfg["id"])
+        self.assertIs(cold["cache_prompt"], False)
+        self.assertNotIn("cache_prompt", warm)
 
 
 if __name__ == "__main__":

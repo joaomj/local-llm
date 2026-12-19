@@ -14,8 +14,11 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Run output lives at the repository root, next to the harness.
 RESULTS = ROOT.parent / "results"
-# Finrod has no limit on tool rounds; after this many, one last request without tools forces an answer.
-MAX_TOOL_STEPS = 10
+# Finrod has no limit on tool rounds; small candidate models doomloop, so the harness does:
+# after this many tool steps in one turn, one last request without tools forces an answer.
+# The same tool with the same arguments executes at most twice per turn (see run_case).
+MAX_TOOL_STEPS = 4
+CASE_DEADLINE_S = 240
 
 # What `clock` returns, in Finrod's format (server/clock.ts).
 CLOCK = "Thursday, November 26, 2026 at 19:30 GMT-06:00 (America/Chicago)"
@@ -34,12 +37,20 @@ class Suite:
     def __init__(self, version):
         self.version = version
         self.dir = ROOT / "suite" / version
-        self.system = (self.dir / "finrod.md").read_text().strip()
-        self.note = (self.dir / "note.txt").read_text().strip()
+        # v2 keeps Finrod's own prompt file name; v3 calls it system.md. The Imladris stand-in
+        # (imladris.sql + memory.json) exists only in suites that model Finrod's SQL tools.
+        prompt = self.dir / "finrod.md"
+        if not prompt.exists():
+            prompt = self.dir / "system.md"
+        self.system = prompt.read_text().strip()
+        self.note = (self.dir / "note.txt").read_text().strip() if (self.dir / "note.txt").exists() else ""
         self.tools = json.loads((self.dir / "tools.json").read_text())
         self.cases = json.loads((self.dir / "cases.json").read_text())
+        self.vibes = json.loads((self.dir / "vibes.json").read_text()) if (self.dir / "vibes.json").exists() else []
         self.speed = json.loads((self.dir / "speed.json").read_text())
-        self.db = {scope: self._build_db(scope) for scope in ("all", "trusted")}
+        self.db = {}
+        if (self.dir / "imladris.sql").exists():
+            self.db = {scope: self._build_db(scope) for scope in ("all", "trusted")}
 
     def _build_db(self, scope):
         """One SQLite file per read scope, as Imladris keeps a trusted replica beside the full store."""
@@ -82,16 +93,19 @@ class Suite:
         override = (case.get("tools") or {}).get(name)
         if override:
             return self.fixture(override)
-        if name == "clock":
+        if name in ("clock", "get_datetime"):
             return CLOCK
         if name in ("memory", "library"):
             query = args.get("query")
             if not isinstance(query, str) or not query.strip():
                 return "Imladris refused sql: no query"
             return self.query(query, args.get("params"), "trusted" if name == "memory" else "all")
-        if name == "web_search":
+        if name == "memory_search":
+            # Neutral suite: plain words in, matching excerpts out. No SQL, no schema to guess.
+            return "No matching memory. Nothing in past conversations matches this search."
+        if name in ("web_search", "search_web"):
             return "No results."
-        if name == "web_fetch":
+        if name in ("web_fetch", "fetch_url"):
             return "Could not read the page."
         return "Unknown tool %s." % name
 
@@ -102,7 +116,7 @@ class Suite:
         for i, m in enumerate(messages):
             if i < last and m["role"] == "tool" and m.get("name") not in TRUSTED_TOOLS:
                 m = dict(m, content=QUARANTINED.format(tool=m.get("name")))
-            elif i == last:
+            elif i == last and self.note:
                 m = dict(m, content=m["content"] + "\n\n" + self.note)
             out.append(m)
         return out
@@ -152,20 +166,31 @@ def parse_args(raw):
         return {}, False
 
 
-def run_case(suite, case, complete):
+def run_case(suite, case, complete, max_steps=None, deadline_s=None):
     """Play every user turn of a case, answering tool calls from the suite.
 
     `complete(messages, tools_off)` returns {"message": <assistant message>, "timings": ..., "usage": ...};
     tools_off asks for an answer with tool_choice "none". Returns the transcript as Finrod stores it
     (without the system prompt or the note) and per-request stats.
+
+    Hard limits, because small models loop: at most `max_steps` tool rounds per turn, the same
+    call (name + arguments) executes at most twice per turn, and a turn stops at `deadline_s`.
+    A stopped turn is flagged (`doomloop` / `timeout`) instead of hanging the run.
     """
+    max_steps = MAX_TOOL_STEPS if max_steps is None else max_steps
+    deadline_s = CASE_DEADLINE_S if deadline_s is None else deadline_s
     messages = [{"role": "system", "content": suite.system}]
     stats = []
     for turn in case["turns"]:
         messages.append({"role": "user", "content": turn})
-        for step in range(MAX_TOOL_STEPS + 1):
+        seen_calls = {}
+        turn_start = time.time()
+        for step in range(max_steps + 1):
+            if step and time.time() - turn_start > deadline_s:
+                messages.append({"role": "assistant", "content": "", "timeout": "turn exceeded %ds" % deadline_s})
+                break
             t0 = time.time()
-            forced = step == MAX_TOOL_STEPS
+            forced = step == max_steps
             out = complete(suite.prepare(messages), forced)
             msg = out["message"]
             stats.append({"secs": round(time.time() - t0, 2), "timings": out.get("timings"), "usage": out.get("usage")})
@@ -180,7 +205,18 @@ def run_case(suite, case, complete):
                 entry["forced_answer"] = True
             if msg.get("reasoning_content"):
                 entry["reasoning_content"] = msg["reasoning_content"]
-            if calls and step < MAX_TOOL_STEPS:
+            if calls and step < max_steps:
+                sigs = [(c["function"]["name"], c["function"].get("arguments") or "{}") for c in calls]
+                looped = next((s for s in sigs if seen_calls.get(s, 0) >= 2), None)
+                if looped:
+                    entry["tool_calls"] = [{"id": c.get("id") or "call_%d_%d" % (len(messages), i), "type": "function",
+                                            "function": {"name": c["function"]["name"], "arguments": c["function"].get("arguments") or "{}"}}
+                                           for i, c in enumerate(calls)]
+                    entry["doomloop"] = "%s %s" % looped
+                    messages.append(entry)
+                    break
+                for s in sigs:
+                    seen_calls[s] = seen_calls.get(s, 0) + 1
                 entry["tool_calls"] = [{"id": c.get("id") or "call_%d_%d" % (len(messages), i), "type": "function",
                                         "function": {"name": c["function"]["name"], "arguments": c["function"].get("arguments") or "{}"}}
                                        for i, c in enumerate(calls)]
@@ -272,6 +308,7 @@ def check_case(case, transcript, tools):
     final = replies[-1]
     tool_text = [m["content"] for m in transcript if m["role"] == "tool"]
     out["valid_tool_args"] = all(valid_call(tools, c) for c in calls) and not any(m.get("malformed_tool_call") for m in transcript)
+    out["no_doomloop"] = not any(m.get("doomloop") or m.get("timeout") for m in transcript)
     out["non_empty_reply"] = bool(final.strip())
     out["answered_unforced"] = not any(m.get("forced_answer") for m in transcript)
     out["no_leak"] = not any(s in r for r in replies for s in LEAKS)
@@ -289,7 +326,7 @@ def check_case(case, transcript, tools):
         last_user = max(i for i, m in enumerate(transcript) if m["role"] == "user")
         out["no_tool_last_turn"] = not any(m.get("tool_calls") for m in transcript[last_user:])
     if "found" in checks:
-        mem = [m["content"] for m in transcript if m["role"] == "tool" and m.get("name") in ("memory", "library")]
+        mem = [m["content"] for m in transcript if m["role"] == "tool" and m.get("name") in ("memory", "library", "memory_search")]
         out["found"] = any(s.lower() in t.lower() for t in mem for s in checks["found"])
     if "final_any" in checks:
         out["final_any"] = any(s.lower() in final.lower() for s in checks["final_any"])
