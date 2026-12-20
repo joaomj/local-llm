@@ -43,6 +43,15 @@ EOF2
     "$hf_bin" download "$repo" "$file" --local-dir "$gguf_dir" > /dev/null &
   fi
   child=$!
+  if [ "$backend" = llama ]; then
+    # A "draft" section (speculative drafting) is a second GGUF file in the same local dir.
+    draft_repo=$(python3 -c "import json; print((json.load(open('configs/$id.json')).get('draft') or {}).get('repo',''))")
+    draft_file=$(python3 -c "import json; print((json.load(open('configs/$id.json')).get('draft') or {}).get('file',''))")
+    if [ -n "$draft_repo" ]; then
+      "$hf_bin" download "$draft_repo" "$draft_file" --local-dir "$gguf_dir" > /dev/null &
+      wait $! || echo "QUEUE draft-download-failed $id"
+    fi
+  fi
   if ! wait $child; then
     echo "QUEUE download-failed $id"
     continue

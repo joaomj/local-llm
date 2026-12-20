@@ -137,9 +137,12 @@ class Server:
             env = dict(os.environ, **RUNTIME["server_env"])
         else:
             ll = RUNTIME.get("llama_server", {})
+            # A config with a "draft" section (speculative drafting) names its file with {draft_path} in server_args.
+            draft_path = str(path(RUNTIME.get("gguf_dir", "~/llm-eval/models")) / self.cfg["draft"]["file"]) if self.cfg.get("draft") else None
+            extra = [draft_path if a == "{draft_path}" else a for a in self.cfg.get("server_args", [])]
             cmd = [ll.get("bin", "llama-server"), "--model", model, "--alias", self.cfg["id"],
                    "--host", "127.0.0.1", "--port", str(RUNTIME["port"]),
-                   "--ctx-size", str(self.cfg.get("ctx_size", 32768))] + ll.get("args", []) + self.cfg.get("server_args", [])
+                   "--ctx-size", str(self.cfg.get("ctx_size", 32768))] + ll.get("args", []) + extra
             env = dict(os.environ)
         log("starting: " + " ".join(cmd))
         self.proc = subprocess.Popen(cmd, stdout=open(self.run_dir / "server.log", "a"), stderr=subprocess.STDOUT, env=env)
@@ -217,10 +220,13 @@ class Server:
                 err = json.loads(raw).get("error") or {}
             except ValueError:
                 err = {}
-            if e.code == 500 and err.get("code") == "tool_call_parse_error":
-                # A model turn that mlx-vlm cannot parse; the case records the failure and the run continues.
-                log("malformed tool call from the model: %s" % err.get("message"))
-                return {"message": {"content": "", "malformed_tool_call": err.get("message") or "unparseable tool call"},
+            msg = err.get("message") or ""
+            if e.code == 500 and (err.get("code") == "tool_call_parse_error" or "peg-native" in msg):
+                # A model turn the server cannot parse as a tool call (mlx-vlm parse error, or
+                # llama.cpp rejecting a model's native format such as Muse Glimmer's `to=tool<|message|>`);
+                # the case records the failure and the run continues.
+                log("malformed tool call from the model: %s" % msg)
+                return {"message": {"content": "", "malformed_tool_call": msg or "unparseable tool call"},
                         "finish_reason": "tool_calls", "timings": None, "usage": None}
             raise SystemExit("server HTTP %d: %s" % (e.code, (err.get("message") or raw)[:300]))
         except (urllib.error.URLError, OSError):

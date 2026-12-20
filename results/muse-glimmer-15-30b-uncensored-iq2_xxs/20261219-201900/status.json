@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "muse-glimmer-15-30b-uncensored-iq2_xxs",
+ "pid": 37601,
+ "updated": "2026-12-19T20:21:02",
+ "error": "server HTTP 500: The model produced output that does not match the expected peg-native format",
+ "memory": {
+  "peak_rss_mb": 9004,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 17,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 111
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 65,
+  "pressure_level": 1,
+  "swap_mb": 454
+ }
+}

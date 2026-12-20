@@ -1,0 +1,77 @@
+{
+ "config": {
+  "id": "muse-glimmer-15-30b-uncensored-iq2_xxs",
+  "family": "muse-glimmer",
+  "source": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+  "gguf": {
+   "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF/resolve/main/Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf",
+   "file": "Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf",
+   "repo": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+   "sha256": "088401db9b6c1165046f494e01b1fa907d5b03e8b9ab3456a0374633b58cd6e1",
+   "bytes": 7955190560
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64
+  },
+  "sampling_source": "Base model meta-models/Muse-Glimmer-1.5-30B generation_config.json: temperature 1.0, top_p 0.95, top_k 64",
+  "notes": "Served by llama.cpp, not mlx-vlm. Dense 27.8B; smallest file in the repo at 7.96 GB. Fails the CANDIDATES.md size limits (see that file); included so the neutral suite can measure it on the Mac. Vision projector (mmproj) not used; text only.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+ },
+ "backend": "llama",
+ "runtime": {
+  "mlx_vlm": "0.8.4",
+  "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "llama_server": {
+   "bin": "llama-server",
+   "args": [
+    "--jinja",
+    "-np",
+    "1",
+    "--flash-attn",
+    "on",
+    "--no-mmproj"
+   ]
+  },
+  "gguf_dir": "~/llm-eval/models",
+  "port": 8090,
+  "server_args": [
+   "--max-kv-size",
+   "32768"
+  ],
+  "server_env": {
+   "APC_ENABLED": "1",
+   "APC_DISK_ENABLED": "0",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 300,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 60,
+   "abort_available_pct": 0,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v3",
+ "samples": 3,
+ "only": "",
+ "start_available_pct": 64,
+ "start_swap_mb": 454,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "version: 1.1.1 (build 12977, commit 1579b0254)",
+ "server": {
+  "models": true
+ }
+}

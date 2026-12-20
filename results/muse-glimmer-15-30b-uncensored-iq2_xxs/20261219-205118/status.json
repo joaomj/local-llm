@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "muse-glimmer-15-30b-uncensored-iq2_xxs",
+ "pid": 54600,
+ "updated": "2026-12-19T21:31:00",
+ "error": "watchdog stopped the server: swap grew 1062 MB > 1024 MB",
+ "memory": {
+  "peak_rss_mb": 10072,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 5,
+  "swap_growth_mb": 1062,
+  "max_pressure_level": 2,
+  "samples": 2170
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 78,
+  "pressure_level": 1,
+  "swap_mb": 715
+ }
+}
