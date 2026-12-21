@@ -134,7 +134,6 @@ behavioral one (system prompt variant or thinking/sampling config)
 on suite v3, judged against the numbers above.
 
 Next candidates, in order: Gemma 4 E4B-it QAT Q4_0 (Google, control arm
-for Gemma's tool-calling defect), its Unsloth UD-Q4_K_XL sibling
-(only if the QAT arm moves), and BRaia-4B-v9 Q4_K_M (E4B finetune
-trained for function calling/MCP). For LFM: PhoneAgent-1.7B Q5_K_M
+for Gemma's tool-calling defect), and its Unsloth UD-Q4_K_XL sibling
+(only if the QAT arm moves). For LFM: PhoneAgent-1.7B Q5_K_M
 as a cheap mechanics probe; no weights fix its restraint defects.
