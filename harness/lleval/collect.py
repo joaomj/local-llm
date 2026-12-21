@@ -27,7 +27,7 @@ from lleval.common import RESULTS, ROOT, Suite, check_case, post_json, run_case
 RUNTIME = json.loads((ROOT / "runtime.json").read_text())
 MEM = RUNTIME["memory"]
 HOME = pathlib.Path.home()
-# Plain ssh PATH misses Joao's homebrew (~/homebrew/bin: uv, hf, llama-server, tmux live there;
+# Plain ssh PATH misses the Homebrew tools in ~/homebrew/bin (uv, hf, llama-server, tmux live there;
 # only login shells get it). Put it first so subprocesses find the same tools everywhere.
 os.environ["PATH"] = str(HOME / "homebrew" / "bin") + os.pathsep + os.environ.get("PATH", "")
 

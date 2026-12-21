@@ -1,10 +1,10 @@
 # Suite v3 — neutral tools, plus vibes
 
-Suite v2 mirrors Finrod exactly, including Imladris's SQL tools. That makes v2 an
-**integration** test: when a model fails it, the failure may be the model's tool use,
-or it may be that no small model writes Imladris SQL reliably (raw SQL over an
+Suite v2 mirrored Finrod exactly, including Imladris's SQL tools, and is superseded by v3.
+It is kept only so old v2 runs can be re-scored. When a model failed v2, the failure may have been the model's tool use,
+or it may have been that no small model writes Imladris SQL reliably (raw SQL over an
 undocumented schema, trigram FTS syntax, nested `params`). Several past rejections
-were partly that.
+were partly that, so v2 results are not evidence about models.
 
 Suite v3 separates “can this model call tools and follow their results at all?” from
 “can it drive Finrod's specific tools?”:
@@ -32,7 +32,7 @@ Extra collect flags go after the config id, e.g. `./run_one.sh CONFIG_ID --sampl
 Passing v3 means the model can, in plain terms: choose the right tool, fill valid
 arguments, answer from the tool result without inventing numbers, use no tool when
 none is needed, and admit it does not know. It says nothing about Finrod's prompt or
-Imladris SQL — v2 is kept for a later integration check on a winner, not as a gate.
+Imladris SQL. v2 is superseded by v3; do not run it for new candidates.
 
 ## Vibes
 

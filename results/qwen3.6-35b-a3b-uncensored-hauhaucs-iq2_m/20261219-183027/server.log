@@ -1,7 +1,7 @@
 0.00.000.466 I srv  llama_server: initializing ...
 0.00.171.399 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
 0.00.173.359 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.182.788 I srv    load_model: loading model '/Users/joao/llm-eval/models/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf'
+0.00.182.788 I srv    load_model: loading model '~/llm-eval/models/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ2_M.gguf'
 0.01.481.992 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
 0.02.391.256 I cmn          init: llama threadpool init, n_threads = 4
 0.02.831.754 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'

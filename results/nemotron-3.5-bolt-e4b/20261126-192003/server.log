@@ -4,7 +4,7 @@
 0.00.025.344 I srv  init_listene: The UI is disabled
 0.00.025.345 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
 0.00.025.392 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.034.614 I srv    load_model: loading model '/Users/joao/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf'
+0.00.034.614 I srv    load_model: loading model '~/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf'
 0.00.336.529 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
 0.00.336.556 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
 0.00.338.266 W load: '</s>' is a normal token here, removing it from EOG list

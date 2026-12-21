@@ -59,14 +59,14 @@
  "server_version": "mlx-vlm 0.8.4 mlx 0.32.5",
  "server": {
   "status": "healthy",
-  "loaded_model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+  "loaded_model": "~/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
   "model_ready": true,
   "preload_in_progress": false,
   "preload_failures": {},
   "model_load_progress": {
    "stage": "ready",
    "stage_percent": null,
-   "model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+   "model": "~/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
    "elapsed_seconds": 0.749493084003916,
    "updated_at": 1797544725.430634,
    "adapter_path": null
@@ -74,7 +74,7 @@
   "loaded_adapter": null,
   "loaded_models": {
    "text_generation": {
-    "model": "/Users/joao/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
+    "model": "~/.cache/huggingface/hub/models--LiquidAI--LFM3-1.7B-MLX-4bit/snapshots/91f34088d6946482cbcae11b85d4657093618c34",
     "adapter": null,
     "model_kind": "text_generation"
    }

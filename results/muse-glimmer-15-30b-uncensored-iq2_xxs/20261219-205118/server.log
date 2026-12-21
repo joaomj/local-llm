@@ -1,13 +1,13 @@
 0.00.000.482 I srv  llama_server: initializing ...
 0.00.113.381 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
 0.00.116.085 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.126.187 I srv    load_model: loading model '/Users/joao/llm-eval/models/Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf'
+0.00.126.187 I srv    load_model: loading model '~/llm-eval/models/Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf'
 0.00.422.070 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)
 0.00.439.023 W operator(): failed to measure the memory of the extra model, fitting without it: failed to create llama_context from model
 0.00.542.620 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
 0.00.543.069 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
 0.01.663.511 I cmn          init: llama threadpool init, n_threads = 4
-0.02.019.883 I common_speculative_init_result: loading draft model '/Users/joao/llm-eval/models/dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf'
+0.02.019.883 I common_speculative_init_result: loading draft model '~/llm-eval/models/dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf'
 0.02.134.774 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
 0.02.135.251 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
 0.02.548.029 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'

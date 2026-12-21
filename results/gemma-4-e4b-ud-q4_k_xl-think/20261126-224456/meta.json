@@ -125,9 +125,9 @@
    "n_ctx": 32768
   },
   "total_slots": 1,
-  "model_alias": "/Users/joao/llm-eval/models/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+  "model_alias": "~/llm-eval/models/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
   "model_ftype": "Q4_K - Medium",
-  "model_path": "/Users/joao/llm-eval/models/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
+  "model_path": "~/llm-eval/models/gemma-4-E4B-it-UD-Q4_K_XL.gguf",
   "modalities": {
    "vision": false,
    "video": false,

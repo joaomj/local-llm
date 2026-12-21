@@ -1,7 +1,7 @@
 0.00.000.471 I srv  llama_server: initializing ...
 0.00.044.626 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
 0.00.045.272 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.054.478 I srv    load_model: loading model '/Users/joao/llm-eval/models/Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf'
+0.00.054.478 I srv    load_model: loading model '~/llm-eval/models/Muse-Glimmer-1.5-30B-Uncensored-IQ2_XXS.gguf'
 0.00.317.980 W load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
 0.00.318.466 W load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
 0.00.718.265 I cmn          init: llama threadpool init, n_threads = 4

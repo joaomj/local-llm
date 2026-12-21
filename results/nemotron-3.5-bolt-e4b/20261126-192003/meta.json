@@ -122,9 +122,9 @@
    "n_ctx": 32768
   },
   "total_slots": 1,
-  "model_alias": "/Users/joao/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "model_alias": "~/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
   "model_ftype": "Q4_K - Medium",
-  "model_path": "/Users/joao/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "model_path": "~/llm-eval/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
   "modalities": {
    "vision": false,
    "video": false,

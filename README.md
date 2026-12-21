@@ -32,8 +32,8 @@ In blind vibes judging (conversation quality), Gemma E2B beat LFM3-1.7B
 
 ## Run a candidate
 
-Runs happen on the Mac mini over SSH (`MAC=joao@mac-mini` by default in
-`harness/run.sh`). The Mac needs Homebrew `llama-server` and a Python
+Runs happen on the Mac mini over SSH. Set `MAC` to your SSH target
+(`user@host`) before you run the scripts in `harness/`. The Mac needs Homebrew `llama-server` and a Python
 environment with mlx-vlm 0.8.4 at `~/llm-eval/mlx-vlm-0.8.4/bin/python`.
 Settings live in `harness/runtime.json`. Weights download to
 `~/llm-eval/models/` and are never deleted by the harness.
@@ -49,8 +49,7 @@ cd harness
 ```
 
 `--vibes` is off by default because it costs generation time. Extra flags
-after the config ID go to `lleval.collect` (for example `--samples`,
-`--suite v2`).
+after the config ID go to `lleval.collect` (for example `--samples`).
 
 Other queue controls, from `harness/`:
 
@@ -87,32 +86,12 @@ limits in `harness/CANDIDATES.md` before you download it.
 | Suite | Question it answers |
 |---|---|
 | v3 (default) | Can the model call plain tools and follow their results? See [`harness/suite/v3/README.md`](harness/suite/v3/README.md). |
-| v2 | Can the model drive Finrod's own tools, including Imladris SQL? Integration test for a winner, not a first gate. See [`harness/suite/v2/README.md`](harness/suite/v2/README.md). |
-| v1 | Superseded. Kept for old run data only. |
+| v1, v2 | Superseded by v3. Kept only so old runs in `results/` can be re-scored. Do not run them for new candidates. v2 results are not evidence about models: its failures traced largely to the Imladris SQL tool design. |
 
 Vibes are separate from the suites. Record them with `--vibes`, then judge
 two runs blind and pairwise with `lleval.vibes` (build packets, score two
 judges, optionally make a human check file). Commands are in
 `harness/suite/v3/README.md`.
-
-## Use a model locally in OpenCode
-
-Start `llama-server` (or the MLX server) with the config's model file and
-server args, on any port. Set the config ID as the server alias. Then point
-OpenCode at the server:
-
-```bash
-llama-server --model MODEL.gguf --alias CONFIG_ID --jinja \
-  -np 1 --flash-attn on --host 127.0.0.1 --port 8080
-curl -s http://127.0.0.1:8080/v1/models
-```
-
-In `~/.config/opencode/opencode.jsonc`, add an OpenAI-compatible provider
-with `baseURL` `http://127.0.0.1:8080/v1` and a model whose key is the
-server alias from `/v1/models`, with `limit.context` set to the config's
-`ctx_size`. Restart OpenCode and select the model with `/models`.
-If the model list is empty, the server is not ready. If the model is not
-found, the config key does not match the server alias.
 
 ## Repository layout
 

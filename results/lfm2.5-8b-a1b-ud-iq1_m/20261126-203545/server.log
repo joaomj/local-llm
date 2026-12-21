@@ -3,7 +3,7 @@
 0.00.043.997 I srv  init_listene: The UI is disabled
 0.00.043.997 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
 0.00.044.050 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.053.265 I srv    load_model: loading model '/Users/joao/llm-eval/models/LFM2.5-8B-A1B-UD-IQ1_M.gguf'
+0.00.053.265 I srv    load_model: loading model '~/llm-eval/models/LFM2.5-8B-A1B-UD-IQ1_M.gguf'
 0.00.318.134 I cmn          init: llama threadpool init, n_threads = 4
 0.00.817.455 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
 0.00.817.476 W srv          init: --cache-idle-slots requires --cache-ram, disabling

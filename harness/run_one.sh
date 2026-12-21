@@ -18,7 +18,7 @@ set -eu
 [ $# -ge 1 ] || { echo "usage: $0 CONFIG_ID [collect args...]" >&2; exit 2; }
 id=$1; shift
 cd "$(dirname "$0")"
-MAC=${MAC:-joao@mac-mini}
+: "${MAC:?set MAC to the SSH target for the Mac mini, as user@host}"
 export MAC
 [ -f "configs/$id.json" ] || { echo "no configs/$id.json" >&2; exit 2; }
 # Local interruption does not stop the Mac run: it continues in tmux; reattach to watch or let it finish.

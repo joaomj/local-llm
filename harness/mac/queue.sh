@@ -3,7 +3,7 @@
 # The backend follows the config: an "mlx" section is served by the pinned mlx-vlm, a "gguf" section by llama-server.
 # Runs on the Mac, detached (see run.sh queue) or in a terminal.
 # Usage: queue.sh <config-id>...   (extra collect flags via COLLECT_ARGS, e.g. COLLECT_ARGS="--suite v3 --vibes")
-# Plain ssh PATH misses Joao's homebrew (~/homebrew/bin holds uv/hf); login shells get it, we add it here.
+# Plain ssh PATH misses the Homebrew tools in ~/homebrew/bin (uv/hf live there); login shells get it, we add it here.
 export PATH="$HOME/homebrew/bin:$PATH"
 # Log: ~/projects/local-llm/logs/queue.log under run.sh. Lines starting with "QUEUE" mark progress; "QUEUE END" is always last.
 cd "$(dirname "$0")/.." || exit 1

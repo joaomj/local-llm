@@ -1,7 +1,7 @@
 0.00.000.420 I srv  llama_server: initializing ...
 0.00.246.995 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
 0.00.249.711 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.260.024 I srv    load_model: loading model '/Users/joao/llm-eval/models/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf'
+0.00.260.024 I srv    load_model: loading model '~/llm-eval/models/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf'
 0.00.568.366 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
 0.00.568.391 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
 0.00.569.731 W load: '</s>' is a normal token here, removing it from EOG list

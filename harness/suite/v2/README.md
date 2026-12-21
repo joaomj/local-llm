@@ -1,8 +1,12 @@
-# Suite v2
+# Suite v2 (superseded)
+
+> **Superseded by v3.** Kept only so old v2 runs in `results/` can be re-scored.
+> Do not run v2 for new candidates, and do not read v2 results as evidence about
+> models: failures traced largely to the Imladris SQL tool design.
 
 Objective checks only; no model judges. The suite mirrors Finrod as of finrod commit `a8b8d67` and imladris commit `45bdc9e`:
 
-> **Scope:** v2 is the Finrod-integration test. Its `memory`/`library` tools demand raw Imladris SQL, so a v2 failure can mean “bad tool design for a small model” rather than “bad model”. Run the neutral suite v3 first (`suite/v3/README.md`); use v2 to judge readiness for Finrod itself, not as the first gate.
+> **Scope (historical):** v2 was the Finrod-integration test. Its `memory`/`library` tools demand raw Imladris SQL, so a v2 failure can mean “bad tool design for a small model” rather than “bad model”. Run the neutral suite v3 instead (`suite/v3/README.md`).
 
 - `finrod.md`: Finrod's system prompt, `server/prompts/finrod.md`, verbatim.
 - `note.txt`: the note Finrod adds to the latest user message on every request (`noteFor(true)` in `server/chat.ts`).

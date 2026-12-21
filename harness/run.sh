@@ -10,10 +10,10 @@
 #   ./run.sh fetch                                   copy all Mac results into ../results
 #   ./run.sh stop                                    stop the queue and the running collect; cleanup takes about 90 s
 set -eu
-MAC=${MAC:-joao@mac-mini}
+MAC=${MAC:?set MAC to the SSH target for the Mac mini, as user@host}
 STALL_S=${STALL_S:-600}
 cd "$(dirname "$0")"
-# Every remote call fails within 20 s instead of hanging. SSH to the Mac (Tailscale SSH) always exits 0,
+# Every remote call fails within 20 s instead of hanging. SSH to the Mac always exits 0,
 # so remote checks print their answer and the caller reads it; never test a remote exit status.
 mac() { timeout 20 ssh -o BatchMode=yes -o ConnectTimeout=5 "$MAC" "$@"; }
 sync_code() { rsync -a --delete --exclude results --exclude logs --exclude .git ./ "$MAC:projects/local-llm/harness/"; }

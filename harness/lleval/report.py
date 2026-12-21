@@ -118,7 +118,7 @@ def _compare_suite(suite_name, runs):
             " | ".join(pct(s["groups"].get(g)) for g in groups),
             round((sp.get("warm") or {}).get("predicted_per_s", 0), 1), (sp.get("warm") or {}).get("ttft_s", "-"),
             (sp.get("after_search") or {}).get("ttft_s", "-"), s["memory"].get("peak_rss_mb", "-"), s["memory"].get("server_peak_mb") or s["memory"].get("mlx_peak_mb", "-")))
-    # v2/v3 are different questions (Finrod integration vs neutral tools); never mix them in one table.
+    # Superseded suites (v1/v2) answer different questions from v3; never mix them in one table.
     out = RESULTS / ("COMPARISON-%s.md" % suite_name)
     out.write_text("\n".join(lines) + "\n")
     return out
