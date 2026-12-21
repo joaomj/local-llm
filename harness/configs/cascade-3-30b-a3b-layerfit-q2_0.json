@@ -1,0 +1,23 @@
+{
+  "id": "cascade-3-30b-a3b-layerfit-q2_0",
+  "family": "cascade-3",
+  "source": "https://huggingface.co/netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+  "gguf": {
+    "url": "https://huggingface.co/netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0.gguf",
+    "file": "Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0.gguf",
+    "repo": "netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+    "sha256": "1d65921bfe4b81b515b60c91f454d17af58a8d9d0818b2f0a138152ec5c369c1",
+    "bytes": 9715461248
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "sampling_source": "Model card and conversion repo: temperature 1.0, top_p 0.95 (NVIDIA recommended sampling)",
+  "notes": "NVIDIA Nemotron-Labs Cascade-3 30B A3B (31.6B total, about 3B active, 52 hybrid Mamba/attention/MoE layers), LayerFit-Q2_0 GGUF by NetProjects: routed experts (93% of weights) at Q2_0, backbone/shared experts at IQ4_NL. Served by llama.cpp (b12977 on the Mac mini loads nemotron_h_moe as-is), thinking on by default. The 9.72 GB file fails the 6.5 GB limit in CANDIDATES.md, but about 3B active parameters pass the per-token-read and active limits, and a measured smoke run on the 16 GB Mac mini (2026-12-21, 32K context, q8_0 KV) showed zero swap growth over baseline, pressure level 1, peak RSS 7.74 GB, generation about 38 tok/s and prompt processing 352 tok/s at 2112 tokens: MoE expert paging keeps untouched pages non-resident, so no watchdog overrides are set for this config. Correction from the first suite v3 run (2026-12-21): sustained diverse load touched more expert pages than the smoke run, RSS peaked at 10.9 GB and swap grew 1070 MB, tripping the global 1024 MB abort at sample 1 case 30 (pressure peaked at level 2). abort_swap_growth_mb 4096 therefore overrides the swap abort for this config only so the run finishes and measures quality and speed; the report still scores the no-swap gate as FAIL. The pressure abort stays at the global level 4. Caveat from the smoke run: thinking can consume the whole output budget (a 1024-token cap produced no visible answer), hence max_tokens 4096. Vision projector not used; text only. KV cache is q8_0.",
+  "ctx_size": 32768,
+  "server_args": ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0"],
+  "abort_swap_growth_mb": 4096,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

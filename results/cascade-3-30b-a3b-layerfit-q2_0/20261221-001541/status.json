@@ -1,0 +1,22 @@
+{
+ "state": "failed",
+ "config": "cascade-3-30b-a3b-layerfit-q2_0",
+ "pid": 99257,
+ "updated": "2026-12-21T00:24:29",
+ "error": "watchdog stopped the server: swap grew 1070 MB > 1024 MB",
+ "memory": {
+  "peak_rss_mb": 10865,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 5,
+  "swap_growth_mb": 1070,
+  "max_pressure_level": 2,
+  "samples": 472
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 79,
+  "pressure_level": 1,
+  "swap_mb": 796
+ }
+}
