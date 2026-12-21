@@ -152,8 +152,29 @@ memory rule with margin, so its remaining failures are prompt/
 format-level, not hardware. It is the leading lightweight fallback,
 still behind Cascade-3.
 
-Next experiments, in order: (1) LFM3 restraint/thinking variants on
-suite v3 (`lfm3-1.7b-mlx-4bit-think`, `--system-file system-a1.md` or
-`system-a2.md`); (2) vibes recording and blind judging for Cascade-3
-vs Gemma E4B, plus a human spot-check. The E4B UD-Q4_K_XL sibling and
-PhoneAgent-1.7B are dropped for now (see table above).
+Next runs, in order (agreed 2026-12-21): LFM3 thinking mode on suite
+v3 first, then the restraint prompt variants. LFM3's tool mechanics
+are perfect (`first_tool`, `valid_tool_args`, `found`,
+`grounded_numbers` 100% in both v3 runs); its defects are judgment:
+`no_tool` 0% in both runs (calls a tool on plain questions),
+`admits_unknown` 33%/0% across the two runs, `link` 0% in both.
+
+1. **LFM3 thinking mode** (`lfm3-1.7b-mlx-4bit-think`, same MLX weights
+   already cached, suite v3 never completed for this config). Strongest
+   evidence of the levers: on suite v2 thinking moved all-pass
+   15.7% -> 37.1% at ~25 s median per case (v2 caveat: Imladris SQL
+   cases differ from v3). Thinking spends the compute LFM3 currently
+   lacks for the whether-to-search decision, and it has the latency
+   headroom to spend it (82 tok/s, 1.37 GB RSS).
+2. **LFM3 restraint prompts** (`--system-file system-a1.md`, then
+   `system-a2.md` with examples; both in `harness/suite/v3/`). Targets
+   the same judgment defects at zero latency cost. Expectation is
+   modest after the Gemma tool-forced result (grounding fixed, links
+   and tool choice largely unmoved); combine with thinking if each
+   shows a partial effect.
+3. Vibes recording and blind judging for Cascade-3 vs Gemma E4B, plus
+   a human spot-check.
+
+The E4B UD-Q4_K_XL sibling and PhoneAgent-1.7B are dropped for now
+(see table above). LFM2.5-8B-A1B on suite v3 remains a later option
+if neither lever moves LFM3.

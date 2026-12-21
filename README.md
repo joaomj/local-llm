@@ -19,7 +19,8 @@ Three candidates compared on suite v3:
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | Fast and light, but rarely calls tools. |
 | LFM3-1.7B MLX 4bit | 31-35% | Fastest and lightest, but calls tools unnecessarily and never admits it does not know. |
 
-Next: LFM3 restraint/thinking prompt variants on suite v3, then vibes
+Next: LFM3 thinking mode on suite v3, then its restraint prompt
+variants (see CANDIDATES.md for the evidence and order), then vibes
 judging for Cascade-3 vs Gemma E4B. The Gemma E4B Unsloth sibling is
 deprioritised (same model, near-identical quant; see CANDIDATES.md).
 
