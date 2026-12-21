@@ -15,13 +15,13 @@ Three candidates compared on suite v3:
 | Model | All-checks | Standing |
 |---|---:|---|
 | Cascade-3 30B A3B LayerFit-Q2_0 | 65% | **Baseline.** Strongest tool behavior; weak on source links and on answering when search finds nothing. |
+| Gemma 4 E4B QAT Q4_0 | 53% (59% tool-forced prompt) | Lightweight fallback: passes every speed/memory rule, calls tools, but web group still 0% on missing links. |
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | Fast and light, but rarely calls tools. |
 | LFM3-1.7B MLX 4bit | 31-35% | Fastest and lightest, but calls tools unnecessarily and never admits it does not know. |
 
-Next to test, in order:
-
-1. Gemma 4 E4B-it QAT Q4_0 (Google)
-2. Gemma 4 E4B-it UD-Q4_K_XL (Unsloth), only if the QAT arm moves
+Next: LFM3 restraint/thinking prompt variants on suite v3, then vibes
+judging for Cascade-3 vs Gemma E4B. The Gemma E4B Unsloth sibling is
+deprioritised (same model, near-identical quant; see CANDIDATES.md).
 
 Suite v3 is the gate for new candidates. Suites v1 and v2 are superseded
 and kept only so old runs can be re-scored.

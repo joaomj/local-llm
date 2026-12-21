@@ -28,6 +28,7 @@ That is suite v3 only, with hard turn limits (4 tool steps, the same
 call at most twice, 240 s per turn — small models doomloop) and Mac memory handed
 back afterwards. Weights are downloaded once and never deleted by the harness.
 Extra collect flags go after the config id, e.g. `./run_one.sh CONFIG_ID --samples 1`.
+Prompt variants (`system-a1.md`, `system-a2.md`, `system-toolforced.md`) run with `./run_one.sh CONFIG_ID --system-file system-toolforced.md`; the variant used is recorded in the run's `meta.json`.
 
 Passing v3 means the model can, in plain terms: choose the right tool, fill valid
 arguments, answer from the tool result without inventing numbers, use no tool when

@@ -432,6 +432,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--suite", default="v3", help="neutral suite by default; v2 (Finrod/Imladris SQL) only on request")
+    ap.add_argument("--system-file", default=None, help="suite dir prompt variant (e.g. system-a1.md) instead of system.md")
     ap.add_argument("--run-dir")
     ap.add_argument("--only", default="")
     ap.add_argument("--samples", type=int, default=RUNTIME["samples"])
@@ -442,7 +443,7 @@ def main():
     ap.add_argument("--case-timeout", type=int, default=240, help="hard seconds per turn (doomloop guard)")
     a = ap.parse_args()
     cfg = json.loads((ROOT / a.config).read_text())
-    suite = Suite(a.suite)
+    suite = Suite(a.suite, a.system_file)
     run_dir = pathlib.Path(a.run_dir) if a.run_dir else RESULTS / cfg["id"] / time.strftime("%Y%m%d-%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)
     lock = open(RESULTS / ".lock", "w")
@@ -464,7 +465,7 @@ def main():
                          % path(RUNTIME["python"]))
         else:
             version = sh("%s --version 2>&1 | head -1" % RUNTIME.get("llama_server", {}).get("bin", "llama-server"))
-        meta = {"config": cfg, "backend": server.backend, "runtime": RUNTIME, "suite": a.suite, "samples": a.samples, "only": a.only,
+        meta = {"config": cfg, "backend": server.backend, "runtime": RUNTIME, "suite": a.suite, "system_file": suite.system_file, "samples": a.samples, "only": a.only,
                 "start_available_pct": base_free, "start_swap_mb": swap_mb(),
                 "mac": sh("sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion").split("\n"),
                 "server_version": version}

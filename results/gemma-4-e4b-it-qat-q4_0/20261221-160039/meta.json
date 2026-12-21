@@ -1,0 +1,81 @@
+{
+ "config": {
+  "id": "gemma-4-e4b-it-qat-q4_0",
+  "family": "gemma",
+  "source": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf",
+  "gguf": {
+   "url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf/resolve/main/gemma-4-E4B_q4_0-it.gguf",
+   "file": "gemma-4-E4B_q4_0-it.gguf",
+   "repo": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+   "sha256": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+   "bytes": 5154941280
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64
+  },
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "notes": "E4B is 7.46B total (about 4B effective with per-layer embeddings), 5.15 GB at Google Q4_0 QAT, served by llama.cpp, thinking off. Control arm for the E2B tool-calling defect: same family/training style, roughly double the effective parameters. Vision/audio projectors not used; text only.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+ },
+ "backend": "llama",
+ "runtime": {
+  "mlx_vlm": "0.8.4",
+  "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "llama_server": {
+   "bin": "llama-server",
+   "args": [
+    "--jinja",
+    "-np",
+    "1",
+    "--flash-attn",
+    "on",
+    "--no-mmproj"
+   ]
+  },
+  "gguf_dir": "~/llm-eval/models",
+  "port": 8090,
+  "server_args": [
+   "--max-kv-size",
+   "32768"
+  ],
+  "server_env": {
+   "APC_ENABLED": "1",
+   "APC_DISK_ENABLED": "0",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 300,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 50,
+   "abort_available_pct": 0,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v3",
+ "system_file": "/Users/joao/projects/local-llm/harness/suite/v3/system.md",
+ "samples": 3,
+ "only": "",
+ "start_available_pct": 53,
+ "start_swap_mb": 116,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "version: 1.2.0 (build 13368, commit 7b923e60a)",
+ "server": {
+  "models": true
+ }
+}

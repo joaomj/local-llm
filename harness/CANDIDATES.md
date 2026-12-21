@@ -79,8 +79,8 @@ Each run is self-contained and hardened: it takes the model as its one parameter
 | LFM2.5-1.2B-Instruct QAD Q4_0 (LiquidAI GGUF) | 0.70 GB | 1.2B (dense) | Passes. Lightest usable LFM chat model; in the pool to test on suite v3. |
 | LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; suite v3 done: 31–35% all-checks; see “Three promising candidates” below. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
 | Gemma 4 E2B QAT UD-Q4_K_XL (unsloth GGUF) | 2.62 GB | 2.3B effective (5.1B with embeddings) | Passes. Lightest Gemma 4 variant; suite v3 done: 39% all-checks; see “Three promising candidates” below. |
-| Gemma 4 E4B-it QAT Q4_0 (Google GGUF) | 5.15 GB | about 4B effective (7.46B with embeddings) | Passes. Next candidate: control arm for the E2B tool-calling defect — same family and QAT style, roughly double the effective parameters. Config `gemma-4-e4b-it-qat-q4_0`. |
-| Gemma 4 E4B-it UD-Q4_K_XL (unsloth GGUF) | 5.13 GB | about 4B effective (7.52B with embeddings) | Passes. Next candidate: dynamic-quant sibling of the Google QAT E4B above; run only if the QAT arm shows a capacity effect worth separating from quant format. Config `gemma-4-e4b-ud-q4_k_xl`. |
+| Gemma 4 E4B-it QAT Q4_0 (Google GGUF) | 5.15 GB | about 4B effective (7.46B with embeddings) | Passes. Control arm for the E2B tool-calling defect. Suite v3 done 2026-12-21: 53% all-checks baseline prompt, 59% with the tool-forced prompt variant (`--system-file system-toolforced.md`); all pass rules pass (write 30.9 tok/s warm, peak RSS 7.39 GB baseline / 6.98 GB variant, swap 0 MB, pressure 1). Capacity effect vs E2B is real (`used_tool` 67% vs 28%). Remaining defects are behavioral: web group 0% (missing source links, W03 never calls `fetch_url`), H01 tool misuse in all samples. See “Gemma 4 E4B” below. Config `gemma-4-e4b-it-qat-q4_0`. |
+| Gemma 4 E4B-it UD-Q4_K_XL (unsloth GGUF) | 5.13 GB | about 4B effective (7.52B with embeddings) | Passes. Dynamic-quant sibling of the Google QAT E4B above. Deprioritized 2026-12-21: same base model, near-identical size and serving stack, so speed/memory are a foregone conclusion and behavior differences would sit inside run-to-run noise (LFM3's two identical v3 runs scored 31% and 35%). Only worth running if the QAT file itself becomes a deployment concern. Config `gemma-4-e4b-ud-q4_k_xl`. |
 | Muse Glimmer 1.5 30B Uncensored IQ2_XXS (AtomicChat GGUF) | 7.96 GB | 27.8B (dense) | Fails all three limits. Its smallest file is 7.96 GB, and a dense model reads its whole file per token, so about 11 tok/s is expected. GGUF-only, so it runs on the llama.cpp backend, not mlx-vlm. Tested 19 Dec 2026 and rejected: undrafted it fits (9.0 GB RSS, no swap) but generates about 8 tok/s and llama.cpp's peg-native parser rejects its native Meta tool-call format (HTTP 500 per call, recorded malformed); DFlash drafting with a censored-base drafter made it slower and swap-bound. |
 | Qwen3.6-35B-A3B Uncensored IQ2_M (HauhauCS GGUF) | 11.66 GB | 35B total, about 3B active (MoE) | Fails the file limit only. Active parameters and per-token reads (about 3B active at IQ2_M, roughly 1 GB per token) pass, unlike the dense Glimmer. Uncensored MoE with modern weights; tested 19 Dec 2026 and rejected on memory: 11.66 GB of weights plus KV does not stay resident in the 16 GB Mac (peak RSS 11.0 GB, about 1 GB swap growth, OS pressure level 4 under load; generation about 39 tok/s when resident). Partial suite evidence was strong on tool judgment (perfect mechanics, best link rate) but poor on honesty. Next search: uncensored MoE with a total file at or below about 8 GB. |
 | Nemotron-Labs Cascade-3 30B A3B LayerFit-Q2_0 (netprojects GGUF) | 9.72 GB | 31.6B total, about 3B active (MoE) | Fails the file limit only. Untuned, suite v3 peaked at 11.97 GB RSS with 3703 MB swap growth. With `--no-repack -cram 0 --ctx-checkpoints 4` in its config (defaults are repack on, an 8192 MiB prompt cache, 32 checkpoints per slot): swap growth 0 MB, peak RSS 9.83 GB, pressure level 1, all four pass rules pass, write 37.7 tok/s warm and 33 tok/s after a 21k-token prompt, long-cold TTFT 69.9 s. Tuned run: 65% all-checks (K/M/N 100%, T 58%, W 25%, H 33%; first-tool, valid-args, grounded-numbers, used-tool 100%; link 25%; H02 confabulates in all samples). Verdict: passes every gate with the tuned flags. Remaining weaknesses are behavioral, not memory or speed. |
@@ -94,6 +94,8 @@ and memory rules (Cascade only with its tuned llama.cpp flags:
 | Model | All-checks | Write tok/s | Long-cold TTFT (21k) | Peak RSS | Swap growth |
 |---|---:|---:|---:|---:|---:|
 | Cascade-3 LayerFit-Q2_0 (baseline) | 65% | 37.7 | 69.9 s | 9.83 GB | 0 MB (tuned) |
+| Gemma 4 E4B QAT Q4_0, tool-forced prompt | 59% | 31.0 | 42.1 s | 6.98 GB | 0 MB |
+| Gemma 4 E4B QAT Q4_0, baseline prompt | 53% | 30.9 | 41.6 s | 7.39 GB | 0 MB |
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | 59.8 | 15.8 s | 3.43 GB | 0 MB |
 | LFM3-1.7B MLX 4bit | 31–35% (two runs) | 82.4 | 23.7 s | 1.37 GB | 0 MB |
 
@@ -133,7 +135,25 @@ swap-free with large margins. The next experiment for either is a
 behavioral one (system prompt variant or thinking/sampling config)
 on suite v3, judged against the numbers above.
 
-Next candidates, in order: Gemma 4 E4B-it QAT Q4_0 (Google, control arm
-for Gemma's tool-calling defect), and its Unsloth UD-Q4_K_XL sibling
-(only if the QAT arm moves). For LFM: PhoneAgent-1.7B Q5_K_M
-as a cheap mechanics probe; no weights fix its restraint defects.
+### Gemma 4 E4B (2026-12-21)
+
+The E4B control arm moved Gemma from 39% to 53% (baseline prompt) and
+59% with the tool-forced prompt variant. The gain is a capacity effect,
+not a quant effect: `used_tool` 28% → 67%, `first_tool` 92%, memory
+group 67%, no-tool group 100%. The tool-forced variant
+(`harness/suite/v3/system-toolforced.md`, run with
+`--system-file system-toolforced.md`) fixed grounding
+(`grounded_numbers` 88% → 100%, multi-step group 75% → 100%) but not
+citation: web group stayed 0% (`link` 25% → 17%; transcripts show
+correct answers from search results with no Markdown link attached),
+W03 still never calls `fetch_url`, and H01 still misuses tools in all
+samples (`admits_unknown` 67% → 56%). E4B passes every speed and
+memory rule with margin, so its remaining failures are prompt/
+format-level, not hardware. It is the leading lightweight fallback,
+still behind Cascade-3.
+
+Next experiments, in order: (1) LFM3 restraint/thinking variants on
+suite v3 (`lfm3-1.7b-mlx-4bit-think`, `--system-file system-a1.md` or
+`system-a2.md`); (2) vibes recording and blind judging for Cascade-3
+vs Gemma E4B, plus a human spot-check. The E4B UD-Q4_K_XL sibling and
+PhoneAgent-1.7B are dropped for now (see table above).

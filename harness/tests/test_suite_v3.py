@@ -81,6 +81,12 @@ class NeutralSuite(unittest.TestCase):
         self.assertIn("no_doomloop", failed)
         self.assertTrue(any(m.get("doomloop") for m in transcript))
 
+    def test_system_prompt_variant_loads(self):
+        for name in ("system-a1.md", "system-a2.md", "system-toolforced.md"):
+            variant = Suite("v3", name)
+            self.assertEqual(variant.system, (self.suite.dir / name).read_text().strip())
+            self.assertNotEqual(variant.system, self.suite.system)
+
     def test_vibes_cases_load_with_expectations(self):
         self.assertEqual(len(self.suite.vibes), 12)
         for case in self.suite.vibes:

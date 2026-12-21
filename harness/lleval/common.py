@@ -34,15 +34,16 @@ TRUSTED_AUTHORS = ("me", "finrod")
 
 
 class Suite:
-    def __init__(self, version):
+    def __init__(self, version, system_file=None):
         self.version = version
         self.dir = ROOT / "suite" / version
         # v2 keeps Finrod's own prompt file name; v3 calls it system.md. The Imladris stand-in
         # (imladris.sql + memory.json) exists only in suites that model Finrod's SQL tools.
-        prompt = self.dir / "finrod.md"
-        if not prompt.exists():
+        prompt = pathlib.Path(system_file) if system_file and pathlib.Path(system_file).is_absolute() else self.dir / system_file if system_file else self.dir / "finrod.md"
+        if not system_file and not prompt.exists():
             prompt = self.dir / "system.md"
         self.system = prompt.read_text().strip()
+        self.system_file = str(prompt)
         self.note = (self.dir / "note.txt").read_text().strip() if (self.dir / "note.txt").exists() else ""
         self.tools = json.loads((self.dir / "tools.json").read_text())
         self.cases = json.loads((self.dir / "cases.json").read_text())
