@@ -1,0 +1,88 @@
+{
+ "config": {
+  "id": "cascade-3-30b-a3b-layerfit-q2_0",
+  "family": "cascade-3",
+  "source": "https://huggingface.co/netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+  "gguf": {
+   "url": "https://huggingface.co/netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF/resolve/main/Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0.gguf",
+   "file": "Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0.gguf",
+   "repo": "netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF",
+   "sha256": "1d65921bfe4b81b515b60c91f454d17af58a8d9d0818b2f0a138152ec5c369c1",
+   "bytes": 9715461248
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95
+  },
+  "sampling_source": "Model card and conversion repo: temperature 1.0, top_p 0.95 (NVIDIA recommended sampling)",
+  "notes": "NVIDIA Nemotron-Labs Cascade-3 30B A3B (31.6B total, about 3B active, 52 hybrid Mamba/attention/MoE layers), LayerFit-Q2_0 GGUF by NetProjects: routed experts (93% of weights) at Q2_0, backbone/shared experts at IQ4_NL. Served by llama.cpp (b12977 on the Mac mini loads nemotron_h_moe as-is), thinking on by default. The 9.72 GB file fails the 6.5 GB limit in CANDIDATES.md, but about 3B active parameters pass the per-token-read and active limits, and a measured smoke run on the 16 GB Mac mini (2026-12-21, 32K context, q8_0 KV) showed zero swap growth over baseline, pressure level 1, peak RSS 7.74 GB, generation about 38 tok/s and prompt processing 352 tok/s at 2112 tokens: MoE expert paging keeps untouched pages non-resident, so no watchdog overrides are set for this config. Correction from the first suite v3 run (2026-12-21): sustained diverse load touched more expert pages than the smoke run, RSS peaked at 10.9 GB and swap grew 1070 MB, tripping the global 1024 MB abort at sample 1 case 30 (pressure peaked at level 2). abort_swap_growth_mb 4096 therefore overrides the swap abort for this config only so the run finishes and measures quality and speed; the report still scores the no-swap gate as FAIL. The pressure abort stays at the global level 4. Tuning found 2026-12-21 (A/B on the Mac, 30 varied prompts + a 20k-token prompt + follow-ups): baseline settings grew swap 936 MB and peaked at 10.84 GB RSS, while --no-repack -cram 0 --ctx-checkpoints 4 grew swap 0 MB, peaked at 9.55 GB RSS and pressure 1, at the same generation speed. The default 8192 MiB prompt cache (--cache-ram) and 32 context checkpoints per slot are the likely anonymous-memory drivers. server_args therefore carry the tuned flags and no abort override; the suite v3 rerun under the global gate decides whether the swap verdict flips. Caveat from the smoke run: thinking can consume the whole output budget (a 1024-token cap produced no visible answer), hence max_tokens 4096. Vision projector not used; text only. KV cache is q8_0.",
+  "ctx_size": 32768,
+  "server_args": [
+   "--cache-type-k",
+   "q8_0",
+   "--cache-type-v",
+   "q8_0",
+   "--no-repack",
+   "-cram",
+   "0",
+   "--ctx-checkpoints",
+   "4"
+  ],
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+ },
+ "backend": "llama",
+ "runtime": {
+  "mlx_vlm": "0.8.4",
+  "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "llama_server": {
+   "bin": "llama-server",
+   "args": [
+    "--jinja",
+    "-np",
+    "1",
+    "--flash-attn",
+    "on",
+    "--no-mmproj"
+   ]
+  },
+  "gguf_dir": "~/llm-eval/models",
+  "port": 8090,
+  "server_args": [
+   "--max-kv-size",
+   "32768"
+  ],
+  "server_env": {
+   "APC_ENABLED": "1",
+   "APC_DISK_ENABLED": "0",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 300,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 50,
+   "abort_available_pct": 0,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v3",
+ "system_file": "system.md",
+ "samples": 3,
+ "only": "",
+ "start_available_pct": 70,
+ "start_swap_mb": 413,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "version: 1.1.1 (build 12977, commit 1579b0254)",
+ "server": {
+  "models": true
+ }
+}
