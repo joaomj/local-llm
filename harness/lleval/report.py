@@ -1,7 +1,7 @@
 """Score runs against the pass rules and build the cross-model comparison. No model judges: every number is a check.
 
     python3 -m lleval.report ../results/<config-id>/<run>    writes report.md in the run dir
-    python3 -m lleval.report --compare                      writes ../results/COMPARISON-v2.md from every suite v2 run
+    python3 -m lleval.report --compare                      writes one ../results/COMPARISON-<suite>.md per suite
 """
 import argparse
 import json

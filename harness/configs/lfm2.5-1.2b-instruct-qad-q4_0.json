@@ -15,7 +15,7 @@
     "repeat_penalty": 1.05
   },
   "sampling_source": "LiquidAI LFM2.5-1.2B-Instruct model card, Generation parameters: temperature 0.1, top_k 50, repetition_penalty 1.05",
-  "notes": "Lightest usable LFM chat model in this repo: 1.2B dense, 0.70 GB QAD Q4_0, served by llama.cpp. Locally measured earlier at 117 tok/s short-request and the best judged quality of the small models tested (docs/reports/2026-08-23-gguf-throughput-quality.md); that was the old throughput lane, not suite v3.",
+  "notes": "Lightest usable LFM chat model in this repo: 1.2B dense, 0.70 GB QAD Q4_0, served by llama.cpp. Locally measured earlier at 117 tok/s short-request and the best judged quality of the small models tested in the old throughput lane; that was not suite v3.",
   "ctx_size": 32768,
   "max_tokens": 4096,
   "speed_max_tokens": 2048
