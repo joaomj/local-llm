@@ -5,6 +5,6 @@ requires-python = ">=3.11"
 dependencies = [
     "openai>=3.72.0",
     "httpx>=0.29.0",
-    "huggingface-hub>=1.29.0",
+    "huggingface-hub>=2.8.0",
     "mlx-lm>=0.32.2",
 ]
