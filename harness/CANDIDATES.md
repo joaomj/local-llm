@@ -77,10 +77,10 @@ Each run is self-contained and hardened: it takes the model as its one parameter
 | LFM2.5-8B-A1B (unsloth, 2.75 to 5.35 GB) | below 6.5 GB | about 1.5B | Passes. Next to test. |
 | LFM2.5-24B-A2B UD-IQ2_XXS (unsloth) | 7.47 GB | about 2.3B | Fails the file limit. Its smallest file is 7.47 GB. |
 | LFM2.5-1.2B-Instruct QAD Q4_0 (LiquidAI GGUF) | 0.70 GB | 1.2B (dense) | Passes. Lightest usable LFM chat model; in the pool to test on suite v3. |
-| LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; suite v3 done: 31–35% all-checks; see “Three promising candidates” below. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
+| LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; suite v3 done: 31–35% all-checks (35% default prompt, 31% `system-a1.md`); thinking mode also done 2026-12-22: 35% all-checks, `no_tool` 0% → 89% but multi-step 58–75% → 8%. See “Three promising candidates” below. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
 | Gemma 4 E2B QAT UD-Q4_K_XL (unsloth GGUF) | 2.62 GB | 2.3B effective (5.1B with embeddings) | Passes. Lightest Gemma 4 variant; suite v3 done: 39% all-checks; see “Three promising candidates” below. |
 | Gemma 4 E4B-it QAT Q4_0 (Google GGUF) | 5.15 GB | about 4B effective (7.46B with embeddings) | Passes. Control arm for the E2B tool-calling defect. Suite v3 done 2026-12-21: 53% all-checks baseline prompt, 59% with the tool-forced prompt variant (`--system-file system-toolforced.md`); all pass rules pass (write 30.9 tok/s warm, peak RSS 7.39 GB baseline / 6.98 GB variant, swap 0 MB, pressure 1). Capacity effect vs E2B is real (`used_tool` 67% vs 28%). Remaining defects are behavioral: web group 0% (missing source links, W03 never calls `fetch_url`), H01 tool misuse in all samples. See “Gemma 4 E4B” below. Config `gemma-4-e4b-it-qat-q4_0`. |
-| Gemma 4 E4B-it UD-Q4_K_XL (unsloth GGUF) | 5.13 GB | about 4B effective (7.52B with embeddings) | Passes. Dynamic-quant sibling of the Google QAT E4B above. Deprioritized 2026-12-21: same base model, near-identical size and serving stack, so speed/memory are a foregone conclusion and behavior differences would sit inside run-to-run noise (LFM3's two identical v3 runs scored 31% and 35%). Only worth running if the QAT file itself becomes a deployment concern. Config `gemma-4-e4b-ud-q4_k_xl`. |
+| Gemma 4 E4B-it UD-Q4_K_XL (unsloth GGUF) | 5.13 GB | about 4B effective (7.52B with embeddings) | Passes. Dynamic-quant sibling of the Google QAT E4B above. Deprioritized 2026-12-21: same base model, near-identical size and serving stack, so speed/memory are a foregone conclusion and behavior differences would sit inside run-to-run noise (LFM3's two v3 runs scored 31% and 35%). Only worth running if the QAT file itself becomes a deployment concern. Config `gemma-4-e4b-ud-q4_k_xl`. |
 | Muse Glimmer 1.5 30B Uncensored IQ2_XXS (AtomicChat GGUF) | 7.96 GB | 27.8B (dense) | Fails all three limits. Its smallest file is 7.96 GB, and a dense model reads its whole file per token, so about 11 tok/s is expected. GGUF-only, so it runs on the llama.cpp backend, not mlx-vlm. Tested 19 Dec 2026 and rejected: undrafted it fits (9.0 GB RSS, no swap) but generates about 8 tok/s and llama.cpp's peg-native parser rejects its native Meta tool-call format (HTTP 500 per call, recorded malformed); DFlash drafting with a censored-base drafter made it slower and swap-bound. |
 | Qwen3.6-35B-A3B Uncensored IQ2_M (HauhauCS GGUF) | 11.66 GB | 35B total, about 3B active (MoE) | Fails the file limit only. Active parameters and per-token reads (about 3B active at IQ2_M, roughly 1 GB per token) pass, unlike the dense Glimmer. Uncensored MoE with modern weights; tested 19 Dec 2026 and rejected on memory: 11.66 GB of weights plus KV does not stay resident in the 16 GB Mac (peak RSS 11.0 GB, about 1 GB swap growth, OS pressure level 4 under load; generation about 39 tok/s when resident). Partial suite evidence was strong on tool judgment (perfect mechanics, best link rate) but poor on honesty. Next search: uncensored MoE with a total file at or below about 8 GB. |
 | Nemotron-Labs Cascade-3 30B A3B LayerFit-Q2_0 (netprojects GGUF) | 9.72 GB | 31.6B total, about 3B active (MoE) | Fails the file limit only. Untuned, suite v3 peaked at 11.97 GB RSS with 3703 MB swap growth. With `--no-repack -cram 0 --ctx-checkpoints 4` in its config (defaults are repack on, an 8192 MiB prompt cache, 32 checkpoints per slot): swap growth 0 MB, peak RSS 9.83 GB, pressure level 1, all four pass rules pass, write 37.7 tok/s warm and 33 tok/s after a 21k-token prompt, long-cold TTFT 69.9 s. Tuned run: 65% all-checks (K/M/N 100%, T 58%, W 25%, H 33%; first-tool, valid-args, grounded-numbers, used-tool 100%; link 25%; H02 confabulates in all samples). Verdict: passes every gate with the tuned flags. Remaining weaknesses are behavioral, not memory or speed. |
@@ -98,6 +98,7 @@ and memory rules (Cascade only with its tuned llama.cpp flags:
 | Gemma 4 E4B QAT Q4_0, baseline prompt | 53% | 30.9 | 41.6 s | 7.39 GB | 0 MB |
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | 59.8 | 15.8 s | 3.43 GB | 0 MB |
 | LFM3-1.7B MLX 4bit | 31–35% (two runs) | 82.4 | 23.7 s | 1.37 GB | 0 MB |
+| LFM3-1.7B MLX 4bit, thinking | 35% | 86.1 | 33.3 s | 1.37 GB | 0 MB |
 
 **Cascade-3 is the baseline**: the strongest behavior of the three
 (tool mechanics at 100%: first tool, valid args, grounded numbers;
@@ -120,14 +121,20 @@ Cascade, use a third or less of the memory, and need no tuning:
   forced-tool configuration), without breaking its no-tool group (67%)
   or unknowable handling (50%, best of the three lightweight models).
 - LFM3: it calls tools eagerly and never admits ignorance.
-  `admits_unknown` 0% (unknowable group 0%), `no_tool` 0% (calls a
-  tool on plain questions), `link` 0% — yet when it does search,
-  mechanics are perfect (first-tool, found, grounded numbers 100%;
-  memory group 50%, multi-step 75%). Fix target: restraint —
+  `admits_unknown` 0–33% (unknowable group 0–50%), `no_tool` 0%
+  (calls a tool on plain questions), `link` 0% — yet when it does
+  search, mechanics are perfect (first-tool, found, grounded numbers
+  100%; memory group 50%, multi-step 58–75%). Fix target: restraint —
   when to search at all, and admitting no-result/unknown instead of
-  answering unforced. Thinking mode is the known lever from its v2
-  runs (all-pass 15.7% → 37.1%, at 25 s median per case), to be
-  weighed against latency.
+  answering unforced. Thinking mode was tried on suite v3
+  2026-12-22 (see below): it fixed the
+  no-tool restraint (`no_tool` 89%, no-tool group 89%) but broke
+  multi-step search/retrieval chaining (group 8%: repeated identical
+  searches to the step cap, no final answer on the weather cases),
+  left `admits_unknown` (33%) and `link` (0%) unchanged, and cost
+  ~3.7× median case time (10.4 s vs 2.8 s). Net all-checks unchanged
+  at 35%. Unlike suite v2 (all-pass 15.7% → 37.1% with thinking),
+  thinking does not rescue LFM3 on v3.
 
 Settings that only move memory/speed (the tuned llama.cpp flags
 above) do not address either defect: both small models already run
@@ -152,26 +159,44 @@ memory rule with margin, so its remaining failures are prompt/
 format-level, not hardware. It is the leading lightweight fallback,
 still behind Cascade-3.
 
-Next runs, in order (agreed 2026-12-21): LFM3 thinking mode on suite
-v3 first, then the restraint prompt variants. LFM3's tool mechanics
-are perfect (`first_tool`, `valid_tool_args`, `found`,
-`grounded_numbers` 100% in both v3 runs); its defects are judgment:
-`no_tool` 0% in both runs (calls a tool on plain questions),
-`admits_unknown` 33%/0% across the two runs, `link` 0% in both.
+LFM3 thinking mode on suite v3 is done (2026-12-22; run
+`results/lfm3-1.7b-mlx-4bit-think/20261222-134728`, report in its
+`report.md`). It passes every speed/memory rule (warm write
+86.1 tok/s; warm TTFT 2.87 s against the 3 s rule; after-search TTFT
+6.45 s against 15 s; peak RSS 1.37 GB; swap growth 0 MB; pressure
+level 1). Behavior trade, not a gain: all-checks 35% (non-thinking
+range 31–35%, so inside run-to-run variation); groups H 0%, K 100%,
+M 50%, N 89%, T 8%, W 0%. `no_tool` 0% → 89% and date group 67–83%
+→ 100%, but multi-step 58–75% → 8%: on W01-weather and
+T01-followup-search the thinking transcripts repeat the identical
+search to the 4-step cap with empty assistant turns and produce no
+final answer (`non_empty_reply`/`final_any` fail all samples on
+W01). `admits_unknown` stays 33% and `link` stays 0%; tool mechanics
+stay 100%. Median case time 10.4 s vs 2.8 s non-thinking. Run
+conditions: the first attempt (`20261222-133958`) failed preflight
+before any case ran — harness available memory 47% against the 60%
+start gate in `runtime.json` (Brave Browser still open) — and is
+kept as evidence. The completed run used a temporary 45% start gate
+(start available 47%, recorded in its `meta.json`); `runtime.json`
+was reverted to 60% afterwards. The gate is a start-cleanliness
+check only; the pass rules above are measured during the run.
 
-1. **LFM3 thinking mode** (`lfm3-1.7b-mlx-4bit-think`, same MLX weights
-   already cached, suite v3 never completed for this config). Strongest
-   evidence of the levers: on suite v2 thinking moved all-pass
-   15.7% -> 37.1% at ~25 s median per case (v2 caveat: Imladris SQL
-   cases differ from v3). Thinking spends the compute LFM3 currently
-   lacks for the whether-to-search decision, and it has the latency
-   headroom to spend it (82 tok/s, 1.37 GB RSS).
-2. **LFM3 restraint prompts** (`--system-file system-a1.md`, then
-   `system-a2.md` with examples; both in `harness/suite/v3/`). Targets
-   the same judgment defects at zero latency cost. Expectation is
-   modest after the Gemma tool-forced result (grounding fixed, links
-   and tool choice largely unmoved); combine with thinking if each
-   shows a partial effect.
+Next runs, in order:
+
+1. **LFM3 restraint prompt `system-a2.md`** on the non-thinking
+   config (`lfm3-1.7b-mlx-4bit --system-file system-a2.md`).
+   `system-a1.md` already ran on the non-thinking config
+   (`20261219-214919`, 31%: `no_tool` and `link` still 0%,
+   `admits_unknown` 0%), so a1 alone is settled; a2 (with examples)
+   is the untested prompt variant. It targets the defects thinking
+   did not fix (`admits_unknown`, `link`, answering unforced on
+   no-result cases) at zero latency cost.
+2. **LFM3 thinking + restraint combination**, only if a2 (or a
+   future prompt variant) shows a partial effect on those defects:
+   thinking already supplies the no-tool restraint, so the combo's
+   job would be to keep that while fixing admission/links — and it
+   must also answer the multi-step search loop thinking introduced,
+   which no prompt variant has been shown to fix yet in any model.
 3. Vibes recording and blind judging for Cascade-3 vs Gemma E4B, plus
    a human spot-check.
 

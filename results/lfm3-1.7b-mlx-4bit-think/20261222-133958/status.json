@@ -1,0 +1,14 @@
+{
+ "state": "failed",
+ "config": "lfm3-1.7b-mlx-4bit-think",
+ "pid": 95038,
+ "updated": "2026-12-22T13:46:00",
+ "error": "memory not available: available 47% (need 60%), pressure level 1",
+ "memory": {},
+ "memory_after": {
+  "cleaned": false,
+  "available_pct": 47,
+  "pressure_level": 1,
+  "swap_mb": 116
+ }
+}

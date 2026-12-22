@@ -18,9 +18,11 @@ Three candidates compared on suite v3:
 | Gemma 4 E4B QAT Q4_0 | 53% (59% tool-forced prompt) | Lightweight fallback: passes every speed/memory rule, calls tools, but web group still 0% on missing links. |
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | Fast and light, but rarely calls tools. |
 | LFM3-1.7B MLX 4bit | 31-35% | Fastest and lightest, but calls tools unnecessarily and never admits it does not know. |
+| LFM3-1.7B MLX 4bit, thinking | 35% | Fixes no-tool restraint (`no_tool` 89%) but breaks multi-step search (8%); same net score, ~3.7x median case time. |
 
-Next: LFM3 thinking mode on suite v3, then its restraint prompt
-variants (see CANDIDATES.md for the evidence and order), then vibes
+Next: LFM3 `system-a2.md` restraint prompt on suite v3, then a
+thinking+restraint combination only if a2 moves admission/links
+(see CANDIDATES.md for the evidence and order), then vibes
 judging for Cascade-3 vs Gemma E4B. The Gemma E4B Unsloth sibling is
 deprioritised (same model, near-identical quant; see CANDIDATES.md).
 
