@@ -82,6 +82,26 @@ class Collect(unittest.TestCase):
         self.assertEqual(body["tool_choice"], "none")
         self.assertNotIn("cache_prompt", body)
 
+    def test_tool_turn_space_only_touches_textless_call_turns_without_reasoning(self):
+        call = {"id": "c1", "type": "function", "function": {"name": "search_web", "arguments": "{}"}}
+        msgs = [
+            {"role": "user", "content": "hi"},
+            {"role": "assistant", "content": "", "tool_calls": [call]},
+            {"role": "assistant", "content": "", "reasoning_content": "thinking", "tool_calls": [call]},
+            {"role": "assistant", "content": "text", "tool_calls": [call]},
+            {"role": "assistant", "content": ""},
+        ]
+        out = collect.tool_turn_space(msgs)
+        self.assertEqual([m.get("content") for m in out], ["hi", " ", "", "text", ""])
+        self.assertEqual(msgs[1]["content"], "")  # input not mutated
+
+    def test_tool_turn_space_flag_rewrites_messages_on_the_wire(self):
+        self.server.cfg = dict(CFG, tool_turn_space=True)
+        call = {"id": "c1", "type": "function", "function": {"name": "search_web", "arguments": "{}"}}
+        self.server.complete([{"role": "assistant", "content": "", "tool_calls": [call]}], [{"type": "function"}])
+        (_, body), = FakeMLX.log
+        self.assertEqual(body["messages"][0]["content"], " ")
+
     def test_speed_resets_the_cache_before_each_cold_measurement(self):
         suite = Suite("v2")
         suite.speed = dict(suite.speed, repeats=1)

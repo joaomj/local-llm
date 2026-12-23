@@ -18,7 +18,7 @@ Three candidates compared on suite v3:
 | Gemma 4 E4B QAT Q4_0 | 53% (59% tool-forced prompt) | Lightweight fallback: passes every speed/memory rule, calls tools, but web group still 0% on missing links. |
 | Gemma 4 E2B QAT UD-Q4_K_XL | 39% | Fast and light, but rarely calls tools. |
 | LFM3-1.7B MLX 4bit | 31-35% | Fastest and lightest, but calls tools unnecessarily and never admits it does not know. |
-| LFM3-1.7B MLX 4bit, thinking | 35% | Fixes no-tool restraint (`no_tool` 89%) but breaks multi-step search (8%); same net score, ~3.7x median case time. |
+| LFM3-1.7B MLX 4bit, thinking | 35% | Fixes no-tool restraint (`no_tool` 89%) but breaks multi-step search (8%); same net score, ~3.7x median case time. The one-space tool-turn workaround (llama.cpp#34360) was also tried and dropped: 27%, no loop reproduced on MLX. |
 
 Next: LFM3 `system-a2.md` restraint prompt on suite v3, then a
 thinking+restraint combination only if a2 moves admission/links

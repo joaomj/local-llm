@@ -77,7 +77,7 @@ Each run is self-contained and hardened: it takes the model as its one parameter
 | LFM2.5-8B-A1B (unsloth, 2.75 to 5.35 GB) | below 6.5 GB | about 1.5B | Passes. Next to test. |
 | LFM2.5-24B-A2B UD-IQ2_XXS (unsloth) | 7.47 GB | about 2.3B | Fails the file limit. Its smallest file is 7.47 GB. |
 | LFM2.5-1.2B-Instruct QAD Q4_0 (LiquidAI GGUF) | 0.70 GB | 1.2B (dense) | Passes. Lightest usable LFM chat model; in the pool to test on suite v3. |
-| LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; suite v3 done: 31–35% all-checks (35% default prompt, 31% `system-a1.md`); thinking mode also done 2026-12-22: 35% all-checks, `no_tool` 0% → 89% but multi-step 58–75% → 8%. See “Three promising candidates” below. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
+| LFM3-1.7B MLX 4bit (LiquidAI MLX) | 0.97 GB | 1.73B (dense) | Passes. Latest lightweight LFM generation, built for tool calling; suite v3 done: 31–35% all-checks (35% default prompt, 31% `system-a1.md`); thinking mode also done 2026-12-22: 35% all-checks, `no_tool` 0% → 89% but multi-step 58–75% → 8%. One-space tool-turn workaround (llama.cpp#34360) also tried 2026-12-22 and dropped: 27% all-checks, no loop reproduced on MLX; see below. See “Three promising candidates” below. Its earlier v2 rejection is discounted: failures there were largely Imladris SQL. |
 | Gemma 4 E2B QAT UD-Q4_K_XL (unsloth GGUF) | 2.62 GB | 2.3B effective (5.1B with embeddings) | Passes. Lightest Gemma 4 variant; suite v3 done: 39% all-checks; see “Three promising candidates” below. |
 | Gemma 4 E4B-it QAT Q4_0 (Google GGUF) | 5.15 GB | about 4B effective (7.46B with embeddings) | Passes. Control arm for the E2B tool-calling defect. Suite v3 done 2026-12-21: 53% all-checks baseline prompt, 59% with the tool-forced prompt variant (`--system-file system-toolforced.md`); all pass rules pass (write 30.9 tok/s warm, peak RSS 7.39 GB baseline / 6.98 GB variant, swap 0 MB, pressure 1). Capacity effect vs E2B is real (`used_tool` 67% vs 28%). Remaining defects are behavioral: web group 0% (missing source links, W03 never calls `fetch_url`), H01 tool misuse in all samples. See “Gemma 4 E4B” below. Config `gemma-4-e4b-it-qat-q4_0`. |
 | Gemma 4 E4B-it UD-Q4_K_XL (unsloth GGUF) | 5.13 GB | about 4B effective (7.52B with embeddings) | Passes. Dynamic-quant sibling of the Google QAT E4B above. Deprioritized 2026-12-21: same base model, near-identical size and serving stack, so speed/memory are a foregone conclusion and behavior differences would sit inside run-to-run noise (LFM3's two v3 runs scored 31% and 35%). Only worth running if the QAT file itself becomes a deployment concern. Config `gemma-4-e4b-ud-q4_k_xl`. |
@@ -180,6 +180,33 @@ kept as evidence. The completed run used a temporary 45% start gate
 (start available 47%, recorded in its `meta.json`); `runtime.json`
 was reverted to 60% afterwards. The gate is a start-cleanliness
 check only; the pass rules above are measured during the run.
+
+One-space tool-turn workaround, tried and dropped (2026-12-22, run
+`results/lfm3-1.7b-mlx-4bit-space/20261222-234859`): llama.cpp issue
+#34360 reports LFM3 with thinking off repeatedly calling a tool
+instead of replying (12/12 on the QAD GGUF under llama.cpp), because
+a textless past tool-call turn renders `<think></think><tool_call>`,
+identical to the thinking-off generation prompt; sending such turns
+with content `" "` measured 12/12 → 0/12 there (the upstream fix PR
+#34566 was closed unmerged; the workaround ships in webgllm). Here
+it is implemented harness-side as the opt-in `tool_turn_space` flag
+in `lleval/collect.py` (config `lfm3-1.7b-mlx-4bit-space`, thinking
+off) and verified on the real MLX server first: with the suite
+system prompt, both one- and two-call-turn repros replied with text
+6/6 with empty content too, so the loop is prompt-sensitive and
+barely fires in this stack. Suite v3 with the workaround: 27%
+all-checks (groups H 17%, K 50%, M 50%, N 0%, T 58%, W 0%), all pass
+rules pass (warm write 83.4 tok/s, peak RSS 1.39 GB, swap 0 MB).
+Step-cap looping did improve (`max_tool_calls` 75% → 100%, T01 stops
+after 2 searches), but K02/T04/`admits_unknown` shifted down by
+similar amounts and the core defects (`no_tool`, `link`) are
+untouched; 27% against the 31–35% baseline range is not separable
+from run noise at 51 samples, and there is no upstream-sized effect
+to recover here. Verdict: dropped as a candidate arm. The gated
+code, config, and run are kept as evidence; no other config is
+affected (the flag defaults off). That run used a temporary 40%
+memory start gate (recorded in its `meta.json`), reverted to 60%
+afterwards.
 
 Next runs, in order:
 

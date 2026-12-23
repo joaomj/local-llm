@@ -120,6 +120,25 @@ def model_path(cfg):
 model_dir = model_path
 
 
+def tool_turn_space(messages):
+    """One-space content for past assistant tool-call turns with no text or reasoning (llama.cpp#34360).
+
+    LFM3's template renders such a turn as `<think></think><tool_call>`, identical to the
+    thinking-off generation prompt, so the model calls another tool instead of replying.
+    A single space renders `<think></think> <tool_call>`, which breaks the collision;
+    measured upstream at 12/12 loops -> 0/12, with correct next-step calls unchanged 12/12.
+    Turns carrying reasoning_content are left alone: their rendered think block already
+    differs from the generation prompt.
+    """
+    out = []
+    for m in messages:
+        if (m.get("role") == "assistant" and m.get("tool_calls")
+                and not (m.get("content") or "").strip() and not m.get("reasoning_content")):
+            m = dict(m, content=" ")
+        out.append(m)
+    return out
+
+
 class Server:
     def __init__(self, cfg, run_dir):
         self.cfg, self.run_dir = cfg, run_dir
@@ -198,6 +217,8 @@ class Server:
         # llama-server takes cache_prompt=false on the request itself.
         if not cache and self.backend == "mlx":
             post_json(self.url + "/v1/cache/reset", {}, timeout=30)
+        if self.cfg.get("tool_turn_space"):
+            messages = tool_turn_space(messages)
         body = dict(self.cfg["sampling"], messages=messages, seed=seed,
                     max_tokens=max_tokens or self.cfg.get("max_tokens", RUNTIME["max_tokens"]))
         # mlx-vlm names the loaded snapshot path; llama-server names the alias it was started with.
