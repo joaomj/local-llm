@@ -4,8 +4,9 @@ This repository picks a local chat model for Finrod on a 16 GB Mac mini.
 Each candidate runs through automatic checks in [`harness/`](harness/),
 and the raw evidence lands in [`results/`](results/).
 
-The candidate ledger, with the size limits, every verdict, and the current
-baseline, is [`harness/CANDIDATES.md`](harness/CANDIDATES.md). Technical
+The candidate ledger, with the gates (fits in the 16 GB memory, writing
+speed at least 30 tok/s), every verdict, and the current baseline, is
+[`harness/CANDIDATES.md`](harness/CANDIDATES.md). Technical
 details live there and in the suite guides under `harness/suite/`, not here.
 
 ## Current state
