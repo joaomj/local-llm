@@ -20,13 +20,15 @@ Three candidates compared on suite v3:
 | LFM3-1.7B MLX 4bit | 31-35% | Fastest and lightest, but calls tools unnecessarily and never admits it does not know. |
 | LFM3-1.7B MLX 4bit, thinking | 35% | Fixes no-tool restraint (`no_tool` 89%) but breaks multi-step search (8%); same net score, ~3.7x median case time. The one-space tool-turn workaround (llama.cpp#34360) was also tried and dropped: 27%, no loop reproduced on MLX. |
 
-Next: LFM3 `system-a2.md` restraint prompt on suite v3, then a
-thinking+restraint combination only if a2 moves admission/links
-(see CANDIDATES.md for the evidence and order), then vibes
-judging for Cascade-3 vs Gemma E4B. The Gemma E4B Unsloth sibling is
-deprioritised (same model, near-identical quant; see CANDIDATES.md).
+Cascade-3 is the baseline; LFM3-1.7B is the target to make work as
+Finrod's local chatbot on the Mac mini (OpenAI-compatible endpoint).
+No prompt engineering: the next run is LFM3 on suite v4, Finrod-shaped
+tools under Finrod's frozen prompt, then vibes judging for Cascade-3
+vs Gemma E4B (see CANDIDATES.md, "Direction"). The Gemma E4B Unsloth
+sibling is deprioritised (same model, near-identical quant).
 
-Suite v3 is the gate for new candidates. Suites v1 and v2 are superseded
-and kept only so old runs can be re-scored.
+Suite v3 is the gate for new candidates; suite v4 gates the Finrod
+target. Suites v1 and v2 are superseded and kept only so old runs can
+be re-scored.
 
 Model weights and secrets stay out of git.

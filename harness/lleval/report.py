@@ -23,6 +23,7 @@ GROUPS = {"W": "Needs the web", "M": "Needs memory", "N": "Needs no tool", "K": 
 SUITE_GROUPS = {
     "v1": GROUPS,
     "v2": GROUPS,
+    "v4": GROUPS,
     "v3": {"W": "Needs the web", "M": "Needs memory_search", "N": "Needs no tool", "K": "Needs the date",
            "H": "Unknowable: checks, then admits it", "T": "Multi-step / multi-turn"},
 }

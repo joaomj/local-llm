@@ -57,7 +57,7 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. That 
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Check the size limits above. No download is needed.
-2. Neutral suite v3 on the Mac mini, one model at a time (`./run_one.sh <config-id>`). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). This suite is the whole gate for now: conversation quality, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's Imladris SQL tools. Many past v2 failures traced to that tool design, so v2 is superseded by v3 and is not evidence about these models. Do not run v2 for new candidates; it is kept only so old v2 runs can be re-scored.
+2. Neutral suite v3 on the Mac mini, one model at a time (`./run_one.sh <config-id>`). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). V3 is the candidate gate: conversation quality, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's tools. Suite v2 (Finrod's old owned SQL tools) is superseded and is not evidence about these models; do not run it for new candidates. For the Finrod target model only, follow v3 with suite v4 (`--suite v4`): Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_sql`/`library_sql` over the Imladris stand-in) under Finrod's frozen prompt. See "Direction" below.
 3. Read the scores in `report.md` (`python3 -m lleval.report <run-dir>`; `--compare` writes one table per suite), then the blind vibes pairs (`python3 -m lleval.vibes`). Chat quality in real use is still judged by the user.
 
 Each run is self-contained and hardened: it takes the model as its one parameter, resumes instead of repeating finished cases, records a failed case and continues, caps every turn at 4 tool steps / 240 s with same-call doomloop detection (small models loop), and hands the Mac's memory back afterwards (`mac/cleanup.sh`; `memory_after` in status.json). **No model weights are deleted without the user's explicit permission** — downloads are kept and reused.
@@ -84,6 +84,27 @@ Each run is self-contained and hardened: it takes the model as its one parameter
 | Muse Glimmer 1.5 30B Uncensored IQ2_XXS (AtomicChat GGUF) | 7.96 GB | 27.8B (dense) | Fails all three limits. Its smallest file is 7.96 GB, and a dense model reads its whole file per token, so about 11 tok/s is expected. GGUF-only, so it runs on the llama.cpp backend, not mlx-vlm. Tested 19 Dec 2026 and rejected: undrafted it fits (9.0 GB RSS, no swap) but generates about 8 tok/s and llama.cpp's peg-native parser rejects its native Meta tool-call format (HTTP 500 per call, recorded malformed); DFlash drafting with a censored-base drafter made it slower and swap-bound. |
 | Qwen3.6-35B-A3B Uncensored IQ2_M (HauhauCS GGUF) | 11.66 GB | 35B total, about 3B active (MoE) | Fails the file limit only. Active parameters and per-token reads (about 3B active at IQ2_M, roughly 1 GB per token) pass, unlike the dense Glimmer. Uncensored MoE with modern weights; tested 19 Dec 2026 and rejected on memory: 11.66 GB of weights plus KV does not stay resident in the 16 GB Mac (peak RSS 11.0 GB, about 1 GB swap growth, OS pressure level 4 under load; generation about 39 tok/s when resident). Partial suite evidence was strong on tool judgment (perfect mechanics, best link rate) but poor on honesty. Next search: uncensored MoE with a total file at or below about 8 GB. |
 | Nemotron-Labs Cascade-3 30B A3B LayerFit-Q2_0 (netprojects GGUF) | 9.72 GB | 31.6B total, about 3B active (MoE) | Fails the file limit only. Untuned, suite v3 peaked at 11.97 GB RSS with 3703 MB swap growth. With `--no-repack -cram 0 --ctx-checkpoints 4` in its config (defaults are repack on, an 8192 MiB prompt cache, 32 checkpoints per slot): swap growth 0 MB, peak RSS 9.83 GB, pressure level 1, all four pass rules pass, write 37.7 tok/s warm and 33 tok/s after a 21k-token prompt, long-cold TTFT 69.9 s. Tuned run: 65% all-checks (K/M/N 100%, T 58%, W 25%, H 33%; first-tool, valid-args, grounded-numbers, used-tool 100%; link 25%; H02 confabulates in all samples). Verdict: passes every gate with the tuned flags. Remaining weaknesses are behavioral, not memory or speed. |
+
+## Direction (2026-12-24)
+
+Cascade-3 is the baseline and stays the fallback. LFM3-1.7B is the model to make work as
+Finrod's local chatbot — the goal is good enough in daily chat on the Mac mini, not beating
+Cascade-3's 65% on suite v3. Finrod runs the local model from the Mac mini over an
+OpenAI-compatible endpoint (the shape mlx-vlm and llama-server already expose here), so the
+Mac mini speed/memory numbers apply directly.
+
+No prompt engineering: prompt variants (`system-a1.md` ran at 31% with defects unmoved;
+`system-a2.md` and the tool-forced variant are dropped as a direction) are not how LFM3 gets
+fixed. Suite v3's prompt stays neutral, suite v4's prompt is Finrod's frozen verbatim.
+Rule-enforcement belongs in Finrod code, per Finrod's own roadmap ("rules in code, not in
+the prompt") — e.g. Finrod already attaches sources from search results itself, so LFM3's
+0% `link` on v3 does not mean link-less Finrod answers.
+
+Finrod-side prerequisites, not work in this repo: a local/OpenAI-compatible provider
+(today Finrod serves OpenRouter/Claude only), and the planned move off pi-durable
+(`python-rewrite` branch in joaomj/finrod: plan only, decided not started; generic MCP
+tool discovery with the same `memory_`/`library_` prefixes is Decision 9 there, so suite
+v4's tool surface should carry over).
 
 ## Three promising candidates (2026-12-21)
 
@@ -210,22 +231,13 @@ afterwards.
 
 Next runs, in order:
 
-1. **LFM3 restraint prompt `system-a2.md`** on the non-thinking
-   config (`lfm3-1.7b-mlx-4bit --system-file system-a2.md`).
-   `system-a1.md` already ran on the non-thinking config
-   (`20261219-214919`, 31%: `no_tool` and `link` still 0%,
-   `admits_unknown` 0%), so a1 alone is settled; a2 (with examples)
-   is the untested prompt variant. It targets the defects thinking
-   did not fix (`admits_unknown`, `link`, answering unforced on
-   no-result cases) at zero latency cost.
-2. **LFM3 thinking + restraint combination**, only if a2 (or a
-   future prompt variant) shows a partial effect on those defects:
-   thinking already supplies the no-tool restraint, so the combo's
-   job would be to keep that while fixing admission/links — and it
-   must also answer the multi-step search loop thinking introduced,
-   which no prompt variant has been shown to fix yet in any model.
-3. Vibes recording and blind judging for Cascade-3 vs Gemma E4B, plus
-   a human spot-check.
+1. **LFM3 on suite v4** (`./run_one.sh lfm3-1.7b-mlx-4bit --suite v4`), then the thinking
+   config on v4 as a comparison arm only. This tests the part v3 cannot: driving Finrod's
+   real tools, above all writing Imladris SQL through `memory_sql`. A v4 failure may mean
+   raw-SQL tool design is too hard for a 1.7B model rather than a bad model — read the
+   failing groups before judging. Prompt variants are dropped (see Direction); no
+   `system-a2` run.
+2. Vibes recording and blind judging for Cascade-3 vs Gemma E4B, plus a human spot-check.
 
 The E4B UD-Q4_K_XL sibling and PhoneAgent-1.7B are dropped for now
 (see table above). LFM2.5-8B-A1B on suite v3 remains a later option

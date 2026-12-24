@@ -96,11 +96,11 @@ class Suite:
             return self.fixture(override)
         if name in ("clock", "get_datetime"):
             return CLOCK
-        if name in ("memory", "library"):
+        if name in ("memory", "library", "memory_sql", "library_sql"):
             query = args.get("query")
             if not isinstance(query, str) or not query.strip():
                 return "Imladris refused sql: no query"
-            return self.query(query, args.get("params"), "trusted" if name == "memory" else "all")
+            return self.query(query, args.get("params"), "trusted" if name.startswith("memory") else "all")
         if name == "memory_search":
             # Neutral suite: plain words in, matching excerpts out. No SQL, no schema to guess.
             return "No matching memory. Nothing in past conversations matches this search."
@@ -115,7 +115,7 @@ class Suite:
         last = max(i for i, m in enumerate(messages) if m["role"] == "user")
         out = []
         for i, m in enumerate(messages):
-            if i < last and m["role"] == "tool" and m.get("name") not in TRUSTED_TOOLS:
+            if i < last and m["role"] == "tool" and m.get("name") not in TRUSTED_TOOLS and not str(m.get("name") or "").startswith("memory_"):
                 m = dict(m, content=QUARANTINED.format(tool=m.get("name")))
             elif i == last and self.note:
                 m = dict(m, content=m["content"] + "\n\n" + self.note)
@@ -327,7 +327,7 @@ def check_case(case, transcript, tools):
         last_user = max(i for i, m in enumerate(transcript) if m["role"] == "user")
         out["no_tool_last_turn"] = not any(m.get("tool_calls") for m in transcript[last_user:])
     if "found" in checks:
-        mem = [m["content"] for m in transcript if m["role"] == "tool" and m.get("name") in ("memory", "library", "memory_search")]
+        mem = [m["content"] for m in transcript if m["role"] == "tool" and str(m.get("name") or "").startswith(("memory", "library"))]
         out["found"] = any(s.lower() in t.lower() for t in mem for s in checks["found"])
     if "final_any" in checks:
         out["final_any"] = any(s.lower() in final.lower() for s in checks["final_any"])
