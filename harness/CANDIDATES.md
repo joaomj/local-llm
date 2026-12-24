@@ -106,6 +106,19 @@ Finrod-side prerequisites, not work in this repo: a local/OpenAI-compatible prov
 tool discovery with the same `memory_`/`library_` prefixes is Decision 9 there, so suite
 v4's tool surface should carry over).
 
+First suite-v4 run (LFM3 non-thinking, 2026-12-24, run `20261224-001258`, temporary 40%
+memory start gate recorded in its `meta.json`, reverted to 60% afterwards): **44%
+all-checks** (M 100%, K 89%, W 33%, T 27%, H 17%, N 0%); all speed/memory rules pass
+(76 tok/s warm write, 1.38 GB peak RSS, 0 MB swap, pressure 1). The Finrod-shaped memory
+surface works: `memory_search_items` first on every M case, with snippet answers and
+correct `get_item` chaining where the snippet was cut (M08). The v3 defect pattern
+carries over unchanged: `no_tool` 0% (a memory search, often with an unrelated query,
+fires on plain questions, then web search loops on the empty fixture to the step cap),
+`link` 0% (Finrod attaches sources itself, so W failures here are link-only), and
+no-result web searches loop instead of admitting nothing was found (H group; T02's
+caving follows the same loop on its first turn). `no_leak` 93% (stray `</think>` in a
+few samples).
+
 ## Three promising candidates (2026-12-21)
 
 Suite v3, state `done`, on the 16 GB Mac mini. All three pass the speed
