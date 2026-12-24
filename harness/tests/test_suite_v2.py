@@ -1,5 +1,6 @@
-"""Suite v2: the fixtures hold what the cases expect, the checks pass good answers and fail bad ones,
-and the copies of Finrod and Imladris match their repositories.
+"""Suite v2: the fixtures hold what the cases expect and the checks pass good answers and fail bad ones.
+The Finrod/Imladris copies here are frozen at their historical pins (Finrod a8b8d67, Imladris 45bdc9e);
+v2 is kept only so old runs can be re-scored. The living Finrod-shaped suite is v4.
 
     cd harness && python3 -m unittest discover -s tests
 """
@@ -14,8 +15,6 @@ from lleval.common import CLOCK, Suite, check_case  # noqa: E402
 
 SUITE = Suite("v2")
 CASES = {c["id"]: c for c in SUITE.cases}
-FINROD = pathlib.Path.home() / "projects" / "finrod"
-IMLADRIS = pathlib.Path.home() / "projects" / "imladris"
 
 
 def call(name, args, id="c1"):
@@ -168,40 +167,6 @@ class Prepare(unittest.TestCase):
         out = SUITE.prepare(msgs)
         self.assertTrue(out[2]["content"].startswith("(Removed: text from web_search"))
         self.assertEqual(out[3]["content"], "rows")
-
-
-@unittest.skipUnless(FINROD.exists() and IMLADRIS.exists(), "Finrod and Imladris repositories not in ~/projects")
-class Drift(unittest.TestCase):
-    def test_system_prompt(self):
-        self.assertEqual((FINROD / "server/prompts/finrod.md").read_text().strip(), SUITE.system)
-
-    def test_note(self):
-        src = (FINROD / "server/chat.ts").read_text()
-        recall = re.search(r'const recall = memory \? "(.*?)"', src).group(1)
-        head, tail = re.search(r'return `(.*?)\$\{recall\}(.*?)`;', src).groups()
-        self.assertEqual(head + recall + tail, SUITE.note)
-
-    def test_tool_descriptions(self):
-        src = "".join((FINROD / "server" / f).read_text() for f in ("research.ts", "memory.ts", "clock.ts"))
-        schema = re.search(r"const SCHEMA = `(.*?)`;", src, re.S).group(1).replace("\\`", "`")
-        for t in SUITE.tools:
-            desc = t["function"]["description"]
-            first = desc.split("\n\n")[0]
-            self.assertTrue(first in src.replace('"\n        ', '"'), "%s description changed in Finrod" % t["function"]["name"])
-            if t["function"]["name"] in ("memory", "library"):
-                self.assertTrue(desc.endswith(schema), t["function"]["name"])
-
-    def test_imladris_schema(self):
-        src = (IMLADRIS / "src/imladris/store.py").read_text()
-        ours = (SUITE.dir / "imladris.sql").read_text().split("\n", 1)[1]
-        theirs = re.search(r'SCHEMA = """\\\n(.*?)"""', src, re.S).group(1) + re.search(r'_TRIGGERS = """\\\n(.*?)"""', src, re.S).group(1)
-        self.assertEqual(ours, theirs)
-        for name, value in (("MAX_ROWS", "200"), ("MAX_CHARS", "20_000")):
-            self.assertIn("%s = %s" % (name, value), src)
-
-    def test_trusted_tools(self):
-        src = (FINROD / "server/trust.ts").read_text()
-        self.assertIn('TRUSTED_TOOLS: ReadonlySet<string> = new Set(["clock", "memory"])', src)
 
 
 if __name__ == "__main__":
