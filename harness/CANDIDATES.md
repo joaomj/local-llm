@@ -57,7 +57,7 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. That 
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Check the size limits above. No download is needed.
-2. Neutral suite v3 on the Mac mini, one model at a time (`./run_one.sh <config-id>`). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). V3 is the candidate gate: conversation quality, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's tools. Suite v2 (Finrod's old owned SQL tools) is superseded and is not evidence about these models; do not run it for new candidates. For the Finrod target model only, follow v3 with suite v4 (`--suite v4`): Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_sql`/`library_sql` over the Imladris stand-in) under Finrod's frozen prompt. See "Direction" below.
+2. Neutral suite v3 on the Mac mini, one model at a time (`./run_one.sh <config-id>`). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). V3 is the candidate gate: conversation quality, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's tools. Suite v2 (Finrod's old owned SQL tools) is superseded and is not evidence about these models; do not run it for new candidates. For the Finrod target model only, follow v3 with suite v4 (`--suite v4`): Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_*`/`library_*` search tools over the Imladris stand-in; Imladris publishes no `sql` tool anymore) under Finrod's frozen prompt. See "Direction" below.
 3. Read the scores in `report.md` (`python3 -m lleval.report <run-dir>`; `--compare` writes one table per suite), then the blind vibes pairs (`python3 -m lleval.vibes`). Chat quality in real use is still judged by the user.
 
 Each run is self-contained and hardened: it takes the model as its one parameter, resumes instead of repeating finished cases, records a failed case and continues, caps every turn at 4 tool steps / 240 s with same-call doomloop detection (small models loop), and hands the Mac's memory back afterwards (`mac/cleanup.sh`; `memory_after` in status.json). **No model weights are deleted without the user's explicit permission** — downloads are kept and reused.
@@ -233,9 +233,9 @@ Next runs, in order:
 
 1. **LFM3 on suite v4** (`./run_one.sh lfm3-1.7b-mlx-4bit --suite v4`), then the thinking
    config on v4 as a comparison arm only. This tests the part v3 cannot: driving Finrod's
-   real tools, above all writing Imladris SQL through `memory_sql`. A v4 failure may mean
-   raw-SQL tool design is too hard for a 1.7B model rather than a bad model — read the
-   failing groups before judging. Prompt variants are dropped (see Direction); no
+   real tools, above all chaining `memory_search_items` into `memory_get_item`/`get_thread`.
+   The old raw-SQL tool is gone from Imladris, so the v2 failure mode should not recur;
+   read the failing groups before judging. Prompt variants are dropped (see Direction); no
    `system-a2` run.
 2. Vibes recording and blind judging for Cascade-3 vs Gemma E4B, plus a human spot-check.
 

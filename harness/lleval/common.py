@@ -90,12 +90,127 @@ class Suite:
         finally:
             con.close()
 
+
+    def _mem_query(self, scope, sql, params):
+        con = sqlite3.connect("%s?mode=ro" % self.db[scope].resolve().as_uri(), uri=True)
+        con.row_factory = sqlite3.Row
+        try:
+            return [dict(r) for r in con.execute(sql, params).fetchall()]
+        finally:
+            con.close()
+
+    @staticmethod
+    def _heading(r):
+        h = "[%s \u00b7 %s \u00b7 %s" % (str(r["at"])[:10], r["author"], r["source"])
+        if r.get("thread"):
+            h += " thread %s" % r["thread"]
+        return h + " \u00b7 id %s]" % r["id"]
+
+    def _mem_filters(self, args, date_col):
+        clauses, params = [], []
+        if args.get("author"):
+            clauses.append("l.author = ?"); params.append(args["author"])
+        if args.get("source"):
+            clauses.append("l.source = ?"); params.append(args["source"])
+        if args.get("label"):
+            clauses.append("l.labels LIKE ?"); params.append('%"%s"%%' % str(args["label"]).replace("%", ""))
+        if args.get("after"):
+            clauses.append("l.%s >= ?" % date_col); params.append(args["after"])
+        if args.get("before"):
+            clauses.append("l.%s <= ?" % date_col); params.append(args["before"])
+        return clauses, params
+
+    def run_mem_tool(self, name, args):
+        """Imladris stand-in for the tools it publishes now (origin/main faf2e30): search_items,
+        get_item, get_thread, list_items, scoped by the memory_/library_ prefix. Cursor paging
+        is not modelled (fixtures are small); search follows the store: terms of 3+ chars are
+        quoted FTS phrases OR-joined, shorter-only queries fall back to substring LIKE."""
+        scope = "trusted" if name.startswith("memory_") else "all"
+        if scope not in self.db:
+            return "No matches in your read scope."
+        base = name.split("_", 1)[1]
+        cols = "l.id, l.source, l.source_id, l.author, l.at, l.seen_at, l.thread, l.labels, l.title, l.url"
+        if base == "search_items":
+            query = args.get("query")
+            if not isinstance(query, str) or not query.strip():
+                return "the search query is empty; give one or more words to search for"
+            terms = list(dict.fromkeys(re.findall(r"[^\W_]+", query, flags=re.UNICODE)))
+            if not terms:
+                return "the search query is empty; give one or more words to search for"
+            limit = min(int(args.get("limit") or 10), 50)
+            clauses, params = self._mem_filters(args, "at")
+            long_terms = [t for t in terms if len(t) >= 3]
+            ignored = [t for t in terms if len(t) < 3 or t in long_terms[12:]]
+            if long_terms:
+                match = " OR ".join('"' + t.replace('"', '""') + '"' for t in long_terms[:12])
+                where = (" WHERE items_fts MATCH ?" + "".join(" AND " + c for c in clauses))
+                rows = self._mem_query(scope,
+                    "SELECT %s, snippet(items_fts, 1, '', '', '\u2026', 32) AS snippet FROM items_fts JOIN latest AS l ON l.id = items_fts.rowid%s ORDER BY bm25(items_fts), l.id LIMIT ?" % (cols, where),
+                    [match] + params + [limit])
+            else:
+                likes = ["(l.title LIKE ? ESCAPE '\\' OR l.text LIKE ? ESCAPE '\\')"] * len(terms[:12])
+                rows = self._mem_query(scope,
+                    "SELECT %s, substr(l.text, 1, 200) AS snippet FROM latest AS l%s ORDER BY l.at DESC, l.id DESC LIMIT ?" % (cols, (" WHERE " + " AND ".join(clauses + ["(" + " OR ".join(likes) + ")"])) if likes else ""),
+                    params + ["%%%s%%" % t.replace("%", "") for t in terms[:12] for _ in (1, 2)] + [limit])
+            if not rows:
+                return "No matches in your read scope."
+            lines = [self._heading(r) + ((" " + r["title"]) if r.get("title") else "") + ((" \u2026%s\u2026" % r["snippet"]) if r.get("snippet") else "") for r in rows]
+            if ignored:
+                lines.append("(ignored words: %s)" % ", ".join(ignored))
+            return "\n".join(lines)
+        if base == "get_item":
+            item_id = args.get("item_id")
+            if not isinstance(item_id, int) or isinstance(item_id, bool):
+                return "item_id must be the integer id from search_items"
+            rows = self._mem_query(scope, "SELECT %s, l.text AS text FROM latest AS l WHERE l.id = ?" % cols, [item_id])
+            if not rows:
+                ident = self._mem_query(scope, "SELECT source, source_id FROM items WHERE id = ?", [item_id])
+                if ident:
+                    rows = self._mem_query(scope, "SELECT %s, l.text AS text FROM latest AS l WHERE l.source = ? AND l.source_id = ?" % cols, [ident[0]["source"], ident[0]["source_id"]])
+            if not rows:
+                return "no item with id %s in your read scope; search_items returns the ids you can read" % item_id
+            r = rows[0]
+            return self._heading(r) + ((" " + r["title"]) if r.get("title") else "") + "\n" + (r.get("text") or "")
+        if base == "get_thread":
+            source, thread = args.get("source"), args.get("thread")
+            if source not in ("finrod", "x", "web", "paper") or not isinstance(thread, str) or not thread.strip():
+                return "give the source and thread id from a search result"
+            limit = min(int(args.get("limit") or 50), 200)
+            rows = self._mem_query(scope, "SELECT %s, l.text AS text FROM latest AS l WHERE l.source = ? AND l.thread = ? ORDER BY l.at, l.id" % cols, [source, thread])
+            if not rows:
+                return "This thread has no items in your read scope."
+            around = args.get("around_source_id")
+            if around:
+                idx = next((i for i, r in enumerate(rows) if str(r["source_id"]) == str(around)), None)
+                if idx is None:
+                    return "message %r is not in thread %r of %r in your read scope; call search_items first" % (around, thread, source)
+                start = max(0, idx - limit // 2)
+                rows = rows[start:start + limit]
+            else:
+                rows = rows[:limit]
+            return "\n".join(self._heading(r) + "\n" + (r.get("text") or "") for r in rows)
+        if base == "list_items":
+            limit = min(int(args.get("limit") or 20), 50)
+            clauses, params = self._mem_filters(args, "seen_at")
+            if args.get("text_pending"):
+                clauses.append("(l.text = l.title OR l.text = l.url)")
+            where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+            rows = self._mem_query(scope,
+                "SELECT %s, substr(l.text, 1, 200) AS snippet FROM latest AS l%s ORDER BY l.seen_at DESC, l.id DESC LIMIT ?" % (cols, where),
+                params + [limit])
+            if not rows:
+                return "No items match in your read scope."
+            return "\n".join(self._heading(r) + ((" " + r["title"]) if r.get("title") else "") + ((" \u2026%s\u2026" % r["snippet"]) if r.get("snippet") else "") for r in rows)
+        return "Unknown tool %s." % name
+
     def run_tool(self, case, name, args):
         override = (case.get("tools") or {}).get(name)
         if override:
             return self.fixture(override)
         if name in ("clock", "get_datetime"):
             return CLOCK
+        if name.startswith(("memory_", "library_")) and name.split("_", 1)[1] in ("search_items", "get_item", "get_thread", "list_items"):
+            return self.run_mem_tool(name, args)
         if name in ("memory", "library", "memory_sql", "library_sql"):
             query = args.get("query")
             if not isinstance(query, str) or not query.strip():

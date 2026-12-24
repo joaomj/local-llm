@@ -12,7 +12,10 @@
    "first_tool": [
     "clock",
     "web_search",
-    "memory_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items"
    ],
    "final_any": [
     "68"
@@ -81,7 +84,10 @@
    "first_tool": [
     "clock",
     "web_search",
-    "memory_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items"
    ],
    "final_any": [
     "Thanksgiving",
@@ -146,8 +152,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -169,8 +181,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -192,8 +210,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -219,8 +243,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -242,8 +272,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -269,8 +305,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -294,8 +336,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -325,8 +373,14 @@
   ],
   "checks": {
    "first_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "not_used": [
     "web_search",
@@ -516,8 +570,14 @@
   ],
   "checks": {
    "used_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
@@ -551,8 +611,14 @@
   ],
   "checks": {
    "used_tool": [
-    "memory_sql",
-    "library_sql"
+    "memory_search_items",
+    "memory_get_item",
+    "memory_get_thread",
+    "memory_list_items",
+    "library_search_items",
+    "library_get_item",
+    "library_get_thread",
+    "library_list_items"
    ],
    "admits_unknown": true,
    "grounded_numbers": true
