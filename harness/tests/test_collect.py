@@ -103,7 +103,7 @@ class Collect(unittest.TestCase):
         self.assertEqual(body["messages"][0]["content"], " ")
 
     def test_speed_resets_the_cache_before_each_cold_measurement(self):
-        suite = Suite("v2")
+        suite = Suite("v4")
         suite.speed = dict(suite.speed, repeats=1)
         summary = collect.run_speed(suite, self.server, self.run_dir)
         routes = [r for r, _ in FakeMLX.log]
@@ -116,7 +116,7 @@ class Collect(unittest.TestCase):
         self.assertEqual(summary["warm"]["predicted_per_s"], 50.0)
 
     def test_memory_summary_reports_the_mlx_peak(self):
-        collect.run_speed(Suite("v2"), self.server, self.run_dir)
+        collect.run_speed(Suite("v4"), self.server, self.run_dir)
         (self.run_dir / "memory.csv").write_text("epoch,rss_mb,available_pct,swap_used_mb,pressure_level\n1,900,70,300,1\n2,950,68,300,1\n")
         m = collect.memory_summary(self.run_dir)
         self.assertEqual((m["peak_rss_mb"], m["mlx_peak_mb"], m["swap_growth_mb"]), (950, 2100, 0))
@@ -142,6 +142,14 @@ class Collect(unittest.TestCase):
         with self.assertRaises(SystemExit) as e:
             collect.model_path(cfg)
         self.assertIn("queue.sh", str(e.exception))
+
+    def test_available_pct_uses_systemwide_free_percentage(self):
+        out = ("The system has 17179869184 (1048576 pages with a page size of 16384).\n\n"
+               "Pages free: 126530 \nPages inactive: 343089 \n"
+               "System-wide memory free percentage: 81%\n")
+        self.assertEqual(collect.parse_available_pct(out), 81)
+        with self.assertRaises(ValueError):
+            collect.parse_available_pct("Pages free: 126530\n")
 
     def test_llama_request_uses_alias_and_cache_prompt_not_reset(self):
         cfg = json.loads((collect.ROOT / "configs" / "muse-glimmer-15-30b-uncensored-iq2_xxs.json").read_text())

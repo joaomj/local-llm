@@ -1,9 +1,8 @@
 # Suite v4 — Finrod-shaped tools for the local-model target
 
-Suite v3 stays the neutral gate ("can this model call tools at all?"). Suite v4 answers the
-Finrod question v3 cannot: can the target model (LFM3) drive the tools Finrod actually
-exposes, over an OpenAI-compatible endpoint on the Mac mini? Suite v2 was the first attempt,
-against Finrod's old owned SQL tools; v4 replaces it.
+Suite v4 is the only suite kept (v1-v3 phased out 2026-12-26; their recorded results
+stand in `results/`). It answers the Finrod question: can the model drive the tools
+Finrod actually exposes, over an OpenAI-compatible endpoint on the Mac mini?
 
 ## What is pinned here
 
@@ -41,12 +40,11 @@ results should carry over; re-pin the copies when the rewrite lands.
 
 ## Run
 
-Suite v3 remains the candidate gate. Run v4 for the Finrod target only
-(LFM3 configs), after v3:
+Suite v4 is the candidate gate (the only suite):
 
 ```bash
-./run_one.sh lfm3-1.7b-mlx-4bit --suite v4
-./run_one.sh lfm3-1.7b-mlx-4bit-think --suite v4
+./run_one.sh lfm3-1.7b-mlx-4bit
+./run_one.sh gemma-4-e2b-it-coreai
 ```
 
 v4 scoring says nothing about prompt variants: the prompt is Finrod's, frozen.

@@ -7,8 +7,8 @@
 #   ./run_one.sh muse-glimmer-15-30b-uncensored-iq2_xxs --samples 1
 #   ./run_one.sh lfm3-1.7b-mlx-4bit --vibes          # also record vibes cases
 #
-# Defaults: suite v3 only (neutral tools: web search, emulated memory search, conversation,
-# hallucination checks), 4 tool steps and 240 s per turn at most. Vibes recording is separate
+# Defaults: suite v4 only (Finrod-shaped tools under Finrod's frozen prompt; v1-v3 phased
+# out 2026-12-26), 4 tool steps and 240 s per turn at most. Vibes recording is separate
 # because it costs generation time and tokens: pass --vibes to ./run_one.sh to record it,
 # e.g. ./run_one.sh CONFIG_ID --vibes (judging afterwards is lleval.vibes, also separate).
 # Weights are only downloaded, never deleted. The Mac's memory is handed back after the run
@@ -24,7 +24,7 @@ export MAC
 # Local interruption does not stop the Mac run: it continues in tmux; reattach to watch or let it finish.
 trap 'echo "interrupted locally; the run continues in tmux session lleval-queue on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue)" >&2; exit 130' INT TERM
 
-COLLECT_ARGS="--suite v3 --skip-vibes $*"
+COLLECT_ARGS="--suite v4 --skip-vibes $*"
 export COLLECT_ARGS
 echo "== queue $id on the Mac mini in tmux lleval-queue (collect: $COLLECT_ARGS)"
 ./run.sh queue "$id"

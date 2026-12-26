@@ -7,13 +7,14 @@ process, its readiness probe, and its cold-cache trick differ.
 Runs on the Mac, detached (see run.sh). One run at a time (lock file). Rerunning with
 --run-dir resumes: finished (case, sample) pairs are skipped.
 
-    python3 -m lleval.collect --config configs/<id>.json [--suite v3] [--run-dir DIR] [--only W01-weather,...] [--samples N] [--skip-speed] [--vibes]
+    python3 -m lleval.collect --config configs/<id>.json [--suite v4] [--run-dir DIR] [--only W01-weather,...] [--samples N] [--skip-speed] [--vibes]
 """
 import argparse
 import fcntl
 import json
 import os
 import pathlib
+import re
 import signal
 import statistics
 import subprocess
@@ -44,14 +45,23 @@ def sh(cmd):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
 
 
-# Available memory: (free + inactive) pages as a percentage of total. Inactive pages are
-# reclaimable at no cost, and an mmap'd model file sits largely there. Used for the start gate
-# and sampled for the report. It no longer aborts a run (abort_available_pct is 0): under a big
-# mmap'd model even free+inactive collapses while swap stays at zero (Qwen3.6 aborts, 2026-12-19),
-# so pressure level and swap growth are the watchdog's real backstops. Same awk in mac/watchdog.sh.
+# Available memory: the "System-wide memory free percentage" memory_pressure itself reports
+# (system accounting). The old (free + inactive)/total formula understated it (45% vs the
+# system's 81% on an idle mini, 2026-12-26: active file-cache pages from earlier model reads
+# are instantly reclaimable but counted against it), failing the start gate on an idle machine.
+# Used for the start gate and sampled for the report. It no longer aborts a run
+# (abort_available_pct is 0): under a big mmap'd model the free percentage collapses while swap
+# stays at zero (Qwen3.6 aborts, 2026-12-19), so pressure level and swap growth are the watchdog's
+# real backstops. Same parse in mac/watchdog.sh; keep in step.
+def parse_available_pct(memory_pressure_output):
+    m = re.search(r"System-wide memory free percentage:\s*(\d+)%", memory_pressure_output)
+    if not m:
+        raise ValueError("no System-wide memory free percentage in memory_pressure output")
+    return int(m.group(1))
+
+
 def available_pct():
-    return int(sh("memory_pressure | awk '/^The system has/ {t=$5; sub(/^[^0-9]*/, \"\", t)} "
-                  "/^Pages free:/ {f=$3} /^Pages inactive:/ {i=$3} END {printf \"%d\", (f+i)*100/t}'"))
+    return parse_available_pct(sh("memory_pressure"))
 
 
 def swap_mb():
@@ -97,11 +107,13 @@ def backend_of(cfg):
         return "mlx"
     if cfg.get("gguf"):
         return "llama"
-    raise SystemExit("config %s has neither an \"mlx\" section (repo and revision) nor a \"gguf\" section (url and file)" % cfg["id"])
+    if cfg.get("litert"):
+        return "litert"
+    raise SystemExit("config %s has neither an \"mlx\" nor a \"gguf\" nor a \"litert\" section" % cfg["id"])
 
 
 def model_path(cfg):
-    """Where the downloaded weights live: the pinned MLX snapshot, or the GGUF file queue.sh fetched."""
+    """Where the downloaded weights live: the pinned MLX snapshot, or the GGUF/litertlm file queue.sh fetched."""
     if backend_of(cfg) == "mlx":
         repo, rev = cfg["mlx"]["repo"], cfg["mlx"]["revision"]
         out = subprocess.run([str(path(RUNTIME["python"])), "-c",
@@ -111,7 +123,8 @@ def model_path(cfg):
         if out.returncode:
             raise SystemExit("model %s@%s is not downloaded; run mac/queue.sh %s: %s" % (repo, rev, cfg["id"], out.stderr.strip()[-300:]))
         return out.stdout.strip()
-    p = path(RUNTIME.get("gguf_dir", "~/llm-eval/models")) / cfg["gguf"]["file"]
+    section = cfg.get("gguf") or cfg["litert"]
+    p = path(RUNTIME.get("gguf_dir", "~/llm-eval/models")) / section["file"]
     if not p.is_file():
         raise SystemExit("model file %s is not downloaded; run mac/queue.sh %s" % (p, cfg["id"]))
     return str(p)
@@ -154,6 +167,19 @@ class Server:
             cmd = [str(path(RUNTIME["python"])), "-m", "mlx_vlm.server", "--host", "127.0.0.1", "--port", str(RUNTIME["port"]),
                    "--model", model] + RUNTIME["server_args"] + self.cfg.get("server_args", [])
             env = dict(os.environ, **RUNTIME["server_env"])
+        elif self.backend == "litert":
+            lt = self.cfg["litert"]
+            config = self.run_dir / "litert-lm-config.json"
+            default = {"backend": lt.get("backend", "npu"),
+                       "max_num_tokens": lt.get("max_num_tokens", self.cfg.get("ctx_size", 32768)),
+                       "speculative_decoding": lt.get("speculative_decoding", "off"),
+                       "thinking": bool(lt.get("thinking", False))}
+            if lt.get("cache"):
+                default["cache"] = lt["cache"]
+            config.write_text(json.dumps({"default": default}, indent=1) + "\n")
+            bin_ = str(path(RUNTIME.get("litert_lm", {}).get("bin", "litert-lm")))
+            cmd = [bin_, "serve", "--host", "127.0.0.1", "--port", str(RUNTIME["port"]), "--config", str(config)] + lt.get("server_args", [])
+            env = dict(os.environ)
         else:
             ll = RUNTIME.get("llama_server", {})
             # A config with a "draft" section (speculative drafting) names its file with {draft_path} in server_args.
@@ -186,12 +212,36 @@ class Server:
                     if not health.get("apc_enabled"):
                         raise SystemExit("mlx-vlm's prefix cache is off; runtime.json server_env must set APC_ENABLED=1")
                     return
+            elif self.backend == "litert":
+                if self.litert_ready():
+                    t0 = time.perf_counter()
+                    try:
+                        post_json(self.url + "/v1/chat/completions",
+                                  {"model": model, "messages": [{"role": "user", "content": "hi"}],
+                                   "max_tokens": 1, "temperature": 0},
+                                  timeout=max(1, deadline - time.time()))
+                    except urllib.error.HTTPError as e:
+                        self.check_alive()
+                        raise SystemExit("litert-lm could not load the model: %s" % e.read().decode("utf-8", "replace")[:300])
+                    except (urllib.error.URLError, OSError) as e:
+                        self.check_alive()
+                        raise SystemExit("litert-lm did not finish loading the model in %ds: %s" % (RUNTIME["load_timeout_s"], e))
+                    self.load_secs = round(time.perf_counter() - t0, 1)
+                    log("litert-lm loaded model in %.1fs" % self.load_secs)
+                    return
             elif self.llama_ready():
                 # llama-server parses tool calls itself (--jinja); /v1/models listing our alias is the ready signal.
                 # A template without tools surfaces later as text answers, which the checks record as failures.
                 return
             time.sleep(2)
         raise SystemExit("server did not load the model in %ds" % RUNTIME["load_timeout_s"])
+
+    def litert_ready(self):
+        try:
+            with urllib.request.urlopen(self.url + "/v1/models", timeout=5) as r:
+                return r.status == 200
+        except (urllib.error.URLError, OSError, ValueError):
+            return False
 
     def llama_ready(self):
         try:
@@ -213,6 +263,8 @@ class Server:
 
     def complete(self, messages, tools=None, seed=1, max_tokens=None, cache=True, tools_off=False):
         self.check_alive()
+        if self.backend == "litert":
+            return self._complete_litert(messages, tools=tools, seed=seed, max_tokens=max_tokens, cache=cache, tools_off=tools_off)
         # Cold means an empty prefix cache. mlx-vlm has no per-request switch, so reset it;
         # llama-server takes cache_prompt=false on the request itself.
         if not cache and self.backend == "mlx":
@@ -255,6 +307,100 @@ class Server:
             raise
         return {"message": d["choices"][0]["message"], "finish_reason": d["choices"][0].get("finish_reason"),
                 "timings": d.get("timings"), "usage": d.get("usage")}
+
+    def _complete_litert(self, messages, tools=None, seed=1, max_tokens=None, cache=True, tools_off=False):
+        """Chat completion through litert-lm serve. The server reports token counts but no
+        timings, so the request is streamed and timings come from wall clock + the final usage
+        chunk (time to first delta = prefill; the rest = decode). Conversation caching is
+        keyed on the exact message history and sampler, so cold calls invalidate it with a
+        one-token reset request before the measured request, and run_speed skips the MLX
+        prefix-cache priming requests for this backend."""
+        if not cache:
+            reset = dict(self.cfg["sampling"], model=self.model,
+                         messages=[{"role": "user", "content": "reset"}], seed=seed, max_tokens=1, temperature=0)
+            try:
+                post_json(self.url + "/v1/chat/completions", reset, timeout=self.cfg.get("request_timeout_s", RUNTIME["request_timeout_s"]))
+            except urllib.error.HTTPError as e:
+                self.check_alive()
+                raise SystemExit("litert-lm reset request failed: %s" % e.read().decode("utf-8", "replace")[:300])
+            except (urllib.error.URLError, OSError):
+                self.check_alive()
+                raise
+        body = {k: v for k, v in self.cfg["sampling"].items() if k in ("temperature", "top_p", "top_k")}
+        body.update(model=self.model, messages=messages, seed=seed,
+                    max_tokens=max_tokens or self.cfg.get("max_tokens", RUNTIME["max_tokens"]),
+                    stream=True, stream_options={"include_usage": True})
+        if tools:
+            body["tools"] = tools
+            if tools_off:
+                body["tool_choice"] = "none"
+        req = urllib.request.Request(self.url + "/v1/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        t0 = time.perf_counter()
+        first = None
+        text_parts, tool_calls, usage, finish_reason = [], {}, None, None
+        try:
+            with urllib.request.urlopen(req, timeout=self.cfg.get("request_timeout_s", RUNTIME["request_timeout_s"])) as resp:
+                for raw in resp:
+                    line = raw.decode("utf-8", "replace").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    data = line[5:].strip()
+                    if data == "[DONE]":
+                        break
+                    try:
+                        chunk = json.loads(data)
+                    except ValueError:
+                        continue
+                    if chunk.get("error"):
+                        raise SystemExit("litert-lm stream error: %s" % str(chunk["error"])[:300])
+                    if chunk.get("usage"):
+                        usage = chunk["usage"]
+                    for choice in chunk.get("choices") or []:
+                        if choice.get("finish_reason") is not None:
+                            finish_reason = choice["finish_reason"]
+                        delta = choice.get("delta") or {}
+                        content = delta.get("content") or ""
+                        if content:
+                            text_parts.append(content)
+                            first = first or time.perf_counter()
+                        if delta.get("reasoning_content"):
+                            first = first or time.perf_counter()
+                        for tc in delta.get("tool_calls") or []:
+                            idx = tc.get("index", len(tool_calls))
+                            cur = tool_calls.setdefault(idx, {"id": tc.get("id") or "call_%d" % idx,
+                                                             "type": tc.get("type") or "function",
+                                                             "function": {"name": "", "arguments": ""}})
+                            fn = tc.get("function") or {}
+                            if fn.get("name"):
+                                cur["function"]["name"] = fn["name"]
+                            if fn.get("arguments"):
+                                args = fn["arguments"]
+                                cur["function"]["arguments"] = args if isinstance(args, str) else json.dumps(args)
+                            first = first or time.perf_counter()
+        except urllib.error.HTTPError as e:
+            self.check_alive()
+            raise SystemExit("litert-lm HTTP %d: %s" % (e.code, e.read().decode("utf-8", "replace")[:300]))
+        except (urllib.error.URLError, OSError):
+            self.check_alive()
+            raise
+        end = time.perf_counter()
+        first = first or end
+        usage = usage or {}
+        prompt_n = usage.get("prompt_tokens") or 0
+        cached_n = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+        predicted_n = usage.get("completion_tokens") or 0
+        prefill_s = max(first - t0, 1e-3)
+        decode_s = max(end - first, 1e-3)
+        timings = {"prompt_n": prompt_n, "cache_n": cached_n,
+                   "prompt_ms": round(prefill_s * 1000, 1),
+                   "prompt_per_second": round((prompt_n - cached_n) / prefill_s, 1) if prompt_n > cached_n else 0,
+                   "predicted_n": predicted_n, "predicted_ms": round(decode_s * 1000, 1),
+                   "predicted_per_second": round(predicted_n / decode_s, 1) if predicted_n else 0}
+        message = {"role": "assistant", "content": "".join(text_parts)}
+        if tool_calls:
+            message["tool_calls"] = [tool_calls[i] for i in sorted(tool_calls)]
+        return {"message": message, "finish_reason": finish_reason, "timings": timings, "usage": usage}
 
     def stop(self):
         if getattr(self, "proc", None) and self.proc.poll() is None:
@@ -339,20 +485,27 @@ def run_speed(suite, server, run_dir):
     history = json.loads(suite.fixture(sp["long_history"]))
     call = {"id": "call_speed", "type": "function", "function": {"name": "web_search", "arguments": json.dumps(
         {"query": "Austin FC match result last night", "objective": "Final score and key facts of Austin FC's latest match"})}}
+    # mlx-vlm's prefix cache needs a priming request after a cache reset; litert-lm keeps its
+    # conversation cache from the measured request itself, and a max_tokens=1 prime would
+    # replace the cached assistant turn with a one-token reply, forcing the warm call cold.
+    prime = server.backend != "litert"
     for rep in range(sp["repeats"]):
         m1 = [system, {"role": "user", "content": sp["cold_prompt"]}]
         reply = measure("cold", rep, m1, cache=False)
-        server.complete(suite.prepare(m1), suite.tools, seed=1, max_tokens=1, cache=True)  # prime the cache
+        if prime:
+            server.complete(suite.prepare(m1), suite.tools, seed=1, max_tokens=1, cache=True)  # prime the cache
         m2 = m1 + [{"role": "assistant", "content": reply.get("content") or ""}, {"role": "user", "content": sp["warm_followup"]}]
         measure("warm", rep, m2, cache=True)
         m3 = [system, {"role": "user", "content": sp["search_question"]}]
-        server.complete(suite.prepare(m3), suite.tools, seed=1, max_tokens=1, cache=True)  # the request that made the tool call
+        if prime:
+            server.complete(suite.prepare(m3), suite.tools, seed=1, max_tokens=1, cache=True)  # the request that made the tool call
         m3 += [{"role": "assistant", "content": "", "tool_calls": [call]},
                {"role": "tool", "tool_call_id": "call_speed", "name": "web_search", "content": suite.fixture(sp["search_fixture"])}]
         measure("after_search", rep, m3, cache=True)
         m4 = [system] + history + [{"role": "user", "content": sp["long_followup"]}]
         reply = measure("long_cold", rep, m4, cache=False)
-        server.complete(suite.prepare(m4), suite.tools, seed=1, max_tokens=1, cache=True)
+        if prime:
+            server.complete(suite.prepare(m4), suite.tools, seed=1, max_tokens=1, cache=True)
         m5 = m4 + [{"role": "assistant", "content": reply.get("content") or ""}, {"role": "user", "content": "ok thanks, and one tip for tomorrow?"}]
         measure("long_warm", rep, m5, cache=True)
     (run_dir / "speed.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
@@ -452,7 +605,7 @@ def write_status(run_dir, **kw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
-    ap.add_argument("--suite", default="v3", help="neutral suite by default; v2 (Finrod/Imladris SQL) only on request")
+    ap.add_argument("--suite", default="v4", help="Finrod-shaped suite; the only suite kept (v1-v3 phased out 2026-12-26)")
     ap.add_argument("--system-file", default=None, help="suite dir prompt variant (e.g. system-a1.md) instead of system.md")
     ap.add_argument("--run-dir")
     ap.add_argument("--only", default="")
@@ -484,6 +637,8 @@ def main():
         if server.backend == "mlx":
             version = sh("%s -c 'import mlx_vlm, mlx.core; print(\"mlx-vlm\", mlx_vlm.__version__, \"mlx\", mlx.core.__version__)'"
                          % path(RUNTIME["python"]))
+        elif server.backend == "litert":
+            version = sh("%s --version 2>&1 | head -1" % path(RUNTIME.get("litert_lm", {}).get("bin", "litert-lm")))
         else:
             version = sh("%s --version 2>&1 | head -1" % RUNTIME.get("llama_server", {}).get("bin", "llama-server"))
         meta = {"config": cfg, "backend": server.backend, "runtime": RUNTIME, "suite": a.suite, "system_file": suite.system_file, "samples": a.samples, "only": a.only,
@@ -491,7 +646,12 @@ def main():
                 "mac": sh("sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion").split("\n"),
                 "server_version": version}
         server.start(model)
-        meta["server"] = server.health() if server.backend == "mlx" else {"models": server.llama_ready()}
+        if server.backend == "mlx":
+            meta["server"] = server.health()
+        elif server.backend == "litert":
+            meta["server"] = {"models": True, "load_secs": getattr(server, "load_secs", None)}
+        else:
+            meta["server"] = {"models": server.llama_ready()}
         (run_dir / "meta.json").write_text(json.dumps(meta, indent=1))
         write_status(run_dir, state="cases")
         run_cases(suite, server, run_dir, a.samples, set(filter(None, a.only.split(","))),

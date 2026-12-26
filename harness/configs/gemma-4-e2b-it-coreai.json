@@ -1,0 +1,26 @@
+{
+  "id": "gemma-4-e2b-it-coreai",
+  "family": "gemma",
+  "source": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
+  "litert": {
+    "repo": "litert-community/gemma-4-E2B-it-litert-lm",
+    "file": "gemma-4-E2B-it_coreai_4k_32k.litertlm",
+    "revision": "c6a1202a829ddd234650c1adaebfa7215c935c8b",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "bytes": 3199664784,
+    "backend": "npu",
+    "max_num_tokens": 32768,
+    "thinking": false,
+    "speculative_decoding": "off"
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "notes": "Gemma 4 E2B on the Apple Neural Engine through litert-lm serve (Core AI backend, --backend=npu), 32K context. 3.20 GB INT4 per-channel QAT Core AI build; inference footprint 1.19 GB on M5 Pro 64GB vs 3.01 GB Metal GPU, prefill 1.5-1.9x GPU, decode ~0.5x GPU (40-58 tok/s vs 82-105), cold specialization ~126 s. M4 16GB measurement pending; requires litert-lm with Apple Core AI (macOS 27.2+, nightly stack in the source) and runtime.json litert_lm.bin. Thinking off, MTP off, no vision/audio.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+}

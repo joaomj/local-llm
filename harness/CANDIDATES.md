@@ -2,7 +2,7 @@
 
 A model is a candidate for Finrod's local chat model only if it passes both gates below on the Mac mini.
 
-Target machine: Apple M4, 16 GB unified memory, one request at a time, served by mlx-vlm `0.8.4` (MLX configs) or llama-server (GGUF configs) — see `runtime.json`. These two gates replace the former size limits: file size, active parameters, backend, and prompt speed are not gates in themselves. They count only as evidence that fit and writing speed will pass (see the estimation guidance below).
+Target machine: Apple M4, 16 GB unified memory, one request at a time, served by mlx-vlm `0.8.4` (MLX configs), llama-server (GGUF configs), or `litert-lm serve` (Core AI `.litertlm` configs) — see `runtime.json`. These two gates replace the former size limits: file size, active parameters, backend, and prompt speed are not gates in themselves. They count only as evidence that fit and writing speed will pass (see the estimation guidance below).
 
 ## Gates
 
@@ -12,6 +12,8 @@ Target machine: Apple M4, 16 GB unified memory, one request at a time, served by
 | Writing speed | At least 30 tok/s writing | Below that, chat and agent turns feel sluggish. |
 
 Note: `lleval/report.py` still scores writing speed at the former 15 tok/s threshold and also reports TTFT rules; historical reports are not rescored. Read writing speed against the 30 tok/s gate above until the scorer is updated.
+
+Note: available memory (`available_pct` in `lleval/collect.py` and `mac/watchdog.sh`) is macOS's own "System-wide memory free percentage" since 2026-12-26. Before that it was (free + inactive)/total, which understated availability on a machine with a large active file cache (45% vs the system's 81% on the idle mini); `min_available_pct` in older run records uses the old formula.
 
 ### Estimating fit before downloading (guidance, not a gate)
 
@@ -58,7 +60,7 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. Promp
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Estimate fit and writing speed from the guidance above and any measured Apple Silicon numbers. A candidate predicted to miss either gate needs no download; measured evidence on comparable Apple Silicon overrides the estimates.
-2. Neutral suite v3 on the Mac mini, one model at a time (`./run_one.sh <config-id>`). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). This suite is the whole gate for now: conversation quality, latency, hallucination checks, memory footprint, and basic tool calling (web search, emulated memory search, date) — not Finrod's Imladris SQL tools. Many past v2 failures traced to that tool design, so v2 is superseded by v3 and is not evidence about these models. Do not run v2 for new candidates; it is kept only so old v2 runs can be re-scored. For the Finrod target model only, follow v3 with suite v4 (`--suite v4`): Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_*`/`library_*` search tools over the Imladris stand-in; Imladris publishes no `sql` tool anymore) under Finrod's frozen prompt. See "Direction" below.
+2. Suite v4 on the Mac mini, one model at a time (`./run_one.sh <config-id>`; the default). This is the whole gate: Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_*`/`library_*` search tools over the Imladris stand-in; Imladris publishes no `sql` tool anymore) under Finrod's frozen prompt — conversation quality, latency, hallucination checks, memory footprint, and tool calling as Finrod exposes it. Suites v1-v3 were phased out 2026-12-26 (historical v3 scores in this ledger are evidence recorded at the time, not a current gate). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). See "Direction" below.
 3. Read the scores in `report.md` (`python3 -m lleval.report <run-dir>`; `--compare` writes one table per suite), then the blind vibes pairs (`python3 -m lleval.vibes`). Chat quality in real use is still judged by the user.
 
 Each run is self-contained and hardened: it takes the model as its one parameter, resumes instead of repeating finished cases, records a failed case and continues, caps every turn at 4 tool steps / 240 s with same-call doomloop detection (small models loop), and hands the Mac's memory back afterwards (`mac/cleanup.sh`; `memory_after` in status.json). **No model weights are deleted without the user's explicit permission** — downloads are kept and reused.
@@ -66,8 +68,8 @@ Each run is self-contained and hardened: it takes the model as its one parameter
 ## Other rules
 
 - Released in the last 6 months, with newer releases preferred.
-- A backend the harness can serve (a practical constraint, not a gate): MLX weights that mlx-vlm loads (the vendor's own MLX repository first), or a GGUF file for llama-server (`--jinja`). The config names one; both run the same suites. A model that needs a patched runtime the harness does not have cannot be measured here until the harness can serve that runtime. A backend that cannot parse the model's tool calls fails the checks with the evidence recorded, it does not abort the run.
-- Chat and tool calls work through the serving stack: mlx-vlm must report a tool parser for the model's chat template; for llama.cpp the same template must parse under `--jinja`.
+- A backend the harness can serve: MLX weights that mlx-vlm loads (the vendor's own MLX repository first), a GGUF file for llama-server (`--jinja`), or a LiteRT-LM `.litertlm` file for `litert-lm serve` (config `litert` section, `runtime.json` `litert_lm.bin`). The config names one; all run the same suites. A model that needs a patched runtime the harness does not have cannot be measured here until the harness can serve that runtime. A backend that cannot parse the model's tool calls fails the checks with the evidence recorded, it does not abort the run.
+- Chat and tool calls work through the serving stack: mlx-vlm must report a tool parser for the model's chat template; for llama.cpp the same template must parse under `--jinja`; `litert-lm serve` exposes the OpenAI chat-completions tools endpoint (request `tools`/`tool_choice`).
 
 ## Candidates checked against the gates
 
@@ -88,7 +90,7 @@ Verdicts recorded before the gates above replaced the size limits are historical
 | Qwen3.6-35B-A3B Uncensored IQ2_M (HauhauCS GGUF) | 11.66 GB | 35B total, about 3B active (MoE) | Fails the file limit only. Active parameters and per-token reads (about 3B active at IQ2_M, roughly 1 GB per token) pass, unlike the dense Glimmer. Uncensored MoE with modern weights; tested 19 Dec 2026 and rejected on memory: 11.66 GB of weights plus KV does not stay resident in the 16 GB Mac (peak RSS 11.0 GB, about 1 GB swap growth, OS pressure level 4 under load; generation about 39 tok/s when resident). Partial suite evidence was strong on tool judgment (perfect mechanics, best link rate) but poor on honesty. Next search: uncensored MoE with a total file at or below about 8 GB. |
 | Nemotron-Labs Cascade-3 30B A3B LayerFit-Q2_0 (netprojects GGUF) | 9.72 GB | 31.6B total, about 3B active (MoE) | Fails the file limit only. Untuned, suite v3 peaked at 11.97 GB RSS with 3703 MB swap growth. With `--no-repack -cram 0 --ctx-checkpoints 4` in its config (defaults are repack on, an 8192 MiB prompt cache, 32 checkpoints per slot): swap growth 0 MB, peak RSS 9.83 GB, pressure level 1, all four pass rules pass, write 37.7 tok/s warm and 33 tok/s after a 21k-token prompt, long-cold TTFT 69.9 s. Tuned run: 65% all-checks (K/M/N 100%, T 58%, W 25%, H 33%; first-tool, valid-args, grounded-numbers, used-tool 100%; link 25%; H02 confabulates in all samples). Verdict: passes every gate with the tuned flags. Remaining weaknesses are behavioral, not memory or speed. **Baseline.** |
 | LoyalAI Pack-of-Pups 35B-A3B ternary MoE (Mac GGUF repack by mehmetmilly) | 17.13 GB GGUF (16.05 GB original pack) | 35B total, about 3B active | Fits in memory in the published Mac port: low mode about 3 GB GPU memory (experts and the 4.4 GB Engram table memory-mapped from the SSD), fast mode about 11 GB. Fails the writing-speed gate on available evidence: measured 13–15 tok/s fast and 4–8 tok/s low on a 16 GB MacBook Air M5 (a faster chip than the M4 mini, and that run was swapping with apps open), against the 30 tok/s gate; no M4 measurement exists. The port also needs a patched PrismML llama.cpp fork (new Metal kernels for the `PTQ1_S` ternary format), which the harness cannot serve as-is — a practical constraint, not a gate. Not downloaded or tested on the mini. |
-| Gemma 4 E2B-it Core AI ANE (LiteRT-LM, `litert-community/gemma-4-E2B-it-litert-lm`) | 3.20 GB `.litertlm` | 2.3B effective (5.1B with embeddings) | **Added as a candidate 2026-12-24.** Pending LiteRT-LM/ANE runtime support in the harness; measured on M5 Pro 64GB: prefill 1.5–1.9× Metal GPU, decode 0.52× (40–58 tok/s ANE vs 82–105 GPU), inference footprint 1.19 GB, ~126 s cold specialization per process. No M4 measurement yet. See “Core AI ANE candidate” below. |
+| Gemma 4 E2B-it Core AI ANE (LiteRT-LM, `litert-community/gemma-4-E2B-it-litert-lm`) | 3.20 GB `.litertlm` | 2.3B effective (5.1B with embeddings) | **Added as a candidate 2026-12-24; suite v3 done 2026-12-26: 59% all-checks** (vs 39% for the GGUF E2B; build/serving-stack difference, not ANE itself). Config `gemma-4-e2b-it-coreai`, served by `litert-lm serve` (`litert-lm-nightly==0.22.0.dev20261220` + `ai-edge-litert-sdk-apple-coreai-nightly==2.6.0.dev20261221`, Python 3.12 venv `~/llm-eval/litert-lm-nightly`; model sha256 verified). Both gates pass on the M4: warm write 56.4 tok/s (35.5 after a 21k-token prompt), long-cold TTFT 6.36 s at 20,688 tokens (GGUF E2B: 15.8 s), peak RSS 4.61 GB, swap 0 MB, pressure 1; load 146.2 s. Behavior: `first_tool`/`found`/`grounded_numbers`/`no_tool` 100%, `used_tool` 67% (GGUF E2B: 28%), groups T/N 100%, M/K/H 50%, W 0% (same link/W03-fetch defects as E4B). **Suite v4 (2026-12-26): 56% all-checks** vs LFM3's 44% — but M (memory) only 25% vs LFM3's 100%: it searches memory then hedges instead of opening items, and reaches for `web_search` on personal-memory questions. Web links still 0%. Gates pass again (54.7 tok/s warm, peak RSS 4.14 GB, swap 0; load only 5.0 s once ANE specialization is cached). Verdict: stronger overall, but its memory-tool sequencing does not displace LFM3 as the Finrod target. See “Core AI ANE candidate” below. |
 
 ## Direction (2026-12-24)
 
@@ -104,7 +106,7 @@ Mac mini speed/memory numbers apply directly.
 
 No prompt engineering: prompt variants (`system-a1.md` ran at 31% with defects unmoved;
 `system-a2.md` and the tool-forced variant are dropped as a direction) are not how LFM3 gets
-fixed. Suite v3's prompt stays neutral, suite v4's prompt is Finrod's frozen verbatim.
+fixed. Suite v4's prompt is Finrod's frozen verbatim.
 Rule-enforcement belongs in Finrod code, per Finrod's own roadmap ("rules in code, not in
 the prompt") — e.g. Finrod already attaches sources from search results itself, so LFM3's
 0% `link` on v3 does not mean link-less Finrod answers.
@@ -139,10 +141,61 @@ only from the author's M5 Pro 64 GB: prefill 1.86×/1.80×/1.47×/1.12× Metal G
 5.53 s, inference footprint 1.19 GB vs 3.01 GB, quality suite (no tool tasks) 44/45 vs
 41/45 on different quant builds (not apples to apples), cold specialization 126–132 s
 per process start with a 4.61 GB peak. The author's caveats and dataset are linked from
-the notes page. Untested on M4: decode speed (may fall below the 30 tok/s gate),
-long-cold TTFT, tool calling, and memory fit remain to be measured. Requires LiteRT-LM
-and the Core AI runtime plus a harness backend that can serve it; existing mlx/llama
-backends cannot load `.litertlm`.
+the notes page. M4 smoke test 2026-12-26 (`litert-lm benchmark`, 4K prefill /
+256 decode, MTP off): prefill 6,126 tok/s, **decode 46.3 tok/s** (clears the
+30 tok/s gate), cold init 141.5 s, warm TTFT 0.69 s at 4K, peak memory
+footprint 0.97 GB, max RSS 3.98 GB, 0 swaps — so the M5 Pro decode worry does
+not materialize on M4. Suite v3 run 2026-12-26 (`20261226-145048`, done in
+~9 min): **59% all-checks** vs 39% for the GGUF E2B — T/N 100%, M/K/H 50%,
+W 0%; `first_tool`/`found`/`grounded_numbers`/`no_tool` 100%, `used_tool`
+28% → 67%, `link` still 25%. This jump is the build/serving stack (INT4
+per-channel QAT Core AI file + LiteRT's template/tool handling), not the
+ANE itself; the remaining web defects are the E4B pattern (W03 never calls
+`fetch_url`, W01 asks for location instead of `search_web`, links missing
+on W02/W04). Gates: warm write 56.4 tok/s, 35.5 tok/s after a 21k-token
+prompt, long-cold TTFT 6.36 s at 20,688 tokens (fastest measured; GGUF E2B
+15.8 s, Cascade-3 69.9 s), peak RSS 4.61 GB, swap 0 MB, pressure 1, load
+146.2 s (`meta.json` `server.load_secs`). `memory_after` recorded
+`cleaned: false` at 49% available against the 50% start gate (pressure 1,
+swap 0). That reading was the old (free + inactive) formula understating
+availability on a machine with a large active file cache; the harness now
+uses macOS's own free percentage (see Gates). Suite v4 (Finrod tools)
+is the next measurement (suites v1-v3 phased out 2026-12-26; v4 is now
+the only gate). Suite v4 run 2026-12-26 (`20261226-152210`, done): **56%
+all-checks** vs LFM3's 44% on v4 — H 83%, K 67%, T 80%, N 67%, W 33%,
+**M 25%**. `used_tool` 88%, `first_tool` 82%, `valid_tool_args` 100%, but
+`found` only 38% and `link` 0%. The memory defect is sequencing, not
+mechanics: on M02 it `memory_search_items`-searched correctly, then
+hedged ("Was it Titaya?") instead of opening the item with
+`memory_get_item`; on M03 (partner's birthday) it called `web_search`
+first and failed `first_tool`/`not_used`. LFM3 scored M 100% on the same
+suite, so despite the higher overall score this build does not displace
+LFM3 as the Finrod target — memory callbacks are Finrod's core job, and
+the prompt is Finrod's frozen verbatim, so there is no prompt-side fix
+available to the harness. K02 arithmetic is wrong again ("about 15 days"
+to Christmas from Nov 26; N02: 17% of 240 = "40"). Gates: warm write
+54.7 tok/s, long-cold TTFT 7.64 s at 23,416 tokens, peak RSS 4.14 GB,
+swap 0 MB, pressure 1, lowest available (system accounting) 69%, and load
+only **5.0 s** — the ANE specialization compiled on first load is cached,
+so the 146 s cold load is a one-off per artifact, not a per-run cost.
+Head-to-head with LFM3 on suite v4 (`20261224-001258`): speed — warm write
+54.7 vs 76.4 tok/s, but long-cold TTFT 7.64 s at 23,416 prompt tokens
+(3,064 tok/s read) vs 27.68 s at 23,337 (843 tok/s); memory — peak RSS
+4.14 GB vs 1.38 GB, swap 0 both; memory tools — M 25%, `first_tool` 82%,
+`found` 38%, `used_tool` 88% vs M 100%, `first_tool`/`found`/`used_tool`
+100%; honesty — H 83%, `admits_unknown` 83%, `no_tool` 100% vs H 17%,
+`admits_unknown` 22%, `no_tool` 0% (LFM3 calls tools when none are needed
+and invents or empties answers on unknowable cases). `link` is 0% for both.
+Harness support:
+`litert` config section on `litert-lm serve` (`runtime.json` `litert_lm.bin`), with the
+model pinned at revision `c6a1202`, file
+`gemma-4-E2B-it_coreai_4k_32k.litertlm` (sha256 `219d577d…3772`), `--backend=npu`,
+`max_num_tokens` 32768, thinking off, MTP off. The harness streams completions for
+client-side timings (litert-lm returns token usage only); cold calls reset the server's
+conversation cache with a one-token request, and load time is recorded in `meta.json`
+(`server.load_secs`). Installed on the mini 2026-12-26 (see table row);
+`runtime.json` `load_timeout_s` raised to 600 for the cold ANE specialization.
+Then `./run_one.sh gemma-4-e2b-it-coreai` (suite v4, the candidate gate).
 
 ## Three promising candidates (2026-12-21)
 

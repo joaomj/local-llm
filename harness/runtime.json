@@ -5,6 +5,9 @@
     "bin": "llama-server",
     "args": ["--jinja", "-np", "1", "--flash-attn", "on", "--no-mmproj"]
   },
+  "litert_lm": {
+    "bin": "~/llm-eval/litert-lm-nightly/bin/litert-lm"
+  },
   "gguf_dir": "~/llm-eval/models",
   "port": 8090,
   "server_args": [
@@ -19,10 +22,10 @@
   "samples": 3,
   "max_tokens": 1024,
   "request_timeout_s": 600,
-  "load_timeout_s": 300,
+  "load_timeout_s": 600,
   "cooldown_s": 60,
   "memory": {
-    "min_free_pct_to_start": 60,
+    "min_free_pct_to_start": 50,
     "abort_available_pct": 0,
     "abort_swap_growth_mb": 1024,
     "abort_pressure_level": 4,

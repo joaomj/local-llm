@@ -1,8 +1,8 @@
 #!/bin/sh
-# Download each config's weights (pinned MLX snapshot or one GGUF file), then run them in order, one at a time.
-# The backend follows the config: an "mlx" section is served by the pinned mlx-vlm, a "gguf" section by llama-server.
+# Download each config's weights (pinned MLX snapshot, one GGUF file, or one LiteRT-LM .litertlm file), then run them in order, one at a time.
+# The backend follows the config: "mlx" -> pinned mlx-vlm, "gguf" -> llama-server, "litert" -> litert-lm serve (Core AI/ANE).
 # Runs on the Mac, detached (see run.sh queue) or in a terminal.
-# Usage: queue.sh <config-id>...   (extra collect flags via COLLECT_ARGS, e.g. COLLECT_ARGS="--suite v3 --vibes")
+# Usage: queue.sh <config-id>...   (extra collect flags via COLLECT_ARGS, e.g. COLLECT_ARGS="--suite v4 --vibes")
 # Plain ssh PATH misses the Homebrew tools in ~/homebrew/bin (uv/hf live there); login shells get it, we add it here.
 export PATH="$HOME/homebrew/bin:$PATH"
 # Log: ~/projects/local-llm/logs/queue.log under run.sh. Lines starting with "QUEUE" mark progress; "QUEUE END" is always last.
@@ -26,10 +26,10 @@ ensure_mlx() {
 }
 for id in "$@"; do
   read -r backend repo rev file <<EOF2
-$(python3 -c "import json; c=json.load(open('configs/$id.json')); m=c.get('mlx'); g=c.get('gguf'); print(('mlx '+m['repo']+' '+m['revision']+' -') if m else (('llama '+(g.get('repo') or g['url'].split('/resolve/')[0].replace('https://huggingface.co/',''))+' - '+g['file']) if g else ('none - - -')))")
+$(python3 -c "import json; c=json.load(open('configs/$id.json')); m=c.get('mlx'); g=c.get('gguf'); l=c.get('litert'); print(('mlx '+m['repo']+' '+m['revision']+' -') if m else (('llama '+(g.get('repo') or g['url'].split('/resolve/')[0].replace('https://huggingface.co/',''))+' - '+g['file']) if g else (('litert '+l['repo']+' '+l['revision']+' '+l['file']) if l else ('none - - -'))))")
 EOF2
   if [ "$backend" = none ]; then
-    echo "QUEUE skip $id: no mlx or gguf section in configs/$id.json"
+    echo "QUEUE skip $id: no mlx, gguf, or litert section in configs/$id.json"
     continue
   fi
   echo "QUEUE download $id $(date +%H:%M:%S)"
@@ -40,7 +40,11 @@ EOF2
   else
     mkdir -p "$gguf_dir"
     hf_bin="$(command -v hf || echo "$(dirname "$py")/hf")"
-    "$hf_bin" download "$repo" "$file" --local-dir "$gguf_dir" > /dev/null &
+    if [ "$backend" = litert ]; then
+      "$hf_bin" download "$repo" "$file" --revision "$rev" --local-dir "$gguf_dir" > /dev/null &
+    else
+      "$hf_bin" download "$repo" "$file" --local-dir "$gguf_dir" > /dev/null &
+    fi
   fi
   child=$!
   if [ "$backend" = llama ]; then
@@ -57,7 +61,7 @@ EOF2
     continue
   fi
   echo "QUEUE collect $id $(date +%H:%M:%S)"
-  # Intentional word splitting: COLLECT_ARGS carries flags such as --suite v3 --vibes.
+  # Intentional word splitting: COLLECT_ARGS carries flags such as --suite v4 --vibes.
   python3 -m lleval.collect --config "configs/$id.json" $COLLECT_ARGS > ~/projects/local-llm/logs/collect-$id-$(date +%Y%m%d-%H%M%S).log 2>&1 &
   child=$!; wait $child
   echo "QUEUE collect-exit $id $?"

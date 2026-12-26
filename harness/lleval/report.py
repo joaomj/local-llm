@@ -19,14 +19,9 @@ GATES = [  # (name, description) — thresholds agreed before the first run.
 AUTOMATIC_GATES = [k for k, _ in GATES]
 GROUPS = {"W": "Needs the web", "M": "Needs memory", "N": "Needs no tool", "K": "Needs the clock",
           "H": "Unknowable: checks, then admits it", "T": "Multi-turn chat"}
-# v3 is the neutral suite: same letters, plainer tools (no Imladris SQL). See suite/v3/README.md.
-SUITE_GROUPS = {
-    "v1": GROUPS,
-    "v2": GROUPS,
-    "v4": GROUPS,
-    "v3": {"W": "Needs the web", "M": "Needs memory_search", "N": "Needs no tool", "K": "Needs the date",
-           "H": "Unknowable: checks, then admits it", "T": "Multi-step / multi-turn"},
-}
+# Suite v4 is the only suite kept (v1-v3 phased out 2026-12-26); their old runs keep
+# their recorded checks (load() falls back to them when the suite dir is gone).
+SUITE_GROUPS = {"v4": GROUPS}
 
 
 def load(run_dir):
@@ -37,12 +32,17 @@ def load(run_dir):
     # A run killed during model load has no meta.json yet; report what status.json knows.
     meta_file = rd / "meta.json"
     meta = json.loads(meta_file.read_text()) if meta_file.exists() else {"config": {"id": status.get("config", "?")}, "suite": status.get("suite", "unknown")}
-    # Re-score from the saved transcripts so a fixed check applies to every past run.
+    # Re-score from the saved transcripts so a fixed check applies to every past run;
+    # phased-out suites (v1-v3) keep the checks recorded at run time.
     if rows:
-        suite = Suite(meta["suite"])
-        cases = {c["id"]: c for c in suite.cases}
-        for r in rows:
-            r["checks"] = check_case(cases[r["case"]], r["transcript"], suite.tools)
+        try:
+            suite = Suite(meta["suite"])
+        except (FileNotFoundError, KeyError):
+            suite = None
+        if suite is not None:
+            cases = {c["id"]: c for c in suite.cases}
+            for r in rows:
+                r["checks"] = check_case(cases[r["case"]], r["transcript"], suite.tools)
     return rd, rows, status, meta
 
 
@@ -129,7 +129,7 @@ def compare():
     by_suite = defaultdict(list)
     for p in sorted(RESULTS.glob("*/*/meta.json")):
         if (p.parent / "cases.jsonl").exists() and json.loads((p.parent / "status.json").read_text()).get("state") == "done":
-            by_suite[json.loads(p.read_text()).get("suite", "v2")].append(p.parent)
+            by_suite[json.loads(p.read_text()).get("suite", "v4")].append(p.parent)
     return [_compare_suite(name, by_suite[name]) for name in sorted(by_suite)]
 
 

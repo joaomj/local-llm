@@ -50,7 +50,7 @@ def load_run(run_dir):
     rd = pathlib.Path(run_dir)
     meta = json.loads((rd / "meta.json").read_text()) if (rd / "meta.json").exists() else {}
     label = (meta.get("config") or {}).get("id") or rd.name
-    suite = Suite(meta.get("suite", "v3"))
+    suite = Suite(meta.get("suite", "v4"))
     expect = {c["id"]: c for c in suite.vibes}
     rows = {}
     vf = rd / "vibes.jsonl"

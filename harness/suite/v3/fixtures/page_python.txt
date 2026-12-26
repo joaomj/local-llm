@@ -1,1 +1,0 @@
-Python 3.15.1 is the latest stable release. It was published on 2026-11-18 and contains about 240 bug fixes since 3.15.0. Source: https://www.python.org/downloads/release/python-3151/

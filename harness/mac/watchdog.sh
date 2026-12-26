@@ -1,16 +1,17 @@
 #!/bin/sh
 # Samples memory every second while the model server runs; kills it before macOS runs out of memory.
 # Usage: watchdog.sh <server-pid> <csv> <abort-file> <swap-base-mb> <abort-available-pct> <abort-swap-growth-mb> <abort-pressure-level>
-# "Available" is (free + inactive) pages: inactive pages are reclaimable, and an mmap'd model
-# file sits largely there. The same awk runs in lleval/collect.py available_pct(); keep in step.
-# The available floor is disabled at 0: under a big mmap'd model even free+inactive collapses
+# "Available" is the "System-wide memory free percentage" memory_pressure itself reports
+# (system accounting; the old (free + inactive)/total formula understated it on machines with
+# a large active file cache). The same parse runs in lleval/collect.py available_pct(); keep in step.
+# The available floor is disabled at 0: under a big mmap'd model the free percentage collapses
 # (touched pages are active, the rest sits in the compressor) while swap stays at zero, because
 # file-backed pages are cheap to evict. Pressure level and swap growth are the real backstops.
 pid=$1 csv=$2 abort=$3 base=$4 min_avail=$5 max_growth=$6 max_level=$7
 echo "epoch,rss_mb,available_pct,swap_used_mb,pressure_level" > "$csv"
 while kill -0 "$pid" 2>/dev/null; do
   rss=$(ps -o rss= -p "$pid" | awk '{printf "%d", $1/1024}')
-  avail=$(memory_pressure | awk '/^The system has/ {t=$5; sub(/^[^0-9]*/, "", t)} /^Pages free:/ {f=$3} /^Pages inactive:/ {i=$3} END {printf "%d", (f+i)*100/t}')
+  avail=$(memory_pressure | awk '/^System-wide memory free percentage:/ {sub(/%/, "", $NF); printf "%d", $NF}')
   swap=$(sysctl -n vm.swapusage | awk '{for (i = 1; i <= NF; i++) if ($i == "used") {v = $(i + 2); sub("M", "", v); printf "%d", v}}')
   level=$(sysctl -n kern.memorystatus_vm_pressure_level)
   echo "$(date +%s),$rss,$avail,$swap,$level" >> "$csv"
