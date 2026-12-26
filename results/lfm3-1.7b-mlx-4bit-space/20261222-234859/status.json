@@ -1,0 +1,58 @@
+{
+ "state": "done",
+ "config": "lfm3-1.7b-mlx-4bit-space",
+ "pid": 16639,
+ "updated": "2026-12-22T23:53:23",
+ "speed": {
+  "after_search": {
+   "prompt_n": 1608,
+   "ttft_s": 1.62,
+   "total_s": 2.56,
+   "prompt_per_s": 990.9322458726773,
+   "predicted_per_s": 78.07673500616585
+  },
+  "cold": {
+   "prompt_n": 647,
+   "ttft_s": 0.63,
+   "total_s": 0.91,
+   "prompt_per_s": 1022.864729290276,
+   "predicted_per_s": 82.39269648503918
+  },
+  "long_cold": {
+   "prompt_n": 20585,
+   "ttft_s": 22.57,
+   "total_s": 24.49,
+   "prompt_per_s": 911.8608488978062,
+   "predicted_per_s": 61.336713374500306
+  },
+  "long_warm": {
+   "prompt_n": 82,
+   "ttft_s": 0.19,
+   "total_s": 1.15,
+   "prompt_per_s": 424.35010543377285,
+   "predicted_per_s": 65.35082074772674
+  },
+  "warm": {
+   "prompt_n": 20,
+   "ttft_s": 0.08,
+   "total_s": 0.36,
+   "prompt_per_s": 241.8623389864712,
+   "predicted_per_s": 83.40989762256402
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 1388,
+  "server_peak_mb": 2367,
+  "mlx_peak_mb": 2367,
+  "min_available_pct": 33,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 242
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 50,
+  "pressure_level": 1,
+  "swap_mb": 116
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "lfm3-1.7b-mlx-4bit-space",
+  "family": "lfm",
+  "source": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit",
+  "mlx": {
+    "repo": "LiquidAI/LFM3-1.7B-MLX-4bit",
+    "revision": "91f34088d6946482cbcae11b85d4657093618c34"
+  },
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repetition_penalty": 1.1
+  },
+  "sampling_source": "LiquidAI LFM3-1.7B model card, General: temperature 0.1, top_k 50, repetition_penalty 1.1",
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048,
+  "notes": "Same Liquid 4-bit MLX weights and sampling as lfm3-1.7b-mlx-4bit, thinking off, plus the one-space tool-turn workaround (tool_turn_space): past assistant tool-call turns with no text are sent with content \" \" so LFM3's template does not render them identically to the thinking-off generation prompt (llama.cpp#34360). Served by mlx-vlm.",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "tool_turn_space": true
+}

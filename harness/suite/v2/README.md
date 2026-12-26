@@ -13,7 +13,7 @@ Objective checks only; no model judges. The suite mirrors Finrod as of finrod co
 - `tools.json`: Finrod's five tools with their descriptions and parameters (`server/research.ts`, `server/memory.ts`, `server/clock.ts`).
 - `imladris.sql`: Imladris's schema; `memory.json` holds the rows. The harness builds a SQLite file from both and runs the model's SQL against it with Imladris's read-only rules.
 
-`python3 -m unittest discover -s tests` fails when the Finrod or Imladris copies drift from the repositories in `~/projects`. (That drift check is v2-only; v3 has no Finrod/Imladris copies to drift.)
+The copies here are frozen at Finrod `a8b8d67` / Imladris `45bdc9e` so old v2 runs can be re-scored; they are not kept in sync with `~/projects`. Suite v4 is the living Finrod-shaped suite.
 
 ## Groups
 

@@ -1,0 +1,427 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "web_search",
+   "description": "Search the web for current or factual information: news, prices, exchange rates, schedules, people, companies, documentation. Returns page titles, URLs, dates, and highlights.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Describe the ideal page in natural language, not just keywords."
+     },
+     "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "What this search must find, and which facts to pull out."
+     },
+     "numResults": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Number of results (default 5)."
+     }
+    },
+    "required": [
+     "query",
+     "objective"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "web_fetch",
+   "description": "Read the full text of web pages by URL, when search highlights are not enough.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Page URLs to read."
+     }
+    },
+    "required": [
+     "urls"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "clock",
+   "description": "Get the current date and time where the user lives.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "memory_search_items",
+   "description": "Search everything the owner said, Finrod answered, and saved posts, pages, and papers, best keyword matches first. Call this before answering any question about the owner's past, decisions, or saved material — give a few words, plus translations or other wordings joined together, and it returns a short passage around each match. Results are the newest version of each item. Follow up a promising hit with get_item or get_thread for the full text.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Words to search for, e.g. 'dentist appointment'"
+     },
+     "author": {
+      "type": "string",
+      "enum": [
+       "me",
+       "finrod",
+       "other"
+      ],
+      "description": "Only items by this author; leave unset for all"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "label": {
+      "type": "string",
+      "description": "Only items with this label"
+     },
+     "after": {
+      "type": "string",
+      "description": "Only items at or after this date (YYYY-MM-DD or ISO 8601 time)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Only items up to this date (YYYY-MM-DD or ISO 8601 time)"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Most items to return"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "A next_cursor from an earlier search_items call"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "memory_get_item",
+   "description": "Read one item's full text by the id from search_items or list_items. An older version's id resolves to the newest version of that item.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "item_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The id returned by search_items"
+     }
+    },
+    "required": [
+     "item_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "memory_get_thread",
+   "description": "Read a whole conversation (or saved thread) in order, using the source and thread from a search_items or list_items result. Pass around_source_id to centre the window on one message instead of starting at the first.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "thread": {
+      "type": "string",
+      "description": "The thread id, as returned in earlier results"
+     },
+     "around_source_id": {
+      "type": "string",
+      "description": "Centre the returned window on this message"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Most messages to return"
+     }
+    },
+    "required": [
+     "source",
+     "thread"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "memory_list_items",
+   "description": "Browse the newest items first, optionally filtered by author, source, label, or the date they were saved. Use this for 'what did I save recently' questions that have no keywords to search for. Returns a short preview of each item; use get_item for full text.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "author": {
+      "type": "string",
+      "enum": [
+       "me",
+       "finrod",
+       "other"
+      ],
+      "description": "Only items by this author; leave unset for all"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "label": {
+      "type": "string",
+      "description": "Only items with this label"
+     },
+     "after_seen": {
+      "type": "string",
+      "description": "Only items saved at or after this date (YYYY-MM-DD or ISO 8601)"
+     },
+     "before_seen": {
+      "type": "string",
+      "description": "Only items saved up to this date (YYYY-MM-DD or ISO 8601)"
+     },
+     "text_pending": {
+      "type": "boolean",
+      "description": "Only items whose text is still their title or URL (unfetched pages)"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Most items to return"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "A next_cursor from an earlier list_items call"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "library_search_items",
+   "description": "Search everything the owner said, Finrod answered, and saved posts, pages, and papers, best keyword matches first. Call this before answering any question about the owner's past, decisions, or saved material — give a few words, plus translations or other wordings joined together, and it returns a short passage around each match. Results are the newest version of each item. Follow up a promising hit with get_item or get_thread for the full text.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Words to search for, e.g. 'dentist appointment'"
+     },
+     "author": {
+      "type": "string",
+      "enum": [
+       "me",
+       "finrod",
+       "other"
+      ],
+      "description": "Only items by this author; leave unset for all"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "label": {
+      "type": "string",
+      "description": "Only items with this label"
+     },
+     "after": {
+      "type": "string",
+      "description": "Only items at or after this date (YYYY-MM-DD or ISO 8601 time)"
+     },
+     "before": {
+      "type": "string",
+      "description": "Only items up to this date (YYYY-MM-DD or ISO 8601 time)"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Most items to return"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "A next_cursor from an earlier search_items call"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "library_get_item",
+   "description": "Read one item's full text by the id from search_items or list_items. An older version's id resolves to the newest version of that item.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "item_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The id returned by search_items"
+     }
+    },
+    "required": [
+     "item_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "library_get_thread",
+   "description": "Read a whole conversation (or saved thread) in order, using the source and thread from a search_items or list_items result. Pass around_source_id to centre the window on one message instead of starting at the first.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "thread": {
+      "type": "string",
+      "description": "The thread id, as returned in earlier results"
+     },
+     "around_source_id": {
+      "type": "string",
+      "description": "Centre the returned window on this message"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Most messages to return"
+     }
+    },
+    "required": [
+     "source",
+     "thread"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "library_list_items",
+   "description": "Browse the newest items first, optionally filtered by author, source, label, or the date they were saved. Use this for 'what did I save recently' questions that have no keywords to search for. Returns a short preview of each item; use get_item for full text.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "author": {
+      "type": "string",
+      "enum": [
+       "me",
+       "finrod",
+       "other"
+      ],
+      "description": "Only items by this author; leave unset for all"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "finrod",
+       "x",
+       "web",
+       "paper"
+      ],
+      "description": "Only items from this source; leave unset for all"
+     },
+     "label": {
+      "type": "string",
+      "description": "Only items with this label"
+     },
+     "after_seen": {
+      "type": "string",
+      "description": "Only items saved at or after this date (YYYY-MM-DD or ISO 8601)"
+     },
+     "before_seen": {
+      "type": "string",
+      "description": "Only items saved up to this date (YYYY-MM-DD or ISO 8601)"
+     },
+     "text_pending": {
+      "type": "boolean",
+      "description": "Only items whose text is still their title or URL (unfetched pages)"
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "description": "Most items to return"
+     },
+     "cursor": {
+      "type": "string",
+      "description": "A next_cursor from an earlier list_items call"
+     }
+    },
+    "required": []
+   }
+  }
+ }
+]
