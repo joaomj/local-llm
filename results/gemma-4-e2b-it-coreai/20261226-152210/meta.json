@@ -1,0 +1,86 @@
+{
+ "config": {
+  "id": "gemma-4-e2b-it-coreai",
+  "family": "gemma",
+  "source": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm",
+  "litert": {
+   "repo": "litert-community/gemma-4-E2B-it-litert-lm",
+   "file": "gemma-4-E2B-it_coreai_4k_32k.litertlm",
+   "revision": "c6a1202a829ddd234650c1adaebfa7215c935c8b",
+   "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+   "bytes": 3199664784,
+   "backend": "npu",
+   "max_num_tokens": 32768,
+   "thinking": false,
+   "speculative_decoding": "off"
+  },
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 0.95,
+   "top_k": 64
+  },
+  "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
+  "notes": "Gemma 4 E2B on the Apple Neural Engine through litert-lm serve (Core AI backend, --backend=npu), 32K context. 3.20 GB INT4 per-channel QAT Core AI build; inference footprint 1.19 GB on M5 Pro 64GB vs 3.01 GB Metal GPU, prefill 1.5-1.9x GPU, decode ~0.5x GPU (40-58 tok/s vs 82-105), cold specialization ~126 s. M4 16GB measurement pending; requires litert-lm with Apple Core AI (macOS 27.2+, nightly stack in the source) and runtime.json litert_lm.bin. Thinking off, MTP off, no vision/audio.",
+  "ctx_size": 32768,
+  "max_tokens": 4096,
+  "speed_max_tokens": 2048
+ },
+ "backend": "litert",
+ "runtime": {
+  "mlx_vlm": "0.8.4",
+  "python": "~/llm-eval/mlx-vlm-0.8.4/bin/python",
+  "llama_server": {
+   "bin": "llama-server",
+   "args": [
+    "--jinja",
+    "-np",
+    "1",
+    "--flash-attn",
+    "on",
+    "--no-mmproj"
+   ]
+  },
+  "litert_lm": {
+   "bin": "~/llm-eval/litert-lm-nightly/bin/litert-lm"
+  },
+  "gguf_dir": "~/llm-eval/models",
+  "port": 8090,
+  "server_args": [
+   "--max-kv-size",
+   "32768"
+  ],
+  "server_env": {
+   "APC_ENABLED": "1",
+   "APC_DISK_ENABLED": "0",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "samples": 3,
+  "max_tokens": 1024,
+  "request_timeout_s": 600,
+  "load_timeout_s": 600,
+  "cooldown_s": 60,
+  "memory": {
+   "min_free_pct_to_start": 50,
+   "abort_available_pct": 0,
+   "abort_swap_growth_mb": 1024,
+   "abort_pressure_level": 4,
+   "recover_timeout_s": 180
+  }
+ },
+ "suite": "v4",
+ "system_file": "/Users/joao/projects/local-llm/harness/suite/v4/finrod.md",
+ "samples": 3,
+ "only": "",
+ "start_available_pct": 81,
+ "start_swap_mb": 0,
+ "mac": [
+  "Apple M4",
+  "17179869184",
+  "27.2.1"
+ ],
+ "server_version": "litert-lm, version 0.22.0.dev20261220",
+ "server": {
+  "models": true,
+  "load_secs": 5.0
+ }
+}

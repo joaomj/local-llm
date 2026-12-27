@@ -1,0 +1,58 @@
+{
+ "state": "done",
+ "config": "gemma-4-e2b-it-coreai",
+ "pid": 10815,
+ "updated": "2026-12-26T15:27:20",
+ "speed": {
+  "after_search": {
+   "prompt_n": 5015,
+   "ttft_s": 1.41,
+   "total_s": 1.86,
+   "prompt_per_s": 3565.0,
+   "predicted_per_s": 50.6
+  },
+  "cold": {
+   "prompt_n": 3340,
+   "ttft_s": 1.07,
+   "total_s": 1.41,
+   "prompt_per_s": 3118.1,
+   "predicted_per_s": 55.5
+  },
+  "long_cold": {
+   "prompt_n": 23416,
+   "ttft_s": 7.64,
+   "total_s": 8.49,
+   "prompt_per_s": 3063.9,
+   "predicted_per_s": 35.9
+  },
+  "long_warm": {
+   "prompt_n": 23464,
+   "ttft_s": 7.71,
+   "total_s": 8.28,
+   "prompt_per_s": 3041.4,
+   "predicted_per_s": 36.8
+  },
+  "warm": {
+   "prompt_n": 3375,
+   "ttft_s": 1.07,
+   "total_s": 1.48,
+   "prompt_per_s": 3140.2,
+   "predicted_per_s": 54.7
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 4144,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 69,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 278
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 81,
+  "pressure_level": 1,
+  "swap_mb": 0
+ }
+}

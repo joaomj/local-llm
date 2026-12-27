@@ -1,0 +1,8 @@
+{
+ "default": {
+  "backend": "npu",
+  "max_num_tokens": 32768,
+  "speculative_decoding": "off",
+  "thinking": false
+ }
+}
