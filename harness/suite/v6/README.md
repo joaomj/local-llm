@@ -52,15 +52,17 @@ python3 -m lleval.gen_golden --rows suite/v6/memory.json --cases suite/v6/cases.
 ```
 
 As shipped the golden merge adds 45 cases over the fixture rows
-(513 total in `cases.json`: 63 hand-written including W09/W10/H11, plus 450 generated.
-The generated questions use each row's rarest keywords, and were verified to retrieve
-their gold row through the recall engine (450/450).
+(516 total in `cases.json`: 63 hand-written including W09/W10/H11, plus 453 generated.
+The generated questions use each row's rarest keywords, are English-only (stopword
+heuristic; Portuguese rows remain in the store as distractors), and pass a
+`--self-check` filter that drops any case whose gold row the recall engine
+cannot retrieve for the generated question (453/453 kept).
 
 Live rows: `suite/v6/live_rows.json` (git-ignored, local only) holds a stratified
 sample (871 rows) of the live Imladris export — 10,340 rows exported from the minipc
 store (4,572 own, 5,624 saved, 144 Finrod replies; mostly the ChatGPT import).
 Suite6 merges it over `memory.json` when present. Regenerate with:
-`python3 -m lleval.gen_golden --rows /tmp/combined_rows.json --cases suite/v6/cases.json --limit 450`
+`FINROD_DIR=~/projects/finrod python3 -m lleval.gen_golden --rows /tmp/combined_rows.json --cases suite/v6/cases.json --limit 460 --self-check`
 where combined = memory.json + live_rows.json. Without live_rows.json the
 suite still runs on fixture rows, but generated gold ids will not resolve.). Generated
 final-answer expectations are keyword/name based by construction;

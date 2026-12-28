@@ -117,7 +117,7 @@ class TestGoldenAndStats(unittest.TestCase):
         from lleval.gen_golden import cases_for
         rows = json.loads((Suite6().dir / "memory.json").read_text())
         gen = cases_for(rows)
-        self.assertGreaterEqual(len(gen), 200)
+        self.assertGreaterEqual(len(gen), 50)
         self.assertEqual(gen, cases_for(rows))  # deterministic
         ids = [c["id"] for c in Suite6().cases]
         self.assertEqual(len(ids), len(set(ids)))

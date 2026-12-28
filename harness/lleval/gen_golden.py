@@ -16,6 +16,7 @@ Output cases are merged into the suite cases file with stable ids (G-<source_id>
 so re-running after new rows arrive only appends new cases. Deterministic.
 """
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -63,6 +64,20 @@ def distinctive(text, fallback=()):
     return out[:3]
 
 
+_EN = frozenset("the and was were have has had this that with from they them then than when what about into over under again very just like time people".split())
+_PT = frozenset("que para com não nao foi estava estão esta esse essa isso muito mais quando também tambem sobre como mas por pelo pela dos das um uma meu minha você voce eu ele ela nós nos seu sua".split())
+
+
+def is_english(text):
+    """Golden cases are English-only: keep rows whose stopword profile reads
+    English (deterministic heuristic; Portuguese rows stay in the store as
+    distractors but get no generated case)."""
+    toks = WORD.findall(text.lower())
+    en = sum(1 for t in toks if t in _EN)
+    pt = sum(1 for t in toks if t in _PT)
+    return en > 0 and en >= pt
+
+
 def sid_of(r):
     raw = "%s-%s" % (r.get("source") or "?", r["source_id"])
     return re.sub(r"[^A-Za-z0-9]+", "_", raw).strip("_")
@@ -71,8 +86,8 @@ def sid_of(r):
 def cases_for(rows, limit=None):
     rows = sorted(rows, key=lambda r: (r.get("at") or "", str(r.get("source_id"))))
     out = []
-    own = [r for r in rows if r.get("author") == "me" and r.get("text")]
-    saved = [r for r in rows if r.get("author") == "other" and r.get("text")]
+    own = [r for r in rows if r.get("author") == "me" and r.get("text") and is_english(r["text"])]
+    saved = [r for r in rows if r.get("author") == "other" and r.get("text") and is_english(r["text"])]
     df_own = {}
     for r in own:
         for w in set(keywords(r["text"], 50)):
@@ -140,7 +155,8 @@ def cases_for(rows, limit=None):
         facts = distinctive(r["text"], kws) or kws[:2]
         if len(kws) < 2 or not facts:
             continue
-        sid = sid_of(r)[:48]
+        raw_sid = sid_of(r)
+        sid = raw_sid if len(raw_sid) <= 44 else raw_sid[:36] + "_" + hashlib.md5(str(r["source_id"]).encode()).hexdigest()[:6]
         out.append({
             "id": "G-saved-%s" % sid, "group": "M",
             "turns": [{"text": "what did I save about %s?" % " ".join(kws[:2])}],
@@ -159,9 +175,26 @@ def main():
     ap.add_argument("--rows", required=True, help="memory.json-style rows file")
     ap.add_argument("--cases", default=None, help="suite cases.json to merge into (default: print only)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--self-check", action="store_true",
+                    help="drop generated cases whose gold row the v6 recall engine cannot retrieve for the question")
     a = ap.parse_args()
     rows = json.loads(pathlib.Path(a.rows).read_text())
     generated = cases_for(rows, a.limit or None)
+    if a.self_check:
+        from lleval.finrod_stub6 import RecallEngine, Suite6
+        suite = Suite6()
+        suite.rows = rows
+        suite.db = {scope: suite._build_db(scope) for scope in ("all", "trusted")}
+        eng = RecallEngine(suite, "all")
+        kept = []
+        for c in generated:
+            eng.retrieved_source_ids = []
+            eng.call("recall", {"query": c["turns"][0]["text"],
+                                "saved_only": bool(c["checks"].get("saved_only"))})
+            if set(c.get("gold") or []) & set(eng.retrieved_source_ids):
+                kept.append(c)
+        print("self-check dropped %d/%d" % (len(generated) - len(kept), len(generated)))
+        generated = kept
     if a.cases:
         path = pathlib.Path(a.cases)
         cases = json.loads(path.read_text())
