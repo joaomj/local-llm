@@ -6,9 +6,13 @@ memory, the Exa web wrapper in Finrod for the web — should clean up
 queries, pick sensible defaults, and return answer-ready text.
 Finrod shows the small model few tools, each with one simple input.
 
-Status: plan agreed 2026-12-28. Item 3 is being implemented first:
-Imladris branch `smart-search`, Finrod branch `smart-web-tools`
-(the Exa wrapper lives in Finrod, there is no separate Exa repo).
+Status: plan agreed 2026-12-28. Item 3 implemented 2026-12-28:
+Imladris branch `smart-search` (commit 1801422), Finrod branch
+`smart-web-tools` (commit 451ed8d; the Exa wrapper lives in Finrod,
+there is no separate Exa repo). One deliberate deviation: `web_fetch`
+kept its name (now one `url` input) so the v5 harness cases and tool
+names in stored history stay valid. Not yet deployed to the Mac mini
+or home server; v5 still stubs Imladris search (item 4).
 
 ## 1. A bigger golden dataset mined from Imladris
 
