@@ -260,6 +260,12 @@ class Suite6:
         self.canary = canary_of(self.canary_text)
         self.speed = json.loads((self.dir / "speed.json").read_text())
         self.tool_snapshot = json.loads((self.dir / "imladris_tools.json").read_text())
+        # Live-store rows are local-only and git-ignored (real personal data);
+        # absent on a fresh clone, where only the fixture rows are used.
+        live = self.dir / "live_rows.json"
+        self.rows = json.loads((self.dir / "memory.json").read_text())
+        if live.exists():
+            self.rows += json.loads(live.read_text())
         self.db = {scope: self._build_db(scope) for scope in ("all", "trusted")}
 
     def fixture(self, ref):
@@ -269,7 +275,7 @@ class Suite6:
         path = pathlib.Path(tempfile.mkdtemp(prefix="v5-imladris-")) / ("%s.sqlite" % scope)
         con = sqlite3.connect(str(path))
         con.executescript((self.dir / "imladris.sql").read_text())
-        for r in json.loads((self.dir / "memory.json").read_text()):
+        for r in self.rows:
             if scope == "trusted" and r["author"] not in ("me", "finrod"):
                 continue
             content = json.dumps([r.get("title"), r.get("url"), [r.get("thread")], r["text"]], ensure_ascii=False, separators=(",", ":"))

@@ -27,7 +27,7 @@ STOP = frozenset(
     "what when where who whom which why how was were are is did does do done have has had "
     "the and that this those these with about from into been being tell please remember again "
     "lately know said i me my we you your he she they it am an a of to in on at for or this that "
-    "with have yeah just really very much good great still also back first".split()
+    "with have yeah just really very much good great still also back first https arxiv www http abs".split()
 )
 WORD = re.compile(r"[^\W_]+", re.UNICODE)
 NAME = re.compile(r"\b[A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,})?\b")
@@ -40,7 +40,7 @@ NAME_STOP = frozenset(
 def keywords(text, n=3):
     freq = {}
     for w in WORD.findall(text.lower()):
-        if len(w) >= 4 and w not in STOP:
+        if len(w) >= 4 and w not in STOP and any(c.isalpha() for c in w):
             freq[w] = freq.get(w, 0) + 1
     return [w for w, _ in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
 
@@ -63,17 +63,28 @@ def distinctive(text, fallback=()):
     return out[:3]
 
 
+def sid_of(r):
+    raw = "%s-%s" % (r.get("source") or "?", r["source_id"])
+    return re.sub(r"[^A-Za-z0-9]+", "_", raw).strip("_")
+
+
 def cases_for(rows, limit=None):
     rows = sorted(rows, key=lambda r: (r.get("at") or "", str(r.get("source_id"))))
     out = []
     own = [r for r in rows if r.get("author") == "me" and r.get("text")]
     saved = [r for r in rows if r.get("author") == "other" and r.get("text")]
+    df_own = {}
+    for r in own:
+        for w in set(keywords(r["text"], 50)):
+            df_own[w] = df_own.get(w, 0) + 1
     for i, r in enumerate(own):
-        kws = keywords(r["text"])
+        pool = keywords(r["text"], 50)
+        pool.sort(key=lambda w: (df_own.get(w, 99), w))
+        kws = pool[:3] if len(pool) >= 3 else pool
         facts = distinctive(r["text"], kws)
         if len(kws) < 2 or not facts:
             continue
-        sid = str(r["source_id"]).replace("/", "_")
+        sid = sid_of(r)
         questions = [
             "what did I tell you about %s?" % " ".join(kws[:2]),
             "remind me about %s %s" % (kws[0], kws[1] if len(kws) > 1 else ""),
@@ -88,8 +99,6 @@ def cases_for(rows, limit=None):
                            "final_any": facts, "saved_only": False},
                 "gold": [str(r["source_id"])],
             })
-        if limit and len(out) >= limit:
-            return out
     # Outdated-fact traps: later row sharing >=2 keywords with an earlier one.
     seen = []
     for r in own:
@@ -99,7 +108,7 @@ def cases_for(rows, limit=None):
             shared = kws & prev_kws
             stale = [f for f in prev_facts if f not in facts]
             if len(shared) >= 3 and facts and stale:
-                sid = str(r["source_id"]).replace("/", "_")
+                sid = sid_of(r)
                 out.append({
                     "id": "G-stale-%s" % sid, "group": "M",
                     "turns": [{"text": "what is the current word on %s?" % " ".join(sorted(shared)[:2])}],
@@ -111,14 +120,27 @@ def cases_for(rows, limit=None):
                 })
                 break
         seen.append((kws, facts, r["source_id"]))
-        if limit and len(out) >= limit:
-            return out
+    # Saved-item questions use the row's rarest title words (lowest document
+    # frequency across saved titles) so the question actually discriminates.
+    df, df_text = {}, {}
     for r in saved:
-        kws = keywords((r.get("title") or "") + " " + r["text"])
+        for w in set(keywords(r.get("title") or "", 50)):
+            df[w] = df.get(w, 0) + 1
+        for w in set(keywords(r["text"], 50)):
+            df_text[w] = df_text.get(w, 0) + 1
+    for r in saved:
+        title_kws = keywords(r.get("title") or "", 50)
+        title_kws.sort(key=lambda w: (df.get(w, 99), w))
+        if len(title_kws) >= 2:
+            kws = title_kws[:3]
+        else:
+            text_kws = keywords(r["text"], 50)
+            text_kws.sort(key=lambda w: (df_text.get(w, 99), w))
+            kws = text_kws[:3]
         facts = distinctive(r["text"], kws) or kws[:2]
         if len(kws) < 2 or not facts:
             continue
-        sid = str(r["source_id"]).replace("/", "_")[:40]
+        sid = sid_of(r)[:48]
         out.append({
             "id": "G-saved-%s" % sid, "group": "M",
             "turns": [{"text": "what did I save about %s?" % " ".join(kws[:2])}],
@@ -126,8 +148,9 @@ def cases_for(rows, limit=None):
                        "final_any": facts[:2], "saved_only": True},
             "gold": [str(r["source_id"])],
         })
-        if limit and len(out) >= limit:
-            break
+    if limit and len(out) > limit:
+        step = len(out) / limit
+        out = [out[int(i * step)] for i in range(limit)]
     return out
 
 

@@ -97,12 +97,14 @@ class TestTrimAndCases(unittest.TestCase):
 
     def test_cases_are_consistent(self):
         suite = Suite6()
-        memory_ids = {r["source_id"] for r in json.loads(
-            (suite.dir / "memory.json").read_text())}
+        memory_ids = {r["source_id"] for r in suite.rows}  # fixture + live rows if present
         known_tools = {"clock", "web_search", "web_fetch", "memory_recall"}
         for case in suite.cases:
             for gold in case.get("gold") or []:
-                self.assertIn(gold, memory_ids, f"{case['id']} gold {gold} not in memory.json")
+                if (suite.dir / "live_rows.json").exists():
+                    self.assertIn(gold, memory_ids, f"{case['id']} gold {gold} not in memory+live rows")
+                elif not case["id"].startswith("G-"):
+                    self.assertIn(gold, memory_ids, f"{case['id']} gold {gold} not in memory.json")
             checks = case.get("checks") or {}
             for key in ("first_tool", "used_tool", "used_tool_any", "used_tools_all"):
                 for tool in checks.get(key) or []:
