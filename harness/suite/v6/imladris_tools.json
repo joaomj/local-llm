@@ -1,0 +1,48 @@
+[
+ {
+  "name": "recall",
+  "description": "Recall from the second brain in one call: ask in plain words, get wide labelled passages back, ready to answer from. saved_only restricts to saved posts, pages and papers.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "saved_only": {
+     "type": "boolean"
+    },
+    "limit": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "append",
+  "description": "Append items to the store (idempotent).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ }
+]

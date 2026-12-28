@@ -2,6 +2,8 @@
 # Drive runs on the Mac mini from this machine.
 #   ./run.sh collect <config-id> [collect args...]   sync code, start one detached run on the Mac (suite v4)
 #   ./run.sh collect5 <config-id> [args...]          same, suite v5 Finrod stub (syncs Finrod too)
+#   ./run.sh collect6 <config-id> [args...]          suite v6: envisioned environment emulated harness-side
+#   ./run.sh queue6 <config-id>... COLLECT_ARGS=...  queue6: like queue5 but COLLECT6=1, session lleval-queue6
 #   ./run.sh queue5 <config-id>... COLLECT_ARGS=...  queue5: like queue but COLLECT5=1, session lleval-queue5
 #   ./run.sh queue <config-id>...                    sync code, download and run each config in order,
 #                                                    detached in tmux session lleval-queue on the Mac
@@ -38,6 +40,24 @@ case "${1:-}" in
     cargs=$(printf %s "${COLLECT_ARGS:-}" | sed "s/'/'\\\\''/g")
     mac "export PATH=\$HOME/homebrew/bin:\$PATH; mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && if command -v tmux >/dev/null 2>&1; then tmux kill-session -t lleval-queue5 2>/dev/null; tmux new-session -d -s lleval-queue5 \"COLLECT5=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1\"; else nohup env COLLECT5=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo started queue pid \$!; fi"
     echo "tmux session lleval-queue5 on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue5)"
+    ;;
+  collect6)
+    id=$2; shift 2
+    sync_code; sync_finrod
+    ts=$(date +%Y%m%d-%H%M%S)
+    mac "mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && FINROD_DIR=~/projects/finrod nohup ~/projects/finrod/.venv/bin/python -m lleval.collect6 --config configs/$id.json $* > ~/projects/local-llm/logs/collect-$id-$ts.log 2>&1 < /dev/null & echo started pid \$!"
+    echo "log: ~/projects/local-llm/logs/collect-$id-$ts.log on $MAC (Finrod venv must exist there; queue6 creates it)"
+    ;;
+  queue6)
+    shift
+    for id in "$@"; do [ -f "configs/$id.json" ] || { echo "no configs/$id.json" >&2; exit 2; }; done
+    if [ "$(mac 'kill -0 "$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null)" 2>/dev/null && echo RUNNING')" = RUNNING ]; then
+      echo "a queue is already running" >&2; exit 1
+    fi
+    sync_code; sync_finrod
+    cargs=$(printf %s "${COLLECT_ARGS:-}" | sed "s/'/'\\\\''/g")
+    mac "export PATH=\$HOME/homebrew/bin:\$PATH; mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && if command -v tmux >/dev/null 2>&1; then tmux kill-session -t lleval-queue6 2>/dev/null; tmux new-session -d -s lleval-queue6 \"COLLECT6=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1\"; else nohup env COLLECT6=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo started queue pid \$!; fi"
+    echo "tmux session lleval-queue6 on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue6)"
     ;;
   collect)
     id=$2; shift 2
@@ -106,5 +126,5 @@ case "${1:-}" in
       p=$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null); [ -n "$p" ] && kill -TERM "$p" 2>/dev/null && echo "queue stopped"
       pkill -TERM -f "[l]leval.collect" && echo "collect stop sent; cleanup takes about 90 s" || echo "no collect running"'
     ;;
-  *) echo "usage: $0 collect <id> [args] | collect5 <id> [args] | queue <id>... | queue5 <id>... | wait [max-min] | status | fetch | stop" >&2; exit 2 ;;
+  *) echo "usage: $0 collect <id> [args] | collect5 <id> [args] | collect6 <id> [args] | queue6 <id>... | queue <id>... | queue5 <id>... | wait [max-min] | status | fetch | stop" >&2; exit 2 ;;
 esac

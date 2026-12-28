@@ -17,6 +17,14 @@ or home server; v5 still stubs Imladris search (item 4). Owner decision
 (flagged provisional on that branch, commit a8ae85e) — a general,
 non-hardcoded replacement is future work there. The harness may keep
 using hardcoded logic; its job is measuring, not serving patterns.
+Harness v6 built 2026-12-28 in this repo only (`harness/suite/v6/`,
+`lleval/finrod_stub6.py`, `collect6`/`report6`, `./run6.sh`): the
+envisioned environment (recall-only memory with cleaned queries,
+one-input trimmed web_search, single-url web_fetch) emulated
+harness-side against a real Finrod Core, 60 cases with gold-item
+retrieval scoring. No Finrod/Imladris code changed. Note: 5 v5 tests
+fail while the local Finrod checkout sits on `smart-web-tools` (they
+assert the old web_search schema) — pre-existing, unrelated to v6.
 
 ## 1. A bigger golden dataset mined from Imladris
 

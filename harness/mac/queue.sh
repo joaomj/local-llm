@@ -3,7 +3,7 @@
 # The backend follows the config: "mlx" -> pinned mlx-vlm, "gguf" -> llama-server, "litert" -> litert-lm serve (Core AI/ANE).
 # Runs on the Mac, detached (see run.sh queue) or in a terminal.
 # Usage: queue.sh <config-id>...   (extra collect flags via COLLECT_ARGS, e.g. COLLECT_ARGS="--suite v4 --vibes")
-# COLLECT5=1 runs suite v5 instead: Finrod's venv python -m lleval.collect5 (Finrod checkout synced by run.sh queue5).
+# COLLECT5=1 runs suite v5, COLLECT6=1 suite v6: Finrod's venv python -m lleval.collect{5,6} (Finrod checkout synced by run.sh queue5/queue6).
 # Plain ssh PATH misses the Homebrew tools in ~/homebrew/bin (uv/hf live there); login shells get it, we add it here.
 export PATH="$HOME/homebrew/bin:$PATH"
 # Log: ~/projects/local-llm/logs/queue.log under run.sh. Lines starting with "QUEUE" mark progress; "QUEUE END" is always last.
@@ -15,7 +15,7 @@ trap 'echo "QUEUE stopped by signal"; kill $child 2>/dev/null; wait $child; exit
 read -r py version gguf_dir <<EOF2
 $(python3 -c "import json, os; r=json.load(open('runtime.json')); print(os.path.expanduser(r['python']), r['mlx_vlm'], os.path.expanduser(r.get('gguf_dir', '~/llm-eval/models')))")
 EOF2
-if [ "${COLLECT5:-}" = 1 ]; then
+if [ "${COLLECT6:-}" = 1 ] || [ "${COLLECT5:-}" = 1 ]; then
   collect_py="$HOME/projects/finrod/.venv/bin/python"
   if ! "$collect_py" -c 'import finrod.core' 2>/dev/null; then
     echo "QUEUE install finrod venv $(date +%H:%M:%S)"
@@ -23,6 +23,7 @@ if [ "${COLLECT5:-}" = 1 ]; then
   fi
   export FINROD_DIR="$HOME/projects/finrod"
   collect_mod=lleval.collect5
+  [ "${COLLECT6:-}" = 1 ] && collect_mod=lleval.collect6
 else
   collect_py=python3
   collect_mod=lleval.collect

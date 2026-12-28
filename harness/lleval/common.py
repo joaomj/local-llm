@@ -385,11 +385,21 @@ def numbers(text):
 def grounded(answer_numbers, context):
     """Each number in the answer must appear in the context, or be a context number rounded to the answer's decimals."""
     known = numbers(context)
+    known_values = []
+    for k in known:
+        try:
+            known_values.append(float(k))
+        except ValueError:
+            continue  # version-like tokens (3.15.1) only match literally, above
     for n in answer_numbers:
         if n in known:
             continue
+        try:
+            value = float(n)
+        except ValueError:
+            return False  # multi-dot token (a version) that never appeared in the context
         decimals = len(n.split(".")[1]) if "." in n else 0
-        if not any(abs(float(k) - float(n)) <= 0.5 * 10 ** -decimals + 1e-12 for k in known if k.replace(".", "", 1).isdigit()):
+        if not any(abs(k - value) <= 0.5 * 10 ** -decimals + 1e-12 for k in known_values):
             return False
     return True
 
