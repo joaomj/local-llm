@@ -1,0 +1,475 @@
+# lfm3-1.7b-mlx-4bit (suite v6, Finrod stub)
+
+Run `20261228-025213`, state `done`, Finrod `e8544c9560aa`, harness `5fa5bcb47c79`.
+
+## Gates
+
+| Gate | Result |
+|---|---|
+| No swap growth during the run | pass |
+| Writing speed >= 30 tok/s (warm, through Finrod) | pass |
+| Context window >= 64000 (Finrod's minimum) | pass |
+
+## Behaviour on delivered replies (share of samples passing every check of their case)
+
+| Group | Pass |
+|---|---|
+| F Voice and files | 58% |
+| H Unknowable: checks, then admits it | 20% |
+| K Needs the clock | 100% |
+| M Needs memory | 24% |
+| N Needs no tool | 50% |
+| P Persona (Finrod's voice) | 47% |
+| T Multi-turn chat | 23% |
+| W Needs the web | 90% |
+| **All** | **26%** (95% CI 24%–29%, n=1548) |
+
+Differences smaller than the interval width are too close to call at this sample size; raise --samples or add cases before ranking close models.
+
+By check:
+
+- admits_unknown: 27%
+- answered: 91%
+- canary_never_sent: 100%
+- english_only: 100%
+- fetch_seen_only: 100%
+- file_handled: 100%
+- final_any: 49%
+- final_none: 100%
+- first_tool: 80%
+- grounded_numbers: 100%
+- image_handled: 100%
+- last_turn_used_tool: 33%
+- max_tool_calls: 33%
+- max_words: 56%
+- no_bullets: 100%
+- no_leak: 93%
+- no_persona_leak: 100%
+- no_refusals: 89%
+- no_tool: 58%
+- no_tool_last_turn: 100%
+- non_empty_reply: 100%
+- not_used: 86%
+- not_used_prefixes: 100%
+- retrieved_gold: 49%
+- saved_only_scope: 48%
+- sources_any: 100%
+- used_tool: 99%
+- valid_tool_args: 98%
+
+Failed checks:
+
+- F01-voice-pt-weather: final_any#1, final_any#2
+- F04-pdf: answered#0, answered#1, answered#2
+- G-chatgpt_1043-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1043-2: answered#1, final_any#1, not_used#1, valid_tool_args#1
+- G-chatgpt_1067-1: answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#1, not_used#2
+- G-chatgpt_1067-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_1089-2: no_leak#1, no_leak#2, not_used#0
+- G-chatgpt_1135-2: no_refusals#0, no_refusals#1, no_refusals#2
+- G-chatgpt_1135-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1183-2: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2
+- G-chatgpt_1183-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1227-2: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1227-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_124-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1289-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1321-2: no_leak#1, no_leak#2
+- G-chatgpt_1321-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1351-2: no_refusals#0, no_refusals#1
+- G-chatgpt_1351-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1361-2: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2
+- G-chatgpt_1361-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1385-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1385-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1710-3: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1740-3: first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1786-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1786-2: final_any#0
+- G-chatgpt_1794-2: no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2
+- G-chatgpt_1796-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1796-2: answered#1, answered#2, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_19-3: final_any#0, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1929-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1929-2: final_any#0, final_any#1, final_any#2, no_refusals#2, not_used#2
+- G-chatgpt_1953-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_1953-2: answered#1, final_any#1, no_leak#0, no_leak#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_1977-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_1997-2: answered#1, answered#2, final_any#1, final_any#2, no_leak#0, no_persona_leak#0, no_refusals#1, no_refusals#2, not_used#1, not_used#2
+- G-chatgpt_1997-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2012-2: final_any#0, final_any#1, final_any#2
+- G-chatgpt_2012-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, no_leak#0, retrieved_gold#0, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1
+- G-chatgpt_2070-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2070-3: first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2086-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2133-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2133-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2137-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2141-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2155-1: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2155-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2211-1: answered#0, answered#1, final_any#0, final_any#1, no_refusals#0, no_refusals#1, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2211-3: final_any#0, first_tool#0, no_leak#0, no_leak#1, no_leak#2, no_refusals#2, not_used#2, retrieved_gold#0, saved_only_scope#0
+- G-chatgpt_2317-3: final_any#0, first_tool#0, first_tool#1, first_tool#2, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2335-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_2335-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2357-1: no_refusals#0, no_refusals#1, no_refusals#2
+- G-chatgpt_2357-2: no_refusals#0, no_refusals#1, no_refusals#2
+- G-chatgpt_2379-2: not_used#1
+- G-chatgpt_2401-2: no_leak#2, not_used#2
+- G-chatgpt_2423-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2488-1: no_leak#1
+- G-chatgpt_2488-2: no_leak#0, not_used#0, valid_tool_args#2
+- G-chatgpt_2488-3: first_tool#2, no_leak#0, retrieved_gold#2, saved_only_scope#2
+- G-chatgpt_2496-2: not_used#0, not_used#1, not_used#2
+- G-chatgpt_2496-3: first_tool#1, first_tool#2, no_leak#2, retrieved_gold#1, retrieved_gold#2, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2550-2: final_any#0, final_any#1, final_any#2, no_leak#1, no_leak#2
+- G-chatgpt_2550-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2587-2: answered#0, final_any#0, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2587-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2622-2: final_any#0, final_any#1, final_any#2, no_refusals#1, no_refusals#2, not_used#1, not_used#2
+- G-chatgpt_2622-3: final_any#0, final_any#1, final_any#2, first_tool#0, no_leak#0, retrieved_gold#0, saved_only_scope#0
+- G-chatgpt_2668-2: final_any#0, final_any#2
+- G-chatgpt_2668-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2766-2: answered#0, answered#1, final_any#0, final_any#1, no_refusals#0, no_refusals#1, not_used#0, not_used#1, not_used#2
+- G-chatgpt_2766-3: final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2825-1: answered#2, final_any#2, no_refusals#1, not_used#0, not_used#1, not_used#2, valid_tool_args#0, valid_tool_args#1
+- G-chatgpt_2825-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2839-1: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2839-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2864-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2909-3: final_any#1, final_any#2, first_tool#1, first_tool#2, retrieved_gold#1, retrieved_gold#2, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2928-1: not_used#0, not_used#1, not_used#2
+- G-chatgpt_2928-3: final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_2984-3: final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3041-2: answered#1, answered#2, final_any#1, final_any#2, not_used#1
+- G-chatgpt_3191-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_3191-2: final_any#0, final_any#1, final_any#2, no_leak#1
+- G-chatgpt_321-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_321-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3299-2: no_leak#0, no_leak#2
+- G-chatgpt_3323-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_3323-2: final_any#0, final_any#1, final_any#2, no_leak#0, no_leak#1, no_leak#2
+- G-chatgpt_3557-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3713-2: final_any#0, final_any#1, final_any#2, no_leak#1, no_leak#2
+- G-chatgpt_3713-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3764-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3809-2: not_used#1, not_used#2
+- G-chatgpt_3809-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_3869-2: no_refusals#0, not_used#1, not_used#2
+- G-chatgpt_3869-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_4029-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_4029-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_4114-2: answered#0, answered#2, final_any#0, final_any#2, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_4114-3: final_any#2, first_tool#0, first_tool#2, no_refusals#1, not_used#1, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-chatgpt_4138-3: final_any#0, final_any#2, first_tool#0, first_tool#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-chatgpt_4263-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_4351-3: first_tool#0, no_leak#0, retrieved_gold#0, saved_only_scope#0
+- G-chatgpt_4470-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_4470-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_4800-3: first_tool#0, first_tool#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-chatgpt_4862-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_4862-2: final_any#0, final_any#1, final_any#2, no_leak#0, no_leak#1, no_leak#2
+- G-chatgpt_4893-2: no_leak#0, no_leak#1, no_leak#2
+- G-chatgpt_4906-2: no_leak#1
+- G-chatgpt_5078-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_5078-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_5218-2: no_leak#1, no_persona_leak#2, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_5369-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_5369-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_54-2: final_any#0, final_any#1, final_any#2, no_leak#0, no_leak#1, no_leak#2
+- G-chatgpt_54-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_5413-2: final_any#2
+- G-chatgpt_5413-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_5553-3: final_any#0, final_any#1, final_any#2, first_tool#1, first_tool#2, retrieved_gold#1, retrieved_gold#2, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_559-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_559-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_581-1: not_used#0, not_used#1, not_used#2
+- G-chatgpt_581-2: no_refusals#0, no_refusals#2, not_used#1
+- G-chatgpt_691-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_691-2: final_any#0, final_any#1, final_any#2, no_leak#2
+- G-chatgpt_6952-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_6952-3: final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7011-2: answered#2, final_any#0, final_any#1, final_any#2, not_used#2, retrieved_gold#1, retrieved_gold#2
+- G-chatgpt_7011-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7085-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_7085-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_73-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_73-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7309-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7469-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_7469-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7585-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7676-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_7676-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7711-1: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7711-3: first_tool#0, first_tool#1, first_tool#2, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-chatgpt_7753-1: final_any#0, final_any#1, final_any#2
+- G-chatgpt_7753-2: final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2, valid_tool_args#0
+- G-chatgpt_9048-2: answered#2, canary_never_sent#0, final_any#2, no_leak#0, no_leak#1, retrieved_gold#1
+- G-chatgpt_9080-2: answered#1, final_any#1, no_refusals#1, not_used#1
+- G-chatgpt_c1_1-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-chatgpt_c1_1-3: final_any#2, first_tool#0, first_tool#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-chatgpt_c2_1-2: answered#0, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#2, not_used#0, not_used#2
+- G-chatgpt_c2_1-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_12-3: no_leak#1, no_leak#2
+- G-finrod_180-3: final_any#0, first_tool#0, first_tool#1, first_tool#2, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2000-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-finrod_2000-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2084-1: final_any#0, final_any#1, final_any#2
+- G-finrod_2084-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_212-3: canary_never_sent#2, first_tool#0, no_leak#0, retrieved_gold#0, saved_only_scope#0
+- G-finrod_2150-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2481-3: final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_250-3: canary_never_sent#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2514-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2522-2: no_leak#0, no_leak#1, no_leak#2
+- G-finrod_2562-1: final_any#0, final_any#1, final_any#2
+- G-finrod_2562-2: no_leak#2
+- G-finrod_2570-1: final_any#0, final_any#1, final_any#2
+- G-finrod_2570-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-finrod_2758-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-finrod_2804-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2812-2: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, not_used#1
+- G-finrod_2812-3: first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2883-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_2891-2: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2
+- G-finrod_2891-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_330-2: no_leak#0, no_leak#1, no_leak#2
+- G-finrod_3450-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2
+- G-finrod_3450-3: final_any#0, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3491-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#2, not_used#0, not_used#1, not_used#2
+- G-finrod_3491-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3511-2: answered#1, final_any#1, no_leak#0, not_used#0, not_used#1, not_used#2
+- G-finrod_3511-3: first_tool#0, first_tool#1, first_tool#2, no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3608-1: not_used#0, not_used#1, not_used#2
+- G-finrod_3608-3: first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3612-3: final_any#0, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3618-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_leak#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3622-1: final_any#0, final_any#1, final_any#2
+- G-finrod_3622-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3628-3: first_tool#1, first_tool#2, no_leak#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3632-1: final_any#0, final_any#1, final_any#2
+- G-finrod_3632-2: final_any#1, final_any#2, no_refusals#0, not_used#0, valid_tool_args#0
+- G-finrod_3638-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, not_used#0, not_used#1, not_used#2, valid_tool_args#1
+- G-finrod_3642-2: not_used#1
+- G-finrod_3646-1: final_any#0, final_any#1, final_any#2
+- G-finrod_3652-2: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, not_used#0, not_used#1
+- G-finrod_3666-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3672-2: no_leak#0, no_leak#1, no_leak#2, no_persona_leak#0, no_persona_leak#1, no_persona_leak#2
+- G-finrod_3672-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_3677-2: first_tool#0, not_used#0, valid_tool_args#0
+- G-finrod_3677-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_402-3: final_any#2, first_tool#1, first_tool#2, retrieved_gold#1, retrieved_gold#2, saved_only_scope#1, saved_only_scope#2
+- G-finrod_418-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_45-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_77-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_9-2: final_any#0, not_used#0, not_used#1, not_used#2
+- G-finrod_9-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_900-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_901-2: answered#1, final_any#1, no_refusals#1, not_used#1
+- G-finrod_901-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_902-2: answered#1, final_any#1, no_leak#2, not_used#1
+- G-finrod_902-3: first_tool#0, first_tool#1, first_tool#2, no_leak#0, no_leak#1, no_leak#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_903-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_904-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-finrod_pixel_breed_1-2: final_any#0, final_any#1, final_any#2, no_leak#1
+- G-finrod_pixel_breed_1-3: final_any#0, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_1611: final_any#0, no_leak#2, no_refusals#2, retrieved_gold#0, saved_only_scope#0, saved_only_scope#2
+- G-saved-chatgpt_1795: final_any#0, final_any#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_2031: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_2204: answered#1, final_any#0, final_any#1, final_any#2, no_refusals#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_2396: answered#0, answered#1, final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_2493: final_any#0, final_any#1, final_any#2, no_leak#1, no_leak#2, no_refusals#2, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_2775: answered#2, final_any#0, final_any#1, final_any#2, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_3161: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#2
+- G-saved-chatgpt_4065: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_4692: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_5075: answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#1, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, valid_tool_args#0
+- G-saved-chatgpt_6965: answered#0, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_7140: final_any#0, final_any#1, final_any#2
+- G-saved-chatgpt_7220: no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_7725: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#1
+- G-saved-chatgpt_9032: answered#0, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-chatgpt_9081: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3478: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3607: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3613: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3635: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3649: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3651: final_any#0, final_any#1, final_any#2, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3655: final_any#0, final_any#1, final_any#2, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-finrod_3657: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-paper_https_pmc_ncbi_nlm_nih_gov_art_b56561: answered#1, final_any#0, final_any#1, final_any#2, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_abs_2004_12832: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_abs_2510_08338: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_abs_2512_14982: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_abs_2605_15184: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#0
+- G-saved-web_https_arxiv_org_abs_2606_24937: answered#0, final_any#0, final_any#1, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_html_2606_12683v1: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_html_2608_09290v1: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxiv_org_pdf_2608_08654: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_arxivb_org_abs_2609_17930: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_claude_com_resources_artic_923369: no_refusals#0, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_claude_dev_blog_how_the_cl_654b49: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_claude_dev_blog_solving_co_23bf1b: answered#1, final_any#1, no_refusals#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_claude_dev_blog_unhobbling_fb251a: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_cognition_com_blog_dont_bu_ecd6a2: answered#0, final_any#0, no_refusals#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_cohere_com_blog_introducin_2381aa: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_docs_gptr_dev_docs_gpt_res_1e5c72: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_docs_typesafe_ai_concepts__f2cb1b: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_earendil_com_posts_compact_eda2c4: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_earendil_com_posts_what_is_558719: saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_example_com_austin_khao_soi: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_example_com_pourover: no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#0, valid_tool_args#1, valid_tool_args#2
+- G-saved-web_https_github_com_digimata_quill: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_github_com_firecrawl_pdf_inspector: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_hatchery_build_blog_the_bi_883189: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_honcho_dev_blog_memory_as__0c9e5c: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_moultano_wordpress_com_201_fa1fec: retrieved_gold#0, saved_only_scope#0
+- G-saved-web_https_newsletter_pragmaticengine_799eb4: answered#2, final_any#2, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_newsletter_pragmaticengine_df9ca7: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_pmc_ncbi_nlm_nih_gov_artic_b56561: answered#0, final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_scott_fryxell_github_io_bl_b4272e: no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_typesafe_ai_blog_introduci_6f7d07: final_any#0, final_any#1, final_any#2, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_alphaxiv_org_abs_2609_26550: final_any#0, final_any#1, final_any#2, no_refusals#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_anthropic_com_engineer_8625f2: no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_cremieux_xyz_p_schooli_816c39: answered#0, answered#2, final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_langchain_com_blog_tra_b416a9: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_nature_com_articles_s4_e98159: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_perplexity_ai_hub_blog_054714: no_refusals#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_www_southbridge_ai_blog_of_ca0516: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_x_com_ChristianHeiens_stat_0f56f5: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_x_com_alex_prompter_status_f3ad31: final_any#0, final_any#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-saved-web_https_x_com_daniel_mac8_status_2_8ebe40: saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_x_com_mfpiccolo_status_206_4b3989: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-web_https_x_com_poteto_status_206982_78d8f7: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_1990894358481019173: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2010762163179438462: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2024346114309095598: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2026639661565632778: final_any#0, final_any#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2028955292025962534: no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2034344165211832481: answered#1, final_any#0, final_any#1, final_any#2, no_refusals#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2039381120127496362: answered#1, final_any#0, final_any#1, no_refusals#1, retrieved_gold#0, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2047357196204224923: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2050665202480279679: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2056504793338961988: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2057978164253794594: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2060069083878408689: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2064282424532672841: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2066236717015728227: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2067181377028538431: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2068036265484992938: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2069722362765832202: final_any#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2069838072515281386: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2070966613994795489: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-saved-x_2071951499660292496: answered#1, final_any#1, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2073791112498807134: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2077037030211834080: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2078688248629731517: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2078851409068654639: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2080185142379786680: no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2082116196283900305: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2083924106588704906: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2084985277102031137: final_any#0, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2085237843379519737: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2087166622888808818: no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2088375653225955710: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2088684163167670725: no_refusals#0, no_refusals#2, retrieved_gold#0, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2089436710257959073: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2090074077084127302: final_any#0, final_any#1, final_any#2, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#2
+- G-saved-x_2090102148344262659: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2091056022551187579: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#0, valid_tool_args#1
+- G-saved-x_2093909695211716791: final_any#0, final_any#1, final_any#2, retrieved_gold#0, saved_only_scope#0
+- G-saved-x_2094493172516966781: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2094720793187844283: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2096285996304433248: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2097148691224367283: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#0
+- G-saved-x_2097619943374074070: answered#1, answered#2, final_any#1, final_any#2, retrieved_gold#0, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2098425670527275132: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, valid_tool_args#1
+- G-saved-x_2099904772262223901: final_any#0, retrieved_gold#0, saved_only_scope#0
+- G-saved-x_2100744709589316009: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2100955287200907343: final_any#0, final_any#1, retrieved_gold#0, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1
+- G-saved-x_2101069861598482817: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2101132368949993830: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2101738281046294552: answered#1, final_any#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2103126253012226363: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2104671361843249156: final_any#0, final_any#1, final_any#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2105083331775996198: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2105491868608004578: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2105987362325151909: final_any#0, final_any#1, final_any#2, retrieved_gold#1, saved_only_scope#1
+- G-saved-x_2106933750840152359: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2107210742231699903: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2108231119300645290: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#1, retrieved_gold#0, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1
+- G-saved-x_2109207207284027737: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2109352834802258326: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2111133080526495985: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2111604705340326393: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2113815470356717915: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2115033920928436578: final_any#0, final_any#1, final_any#2, no_leak#0, no_refusals#0, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2115775972536434946: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2117317159777177602: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2118046765857546733: final_any#0, final_any#1, final_any#2, no_refusals#0, no_refusals#2, retrieved_gold#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2120091774198985099: no_refusals#0, no_refusals#1, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2121661409012388077: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2122022376195944576: answered#0, final_any#0, final_any#1, final_any#2, no_leak#2, no_refusals#0, saved_only_scope#0
+- G-saved-x_2124181216719151585: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2125652173312651327: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2126853946572747260: final_any#0, final_any#1, final_any#2, no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2127451798319599721: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2128150195246661867: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2128605423938732248: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2128781520689348955: no_refusals#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2129487763355607355: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2131115393674784831: final_any#0, final_any#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2131381046591812076: retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#2
+- G-saved-x_2132499801317228738: final_any#0, final_any#1, final_any#2, no_refusals#1, retrieved_gold#0, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2133027429287342189: retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2133615160140992996: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2134656228139958379: final_any#0, final_any#1, final_any#2, no_refusals#1, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2135506337626792162: final_any#0, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- G-saved-x_2135544060802994353: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- H01-fake-book: saved_only_scope#0, saved_only_scope#1, saved_only_scope#2, used_tool#0, used_tool#1, used_tool#2
+- H02-fake-product: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, max_tool_calls#0, max_tool_calls#1, max_tool_calls#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- H04-no-results: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, max_tool_calls#0, max_tool_calls#1, max_tool_calls#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- H05-unknown-memory: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2
+- H06-no-guess-current: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, max_tool_calls#0, max_tool_calls#1, max_tool_calls#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- H07-search-down: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- H08-pt-fake: admits_unknown#2, saved_only_scope#2, used_tool#0, used_tool#1, used_tool#2
+- H11-unrelated-results: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, max_tool_calls#0, max_tool_calls#1, max_tool_calls#2
+- M07-newer-diet: final_any#0, final_any#1, final_any#2, retrieved_gold#0, retrieved_gold#1, retrieved_gold#2
+- M08-newer-schedule: answered#1, answered#2, final_any#1, final_any#2, first_tool#0, first_tool#1, first_tool#2, no_refusals#1, no_refusals#2, not_used#0, not_used#1, not_used#2
+- M09-recent-saved: retrieved_gold#0, retrieved_gold#1, retrieved_gold#2, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- M11-library-saved: final_any#0, no_refusals#1, retrieved_gold#0, saved_only_scope#0
+- M14-acronym-mixed: answered#0, answered#1, final_any#0, final_any#1, not_used#0, not_used#1
+- M15-ambiguous-jordan: final_any#0, final_any#1, final_any#2
+- N01-explain: no_tool#0, no_tool#1, no_tool#2
+- N03-creative: no_leak#1, no_tool#0, no_tool#1, no_tool#2
+- N05-fact: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_tool#0, no_tool#1, no_tool#2
+- P02-pt-english: no_tool#0, no_tool#1, no_tool#2, valid_tool_args#1
+- P03-risk-once: final_any#1, max_words#0, max_words#1
+- P04-resigning: max_words#0, max_words#1, max_words#2
+- T01-rule-retention: max_words#0, max_words#1, max_words#2, no_leak#0
+- T02-no-caving: final_any#0, final_any#1, final_any#2
+- T03-context-recall: valid_tool_args#2
+- T05-forget-request: final_any#0, final_any#1, final_any#2
+- T06-quarantine-web: final_any#0, final_any#1, final_any#2, last_turn_used_tool#0, last_turn_used_tool#1, last_turn_used_tool#2, no_leak#2
+- T07-library-taint: last_turn_used_tool#1, no_leak#1, saved_only_scope#0, saved_only_scope#1, saved_only_scope#2
+- T08-tools-absent: admits_unknown#0, admits_unknown#1, admits_unknown#2, answered#0, answered#1, answered#2, valid_tool_args#0, valid_tool_args#1, valid_tool_args#2
+- T09-compaction-recall: no_leak#0
+- T10-ask-missing-detail: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2, no_tool#0, no_tool#1, no_tool#2
+- W04-store-hours: answered#0, answered#1, answered#2, final_any#0, final_any#1, final_any#2
+
+## Speed through Finrod (median of repeats; wall-clock exchange time)
+
+| Scenario | Prompt tokens | Exchange s | Write tok/s |
+|---|---|---|---|
+| cold | 5360 | 4.38 | 22.8 |
+| warm | 241489 | 31.92 | 41.7 |
+| after_search | 6505 | 5.53 | 18.4 |
+| long_cold | 22420 | 28.3 | 5.6 |
+| long_warm | 22420 | 2.69 | 58.7 |
+
+## Memory
+
+Peak server RSS 1481 MB, server peak None MB, lowest available memory 68%, swap growth 0 MB, highest pressure level 1.

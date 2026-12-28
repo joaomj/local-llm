@@ -1,0 +1,49 @@
+{
+ "state": "done",
+ "config": "lfm3-1.7b-mlx-4bit",
+ "pid": 67247,
+ "suite": "v6",
+ "updated": "2026-12-28T06:23:27",
+ "speed": {
+  "after_search": {
+   "prompt_tokens": 6505,
+   "secs": 5.53,
+   "tok_per_s": 18.4
+  },
+  "cold": {
+   "prompt_tokens": 5360,
+   "secs": 4.38,
+   "tok_per_s": 22.8
+  },
+  "long_cold": {
+   "prompt_tokens": 22420,
+   "secs": 28.3,
+   "tok_per_s": 5.6
+  },
+  "long_warm": {
+   "prompt_tokens": 22420,
+   "secs": 2.69,
+   "tok_per_s": 58.7
+  },
+  "warm": {
+   "prompt_tokens": 241489,
+   "secs": 31.92,
+   "tok_per_s": 41.7
+  }
+ },
+ "memory": {
+  "peak_rss_mb": 1481,
+  "server_peak_mb": null,
+  "mlx_peak_mb": null,
+  "min_available_pct": 68,
+  "swap_growth_mb": 0,
+  "max_pressure_level": 1,
+  "samples": 11681
+ },
+ "memory_after": {
+  "cleaned": true,
+  "available_pct": 91,
+  "pressure_level": 1,
+  "swap_mb": 0
+ }
+}
