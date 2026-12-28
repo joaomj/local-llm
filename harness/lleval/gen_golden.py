@@ -77,8 +77,9 @@ def cases_for(rows, limit=None):
         questions = [
             "what did I tell you about %s?" % " ".join(kws[:2]),
             "remind me about %s %s" % (kws[0], kws[1] if len(kws) > 1 else ""),
+            "do you remember that thing about %s?" % " ".join(kws[:2]),
         ]
-        for n, q in enumerate(questions[:1] if i % 2 else questions):
+        for n, q in enumerate(questions):
             out.append({
                 "id": "G-%s-%d" % (sid, n + 1), "group": "M",
                 "turns": [{"text": q}],

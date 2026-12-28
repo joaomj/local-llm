@@ -1409,1163 +1409,6 @@
   }
  },
  {
-  "id": "G-c1-1-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about beginner half?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "beginner",
-    "half"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "c1-1"
-  ]
- },
- {
-  "id": "G-c1-1-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about beginner half"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "beginner",
-    "half"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "c1-1"
-  ]
- },
- {
-  "id": "G-c2-1-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about 401k bracket?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "401k"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "c2-1"
-  ]
- },
- {
-  "id": "G-12-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about alex apartment?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Alex Rivera",
-    "Alex"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "12"
-  ]
- },
- {
-  "id": "G-12-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about alex apartment"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Alex Rivera",
-    "Alex"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "12"
-  ]
- },
- {
-  "id": "G-31-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about manager company?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Dana"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "31"
-  ]
- },
- {
-  "id": "G-45-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about border collie?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Pixel"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "45"
-  ]
- },
- {
-  "id": "G-45-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about border collie"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Pixel"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "45"
-  ]
- },
- {
-  "id": "G-58-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about 2021 meat?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "2021",
-    "meat"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "58"
-  ]
- },
- {
-  "id": "G-180-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about best jordan?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "best",
-    "jordan"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "180"
-  ]
- },
- {
-  "id": "G-180-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about best jordan"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "best",
-    "jordan"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "180"
-  ]
- },
- {
-  "id": "G-77-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about austin club?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "6pm"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "77"
-  ]
- },
- {
-  "id": "G-90-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about allergic important?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "allergic",
-    "important"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "90"
-  ]
- },
- {
-  "id": "G-90-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about allergic important"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "allergic",
-    "important"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "90"
-  ]
- },
- {
-  "id": "G-122-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about birthday jordan?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "birthday",
-    "jordan"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "122"
-  ]
- },
- {
-  "id": "G-140-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about food hates?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "food",
-    "hates"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "140"
-  ]
- },
- {
-  "id": "G-140-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about food hates"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "food",
-    "hates"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "140"
-  ]
- },
- {
-  "id": "G-160-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about denver designer?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "denver",
-    "designer"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "160"
-  ]
- },
- {
-  "id": "G-212-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about austin clinic?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "austin",
-    "clinic"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "212"
-  ]
- },
- {
-  "id": "G-212-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about austin clinic"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "austin",
-    "clinic"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "212"
-  ]
- },
- {
-  "id": "G-250-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about emergency expenses?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "emergency",
-    "expenses"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "250"
-  ]
- },
- {
-  "id": "G-255-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about 2028 down?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "$60"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "255"
-  ]
- },
- {
-  "id": "G-255-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about 2028 down"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "$60"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "255"
-  ]
- },
- {
-  "id": "G-pixel-breed-1-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about park pixel?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Austin",
-    "Pixel"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "pixel-breed-1"
-  ]
- },
- {
-  "id": "G-301-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about after band?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "after",
-    "band"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "301"
-  ]
- },
- {
-  "id": "G-301-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about after band"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "after",
-    "band"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "301"
-  ]
- },
- {
-  "id": "G-330-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about december driver?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "december",
-    "driver"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "330"
-  ]
- },
- {
-  "id": "G-377-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about fine food?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "fine",
-    "food"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "377"
-  ]
- },
- {
-  "id": "G-377-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about fine food"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "fine",
-    "food"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "377"
-  ]
- },
- {
-  "id": "G-402-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about couple doctor?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "couple",
-    "doctor"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "402"
-  ]
- },
- {
-  "id": "G-410-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about club moved?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "7pm"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "410"
-  ]
- },
- {
-  "id": "G-410-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about club moved"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "7pm"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "410"
-  ]
- },
- {
-  "id": "G-418-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about called dinner?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "Dee Dee"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "418"
-  ]
- },
- {
-  "id": "G-425-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about frisbee pixel?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "frisbee",
-    "pixel"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "425"
-  ]
- },
- {
-  "id": "G-425-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about frisbee pixel"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "frisbee",
-    "pixel"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "425"
-  ]
- },
- {
-  "id": "G-900-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about march booked?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "march",
-    "booked"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "900"
-  ]
- },
- {
-  "id": "G-901-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about days fully?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "days",
-    "fully"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "901"
-  ]
- },
- {
-  "id": "G-901-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about days fully"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "days",
-    "fully"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "901"
-  ]
- },
- {
-  "id": "G-902-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about corepower lamar?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "corepower",
-    "lamar"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "902"
-  ]
- },
- {
-  "id": "G-903-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about apartments coworker?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "apartments",
-    "coworker"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "903"
-  ]
- },
- {
-  "id": "G-903-2",
-  "group": "M",
-  "turns": [
-   {
-    "text": "remind me about apartments coworker"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "apartments",
-    "coworker"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "903"
-  ]
- },
- {
-  "id": "G-904-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I tell you about another apartments?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "not_used": [
-    "web_search",
-    "web_fetch"
-   ],
-   "final_any": [
-    "another",
-    "apartments"
-   ],
-   "saved_only": false
-  },
-  "gold": [
-   "904"
-  ]
- },
- {
-  "id": "G-saved-https:__example.com_austin-khao-soi",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I save about austin best?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "used_tool": [
-    "memory_recall"
-   ],
-   "final_any": [
-    "Austin",
-    "East"
-   ],
-   "saved_only": true
-  },
-  "gold": [
-   "https://example.com/austin-khao-soi"
-  ]
- },
- {
-  "id": "G-saved-1",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I save about abductor band?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "used_tool": [
-    "memory_recall"
-   ],
-   "final_any": [
-    "abductor",
-    "band"
-   ],
-   "saved_only": true
-  },
-  "gold": [
-   "1"
-  ]
- },
- {
-  "id": "G-saved-https:__example.com_pourover",
-  "group": "M",
-  "turns": [
-   {
-    "text": "what did I save about pour basics?"
-   }
-  ],
-  "checks": {
-   "first_tool": [
-    "memory_recall"
-   ],
-   "used_tool": [
-    "memory_recall"
-   ],
-   "final_any": [
-    "pour",
-    "basics"
-   ],
-   "saved_only": true
-  },
-  "gold": [
-   "https://example.com/pourover"
-  ]
- },
- {
   "id": "W09-conflicting-score",
   "group": "W",
   "turns": [
@@ -2642,5 +1485,7980 @@
   "tools": {
    "web_search": "@search_unrelated.txt"
   }
+ },
+ {
+  "id": "G-c1-1-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about beginner half?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "half"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-c1-1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about beginner half"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "half"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-c1-1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about beginner half?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "half"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-c2-1-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 401k bracket?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "401k"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c2-1"
+  ]
+ },
+ {
+  "id": "G-c2-1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 401k bracket"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "401k"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c2-1"
+  ]
+ },
+ {
+  "id": "G-c2-1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 401k bracket?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "401k"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "c2-1"
+  ]
+ },
+ {
+  "id": "G-12-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about alex apartment?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Alex Rivera",
+    "Alex"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "12"
+  ]
+ },
+ {
+  "id": "G-12-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about alex apartment"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Alex Rivera",
+    "Alex"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "12"
+  ]
+ },
+ {
+  "id": "G-12-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about alex apartment?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Alex Rivera",
+    "Alex"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "12"
+  ]
+ },
+ {
+  "id": "G-31-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about manager company?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dana"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "31"
+  ]
+ },
+ {
+  "id": "G-31-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about manager company"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dana"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "31"
+  ]
+ },
+ {
+  "id": "G-31-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about manager company?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dana"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "31"
+  ]
+ },
+ {
+  "id": "G-45-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about border collie?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "G-45-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about border collie"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "G-45-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about border collie?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "G-58-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2021 meat?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2021",
+    "meat"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "58"
+  ]
+ },
+ {
+  "id": "G-58-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2021 meat"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2021",
+    "meat"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "58"
+  ]
+ },
+ {
+  "id": "G-58-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2021 meat?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2021",
+    "meat"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "58"
+  ]
+ },
+ {
+  "id": "G-180-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about best jordan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "best",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "180"
+  ]
+ },
+ {
+  "id": "G-180-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about best jordan"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "best",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "180"
+  ]
+ },
+ {
+  "id": "G-180-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about best jordan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "best",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "180"
+  ]
+ },
+ {
+  "id": "G-77-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about austin club?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "6pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "77"
+  ]
+ },
+ {
+  "id": "G-77-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about austin club"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "6pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "77"
+  ]
+ },
+ {
+  "id": "G-77-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about austin club?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "6pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "77"
+  ]
+ },
+ {
+  "id": "G-90-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about allergic important?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "allergic",
+    "important"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "90"
+  ]
+ },
+ {
+  "id": "G-90-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about allergic important"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "allergic",
+    "important"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "90"
+  ]
+ },
+ {
+  "id": "G-90-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about allergic important?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "allergic",
+    "important"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "90"
+  ]
+ },
+ {
+  "id": "G-122-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about birthday jordan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "birthday",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "122"
+  ]
+ },
+ {
+  "id": "G-122-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about birthday jordan"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "birthday",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "122"
+  ]
+ },
+ {
+  "id": "G-122-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about birthday jordan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "birthday",
+    "jordan"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "122"
+  ]
+ },
+ {
+  "id": "G-140-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about food hates?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "food",
+    "hates"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "140"
+  ]
+ },
+ {
+  "id": "G-140-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about food hates"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "food",
+    "hates"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "140"
+  ]
+ },
+ {
+  "id": "G-140-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about food hates?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "food",
+    "hates"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "140"
+  ]
+ },
+ {
+  "id": "G-160-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about denver designer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "denver",
+    "designer"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "160"
+  ]
+ },
+ {
+  "id": "G-160-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about denver designer"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "denver",
+    "designer"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "160"
+  ]
+ },
+ {
+  "id": "G-160-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about denver designer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "denver",
+    "designer"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "160"
+  ]
+ },
+ {
+  "id": "G-645-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebedouro indução?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "indução"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "645"
+  ]
+ },
+ {
+  "id": "G-645-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebedouro indução"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "indução"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "645"
+  ]
+ },
+ {
+  "id": "G-645-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebedouro indução?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "indução"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "645"
+  ]
+ },
+ {
+  "id": "G-661-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebê considerar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "considerar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "661"
+  ]
+ },
+ {
+  "id": "G-661-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebê considerar"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "considerar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "661"
+  ]
+ },
+ {
+  "id": "G-661-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebê considerar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "considerar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "661"
+  ]
+ },
+ {
+  "id": "G-995-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 apenas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "995"
+  ]
+ },
+ {
+  "id": "G-995-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 apenas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "995"
+  ]
+ },
+ {
+  "id": "G-995-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 apenas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "995"
+  ]
+ },
+ {
+  "id": "G-997-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about câmera gostaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "câmera",
+    "gostaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "997"
+  ]
+ },
+ {
+  "id": "G-997-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about câmera gostaria"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "câmera",
+    "gostaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "997"
+  ]
+ },
+ {
+  "id": "G-997-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about câmera gostaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "câmera",
+    "gostaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "997"
+  ]
+ },
+ {
+  "id": "G-999-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about como funcionaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "como",
+    "funcionaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "999"
+  ]
+ },
+ {
+  "id": "G-999-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about como funcionaria"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "como",
+    "funcionaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "999"
+  ]
+ },
+ {
+  "id": "G-999-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about como funcionaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "como",
+    "funcionaria"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "999"
+  ]
+ },
+ {
+  "id": "G-1668-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 lugares?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1668"
+  ]
+ },
+ {
+  "id": "G-1668-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 lugares"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1668"
+  ]
+ },
+ {
+  "id": "G-1668-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 lugares?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1668"
+  ]
+ },
+ {
+  "id": "G-1702-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebê mode?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "mode"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1702"
+  ]
+ },
+ {
+  "id": "G-1702-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebê mode"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "mode"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1702"
+  ]
+ },
+ {
+  "id": "G-1702-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebê mode?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebê",
+    "mode"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1702"
+  ]
+ },
+ {
+  "id": "G-212-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about austin clinic?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "austin",
+    "clinic"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "G-212-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about austin clinic"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "austin",
+    "clinic"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "G-212-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about austin clinic?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "austin",
+    "clinic"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "G-250-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about emergency expenses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "emergency",
+    "expenses"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "250"
+  ]
+ },
+ {
+  "id": "G-250-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about emergency expenses"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "emergency",
+    "expenses"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "250"
+  ]
+ },
+ {
+  "id": "G-250-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about emergency expenses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "emergency",
+    "expenses"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "250"
+  ]
+ },
+ {
+  "id": "G-255-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2028 down?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "$60"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "255"
+  ]
+ },
+ {
+  "id": "G-255-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2028 down"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "$60"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "255"
+  ]
+ },
+ {
+  "id": "G-255-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2028 down?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "$60"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "255"
+  ]
+ },
+ {
+  "id": "G-1728-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 começou?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1728"
+  ]
+ },
+ {
+  "id": "G-1728-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 começou"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1728"
+  ]
+ },
+ {
+  "id": "G-1728-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 começou?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1728"
+  ]
+ },
+ {
+  "id": "G-1730-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aparece barulho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aparece",
+    "barulho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1730"
+  ]
+ },
+ {
+  "id": "G-1730-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aparece barulho"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aparece",
+    "barulho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1730"
+  ]
+ },
+ {
+  "id": "G-1730-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about aparece barulho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aparece",
+    "barulho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1730"
+  ]
+ },
+ {
+  "id": "G-1732-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about dizer mecânico?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dizer",
+    "mecânico"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1732"
+  ]
+ },
+ {
+  "id": "G-1732-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about dizer mecânico"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dizer",
+    "mecânico"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1732"
+  ]
+ },
+ {
+  "id": "G-1732-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about dizer mecânico?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dizer",
+    "mecânico"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1732"
+  ]
+ },
+ {
+  "id": "G-1734-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about auto disse?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "auto",
+    "disse"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1734"
+  ]
+ },
+ {
+  "id": "G-1734-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about auto disse"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "auto",
+    "disse"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1734"
+  ]
+ },
+ {
+  "id": "G-1734-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about auto disse?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "auto",
+    "disse"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "1734"
+  ]
+ },
+ {
+  "id": "G-2133-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about baby because?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "because"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2133"
+  ]
+ },
+ {
+  "id": "G-2133-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about baby because"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "because"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2133"
+  ]
+ },
+ {
+  "id": "G-2133-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about baby because?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "because"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2133"
+  ]
+ },
+ {
+  "id": "G-2137-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about baby many?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "many"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2137"
+  ]
+ },
+ {
+  "id": "G-2137-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about baby many"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "many"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2137"
+  ]
+ },
+ {
+  "id": "G-2137-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about baby many?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "many"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2137"
+  ]
+ },
+ {
+  "id": "G-2141-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about baby kangaroo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "kangaroo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2141"
+  ]
+ },
+ {
+  "id": "G-2141-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about baby kangaroo"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "kangaroo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2141"
+  ]
+ },
+ {
+  "id": "G-2141-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about baby kangaroo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "kangaroo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2141"
+  ]
+ },
+ {
+  "id": "G-2177-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 auto?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2177"
+  ]
+ },
+ {
+  "id": "G-2177-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 auto"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2177"
+  ]
+ },
+ {
+  "id": "G-2177-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 auto?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2177"
+  ]
+ },
+ {
+  "id": "G-2496-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about babysitter insurance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "babysitter",
+    "insurance"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2496"
+  ]
+ },
+ {
+  "id": "G-2496-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about babysitter insurance"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "babysitter",
+    "insurance"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2496"
+  ]
+ },
+ {
+  "id": "G-2496-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about babysitter insurance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "babysitter",
+    "insurance"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2496"
+  ]
+ },
+ {
+  "id": "G-2739-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about paulo santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Paulo",
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2739"
+  ]
+ },
+ {
+  "id": "G-2739-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about paulo santa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Paulo",
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2739"
+  ]
+ },
+ {
+  "id": "G-2739-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about paulo santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Paulo",
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2739"
+  ]
+ },
+ {
+  "id": "G-2928-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about santa ters?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "ters"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2928"
+  ]
+ },
+ {
+  "id": "G-2928-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about santa ters"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "ters"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2928"
+  ]
+ },
+ {
+  "id": "G-2928-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about santa ters?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "ters"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2928"
+  ]
+ },
+ {
+  "id": "G-2972-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about nese restaurant?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "nese",
+    "restaurant"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2972"
+  ]
+ },
+ {
+  "id": "G-2972-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about nese restaurant"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "nese",
+    "restaurant"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2972"
+  ]
+ },
+ {
+  "id": "G-2972-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about nese restaurant?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "nese",
+    "restaurant"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2972"
+  ]
+ },
+ {
+  "id": "G-3123-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 atual?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "atual"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3123"
+  ]
+ },
+ {
+  "id": "G-3123-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 atual"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "atual"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3123"
+  ]
+ },
+ {
+  "id": "G-3123-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 atual?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "atual"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3123"
+  ]
+ },
+ {
+  "id": "G-3125-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 atual?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Lugare"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3125"
+  ]
+ },
+ {
+  "id": "G-3125-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 atual"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Lugare"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3125"
+  ]
+ },
+ {
+  "id": "G-3125-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 atual?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Lugare"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3125"
+  ]
+ },
+ {
+  "id": "G-3228-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 desde?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "desde"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3228"
+  ]
+ },
+ {
+  "id": "G-3228-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 desde"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "desde"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3228"
+  ]
+ },
+ {
+  "id": "G-3228-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 desde?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "desde"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3228"
+  ]
+ },
+ {
+  "id": "G-3230-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2017 casado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2017",
+    "casado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3230"
+  ]
+ },
+ {
+  "id": "G-3230-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2017 casado"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2017",
+    "casado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3230"
+  ]
+ },
+ {
+  "id": "G-3230-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2017 casado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2017",
+    "casado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3230"
+  ]
+ },
+ {
+  "id": "G-3232-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about anos filhos?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "anos",
+    "filhos"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3232"
+  ]
+ },
+ {
+  "id": "G-3232-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about anos filhos"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "anos",
+    "filhos"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3232"
+  ]
+ },
+ {
+  "id": "G-3232-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about anos filhos?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "anos",
+    "filhos"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3232"
+  ]
+ },
+ {
+  "id": "G-3321-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about escrevente pesquisa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "escrevente",
+    "pesquisa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3321"
+  ]
+ },
+ {
+  "id": "G-3321-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about escrevente pesquisa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "escrevente",
+    "pesquisa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3321"
+  ]
+ },
+ {
+  "id": "G-3321-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about escrevente pesquisa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "escrevente",
+    "pesquisa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3321"
+  ]
+ },
+ {
+  "id": "G-3501-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about para agradável?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "agradável"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3501"
+  ]
+ },
+ {
+  "id": "G-3501-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about para agradável"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "agradável"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3501"
+  ]
+ },
+ {
+  "id": "G-3501-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about para agradável?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "agradável"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3501"
+  ]
+ },
+ {
+  "id": "G-3072-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aqui estiagem?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3072"
+  ]
+ },
+ {
+  "id": "G-3072-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aqui estiagem"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3072"
+  ]
+ },
+ {
+  "id": "G-3072-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about aqui estiagem?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3072"
+  ]
+ },
+ {
+  "id": "G-3695-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebês idade?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebês",
+    "idade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3695"
+  ]
+ },
+ {
+  "id": "G-3695-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebês idade"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebês",
+    "idade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3695"
+  ]
+ },
+ {
+  "id": "G-3695-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebês idade?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebês",
+    "idade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3695"
+  ]
+ },
+ {
+  "id": "G-3729-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aqui santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul",
+    "Jal"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3729"
+  ]
+ },
+ {
+  "id": "G-3729-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aqui santa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul",
+    "Jal"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3729"
+  ]
+ },
+ {
+  "id": "G-3729-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about aqui santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul",
+    "Jal"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3729"
+  ]
+ },
+ {
+  "id": "G-3883-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about estivesse respondendo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "estivesse",
+    "respondendo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3883"
+  ]
+ },
+ {
+  "id": "G-3883-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about estivesse respondendo"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "estivesse",
+    "respondendo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3883"
+  ]
+ },
+ {
+  "id": "G-3883-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about estivesse respondendo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "estivesse",
+    "respondendo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3883"
+  ]
+ },
+ {
+  "id": "G-3347-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aabb demia?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3347"
+  ]
+ },
+ {
+  "id": "G-3347-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aabb demia"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3347"
+  ]
+ },
+ {
+  "id": "G-3347-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about aabb demia?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "3347"
+  ]
+ },
+ {
+  "id": "G-4295-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about cune gime?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cune",
+    "gime"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4295"
+  ]
+ },
+ {
+  "id": "G-4295-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cune gime"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cune",
+    "gime"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4295"
+  ]
+ },
+ {
+  "id": "G-4295-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cune gime?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cune",
+    "gime"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4295"
+  ]
+ },
+ {
+  "id": "G-4299-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about diego head?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Diego"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4299"
+  ]
+ },
+ {
+  "id": "G-4299-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about diego head"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Diego"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4299"
+  ]
+ },
+ {
+  "id": "G-4299-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about diego head?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Diego"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4299"
+  ]
+ },
+ {
+  "id": "G-4776-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebedouro tenho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "tenho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4776"
+  ]
+ },
+ {
+  "id": "G-4776-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebedouro tenho"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "tenho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4776"
+  ]
+ },
+ {
+  "id": "G-4776-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebedouro tenho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "tenho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4776"
+  ]
+ },
+ {
+  "id": "G-4909-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about executive faria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Faria Lima"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4909"
+  ]
+ },
+ {
+  "id": "G-4909-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about executive faria"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Faria Lima"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4909"
+  ]
+ },
+ {
+  "id": "G-4909-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about executive faria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Faria Lima"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4909"
+  ]
+ },
+ {
+  "id": "G-4305-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bilidades minha?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bilidades",
+    "minha"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4305"
+  ]
+ },
+ {
+  "id": "G-4305-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bilidades minha"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bilidades",
+    "minha"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4305"
+  ]
+ },
+ {
+  "id": "G-4305-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bilidades minha?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bilidades",
+    "minha"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4305"
+  ]
+ },
+ {
+  "id": "G-4309-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about americanos entre?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "americanos",
+    "entre"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4309"
+  ]
+ },
+ {
+  "id": "G-4309-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about americanos entre"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "americanos",
+    "entre"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4309"
+  ]
+ },
+ {
+  "id": "G-4309-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about americanos entre?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "americanos",
+    "entre"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4309"
+  ]
+ },
+ {
+  "id": "G-4311-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about página segue?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "página",
+    "segue"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4311"
+  ]
+ },
+ {
+  "id": "G-4311-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about página segue"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "página",
+    "segue"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4311"
+  ]
+ },
+ {
+  "id": "G-4311-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about página segue?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "página",
+    "segue"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "4311"
+  ]
+ },
+ {
+  "id": "G-5099-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about linkedin página?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "linkedin",
+    "página"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5099"
+  ]
+ },
+ {
+  "id": "G-5099-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about linkedin página"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "linkedin",
+    "página"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5099"
+  ]
+ },
+ {
+  "id": "G-5099-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about linkedin página?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "linkedin",
+    "página"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5099"
+  ]
+ },
+ {
+  "id": "G-5248-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebeouro esmaltes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeouro",
+    "esmaltes"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5248"
+  ]
+ },
+ {
+  "id": "G-5248-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebeouro esmaltes"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeouro",
+    "esmaltes"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5248"
+  ]
+ },
+ {
+  "id": "G-5248-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebeouro esmaltes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeouro",
+    "esmaltes"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5248"
+  ]
+ },
+ {
+  "id": "G-5250-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about dele potência?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dele",
+    "potência"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5250"
+  ]
+ },
+ {
+  "id": "G-5250-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about dele potência"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dele",
+    "potência"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5250"
+  ]
+ },
+ {
+  "id": "G-5250-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about dele potência?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dele",
+    "potência"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5250"
+  ]
+ },
+ {
+  "id": "G-5252-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about dessa geladeira?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dessa",
+    "geladeira"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5252"
+  ]
+ },
+ {
+  "id": "G-5252-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about dessa geladeira"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dessa",
+    "geladeira"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5252"
+  ]
+ },
+ {
+  "id": "G-5252-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about dessa geladeira?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "dessa",
+    "geladeira"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5252"
+  ]
+ },
+ {
+  "id": "G-5144-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about além bastante?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "além",
+    "bastante"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5144"
+  ]
+ },
+ {
+  "id": "G-5144-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about além bastante"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "além",
+    "bastante"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5144"
+  ]
+ },
+ {
+  "id": "G-5144-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about além bastante?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "além",
+    "bastante"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5144"
+  ]
+ },
+ {
+  "id": "G-5362-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about climate depreciatio?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5362"
+  ]
+ },
+ {
+  "id": "G-5362-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about climate depreciatio"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5362"
+  ]
+ },
+ {
+  "id": "G-5362-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about climate depreciatio?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5362"
+  ]
+ },
+ {
+  "id": "G-6179-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about clima elado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "clima",
+    "elado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6179"
+  ]
+ },
+ {
+  "id": "G-6179-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about clima elado"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "clima",
+    "elado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6179"
+  ]
+ },
+ {
+  "id": "G-6179-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about clima elado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "clima",
+    "elado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6179"
+  ]
+ },
+ {
+  "id": "G-6368-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebeu bêbado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeu",
+    "bêbado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6368"
+  ]
+ },
+ {
+  "id": "G-6368-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebeu bêbado"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeu",
+    "bêbado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6368"
+  ]
+ },
+ {
+  "id": "G-6368-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebeu bêbado?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebeu",
+    "bêbado"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6368"
+  ]
+ },
+ {
+  "id": "G-6780-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bora bebê?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bora",
+    "bebê"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6780"
+  ]
+ },
+ {
+  "id": "G-6780-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bora bebê"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bora",
+    "bebê"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6780"
+  ]
+ },
+ {
+  "id": "G-6780-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bora bebê?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bora",
+    "bebê"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6780"
+  ]
+ },
+ {
+  "id": "G-pixel-breed-1-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about park pixel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Austin",
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "pixel-breed-1"
+  ]
+ },
+ {
+  "id": "G-pixel-breed-1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about park pixel"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Austin",
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "pixel-breed-1"
+  ]
+ },
+ {
+  "id": "G-pixel-breed-1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about park pixel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Austin",
+    "Pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "pixel-breed-1"
+  ]
+ },
+ {
+  "id": "G-6921-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebedouro protetoras?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "protetoras"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6921"
+  ]
+ },
+ {
+  "id": "G-6921-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebedouro protetoras"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "protetoras"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6921"
+  ]
+ },
+ {
+  "id": "G-6921-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebedouro protetoras?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebedouro",
+    "protetoras"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "6921"
+  ]
+ },
+ {
+  "id": "G-301-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about after band?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "after",
+    "band"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "301"
+  ]
+ },
+ {
+  "id": "G-301-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about after band"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "after",
+    "band"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "301"
+  ]
+ },
+ {
+  "id": "G-301-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about after band?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "after",
+    "band"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "301"
+  ]
+ },
+ {
+  "id": "G-7176-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about consultar dados?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "consultar",
+    "dados"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7176"
+  ]
+ },
+ {
+  "id": "G-7176-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about consultar dados"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "consultar",
+    "dados"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7176"
+  ]
+ },
+ {
+  "id": "G-7176-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about consultar dados?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "consultar",
+    "dados"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7176"
+  ]
+ },
+ {
+  "id": "G-7503-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about marca santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "marca",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7503"
+  ]
+ },
+ {
+  "id": "G-7503-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about marca santa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "marca",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7503"
+  ]
+ },
+ {
+  "id": "G-7503-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about marca santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "marca",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7503"
+  ]
+ },
+ {
+  "id": "G-7610-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about crianças jogam?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "jogam"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7610"
+  ]
+ },
+ {
+  "id": "G-7610-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about crianças jogam"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "jogam"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7610"
+  ]
+ },
+ {
+  "id": "G-7610-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about crianças jogam?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "jogam"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7610"
+  ]
+ },
+ {
+  "id": "G-7654-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about minutes sleep?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "minutes",
+    "sleep"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7654"
+  ]
+ },
+ {
+  "id": "G-7654-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about minutes sleep"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "minutes",
+    "sleep"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7654"
+  ]
+ },
+ {
+  "id": "G-7654-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about minutes sleep?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "minutes",
+    "sleep"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7654"
+  ]
+ },
+ {
+  "id": "G-330-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about december driver?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "december",
+    "driver"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "330"
+  ]
+ },
+ {
+  "id": "G-330-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about december driver"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "december",
+    "driver"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "330"
+  ]
+ },
+ {
+  "id": "G-330-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about december driver?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "december",
+    "driver"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "330"
+  ]
+ },
+ {
+  "id": "G-8267-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about crianças para?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "para"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8267"
+  ]
+ },
+ {
+  "id": "G-8267-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about crianças para"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "para"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8267"
+  ]
+ },
+ {
+  "id": "G-8267-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about crianças para?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "para"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8267"
+  ]
+ },
+ {
+  "id": "G-8275-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bento crianças?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bento",
+    "crianças"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8275"
+  ]
+ },
+ {
+  "id": "G-8275-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bento crianças"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bento",
+    "crianças"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8275"
+  ]
+ },
+ {
+  "id": "G-8275-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bento crianças?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bento",
+    "crianças"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8275"
+  ]
+ },
+ {
+  "id": "G-7790-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about criança mais?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "criança",
+    "mais"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7790"
+  ]
+ },
+ {
+  "id": "G-7790-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about criança mais"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "criança",
+    "mais"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7790"
+  ]
+ },
+ {
+  "id": "G-7790-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about criança mais?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "criança",
+    "mais"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7790"
+  ]
+ },
+ {
+  "id": "G-7794-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about crianças elas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "elas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7794"
+  ]
+ },
+ {
+  "id": "G-7794-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about crianças elas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "elas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7794"
+  ]
+ },
+ {
+  "id": "G-7794-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about crianças elas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "elas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7794"
+  ]
+ },
+ {
+  "id": "G-7802-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about crianças pequenas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "pequenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7802"
+  ]
+ },
+ {
+  "id": "G-7802-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about crianças pequenas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "pequenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7802"
+  ]
+ },
+ {
+  "id": "G-7802-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about crianças pequenas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "pequenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7802"
+  ]
+ },
+ {
+  "id": "G-7993-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about ficando muitas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ficando",
+    "muitas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7993"
+  ]
+ },
+ {
+  "id": "G-7993-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about ficando muitas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ficando",
+    "muitas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7993"
+  ]
+ },
+ {
+  "id": "G-7993-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about ficando muitas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ficando",
+    "muitas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7993"
+  ]
+ },
+ {
+  "id": "G-7999-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about cansado fisicamente?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "fisicamente"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7999"
+  ]
+ },
+ {
+  "id": "G-7999-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cansado fisicamente"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "fisicamente"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7999"
+  ]
+ },
+ {
+  "id": "G-7999-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cansado fisicamente?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "fisicamente"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "7999"
+  ]
+ },
+ {
+  "id": "G-8034-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about cansado mesmo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "mesmo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8034"
+  ]
+ },
+ {
+  "id": "G-8034-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cansado mesmo"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "mesmo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8034"
+  ]
+ },
+ {
+  "id": "G-8034-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cansado mesmo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cansado",
+    "mesmo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8034"
+  ]
+ },
+ {
+  "id": "G-8499-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about santa clara?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa Rita",
+    "Santa Clara"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8499"
+  ]
+ },
+ {
+  "id": "G-8499-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about santa clara"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa Rita",
+    "Santa Clara"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8499"
+  ]
+ },
+ {
+  "id": "G-8499-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about santa clara?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa Rita",
+    "Santa Clara"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8499"
+  ]
+ },
+ {
+  "id": "G-8744-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about crianças deixa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "deixa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8744"
+  ]
+ },
+ {
+  "id": "G-8744-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about crianças deixa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "deixa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8744"
+  ]
+ },
+ {
+  "id": "G-8744-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about crianças deixa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "crianças",
+    "deixa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8744"
+  ]
+ },
+ {
+  "id": "G-8853-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aquele bebezinho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aquele",
+    "bebezinho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8853"
+  ]
+ },
+ {
+  "id": "G-8853-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aquele bebezinho"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aquele",
+    "bebezinho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8853"
+  ]
+ },
+ {
+  "id": "G-8853-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about aquele bebezinho?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "aquele",
+    "bebezinho"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8853"
+  ]
+ },
+ {
+  "id": "G-8855-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bebezinho bravo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebezinho",
+    "bravo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8855"
+  ]
+ },
+ {
+  "id": "G-8855-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bebezinho bravo"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebezinho",
+    "bravo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8855"
+  ]
+ },
+ {
+  "id": "G-8855-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bebezinho bravo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bebezinho",
+    "bravo"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "8855"
+  ]
+ },
+ {
+  "id": "G-9056-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about para santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9056"
+  ]
+ },
+ {
+  "id": "G-9056-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about para santa"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9056"
+  ]
+ },
+ {
+  "id": "G-9056-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about para santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "para",
+    "santa"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9056"
+  ]
+ },
+ {
+  "id": "G-9180-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 aculdade?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "aculdade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9180"
+  ]
+ },
+ {
+  "id": "G-9180-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 aculdade"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "aculdade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9180"
+  ]
+ },
+ {
+  "id": "G-9180-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 aculdade?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "aculdade"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9180"
+  ]
+ },
+ {
+  "id": "G-9193-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about idealment moro?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9193"
+  ]
+ },
+ {
+  "id": "G-9193-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about idealment moro"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9193"
+  ]
+ },
+ {
+  "id": "G-9193-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about idealment moro?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9193"
+  ]
+ },
+ {
+  "id": "G-9205-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 apresentei?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apresentei"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9205"
+  ]
+ },
+ {
+  "id": "G-9205-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 apresentei"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apresentei"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9205"
+  ]
+ },
+ {
+  "id": "G-9205-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 apresentei?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "apresentei"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9205"
+  ]
+ },
+ {
+  "id": "G-9257-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about gamento supe?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "gamento",
+    "supe"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9257"
+  ]
+ },
+ {
+  "id": "G-9257-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about gamento supe"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "gamento",
+    "supe"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9257"
+  ]
+ },
+ {
+  "id": "G-9257-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about gamento supe?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "gamento",
+    "supe"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "9257"
+  ]
+ },
+ {
+  "id": "G-377-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about fine food?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "fine",
+    "food"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "377"
+  ]
+ },
+ {
+  "id": "G-377-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about fine food"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "fine",
+    "food"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "377"
+  ]
+ },
+ {
+  "id": "G-377-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about fine food?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "fine",
+    "food"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "377"
+  ]
+ },
+ {
+  "id": "G-402-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about couple doctor?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "couple",
+    "doctor"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "G-402-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about couple doctor"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "couple",
+    "doctor"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "G-402-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about couple doctor?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "couple",
+    "doctor"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "G-88-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about hoje para?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "88"
+  ]
+ },
+ {
+  "id": "G-88-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about hoje para"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "88"
+  ]
+ },
+ {
+  "id": "G-88-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about hoje para?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "88"
+  ]
+ },
+ {
+  "id": "G-410-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about club moved?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "7pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "410"
+  ]
+ },
+ {
+  "id": "G-410-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about club moved"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "7pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "410"
+  ]
+ },
+ {
+  "id": "G-410-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about club moved?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "7pm"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "410"
+  ]
+ },
+ {
+  "id": "G-103-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about santa temperatura?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "temperatura"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "103"
+  ]
+ },
+ {
+  "id": "G-103-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about santa temperatura"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "temperatura"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "103"
+  ]
+ },
+ {
+  "id": "G-103-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about santa temperatura?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "santa",
+    "temperatura"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "103"
+  ]
+ },
+ {
+  "id": "G-111-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about santa temperatura?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "111"
+  ]
+ },
+ {
+  "id": "G-111-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about santa temperatura"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "111"
+  ]
+ },
+ {
+  "id": "G-111-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about santa temperatura?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Santa",
+    "Sul"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "111"
+  ]
+ },
+ {
+  "id": "G-418-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about called dinner?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "G-418-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about called dinner"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "G-418-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about called dinner?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "G-425-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about frisbee pixel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "frisbee",
+    "pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "425"
+  ]
+ },
+ {
+  "id": "G-425-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about frisbee pixel"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "frisbee",
+    "pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "425"
+  ]
+ },
+ {
+  "id": "G-425-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about frisbee pixel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "frisbee",
+    "pixel"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "425"
+  ]
+ },
+ {
+  "id": "G-900-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about march booked?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "march",
+    "booked"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "G-900-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about march booked"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "march",
+    "booked"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "G-900-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about march booked?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "march",
+    "booked"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "G-901-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about days fully?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "days",
+    "fully"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "G-901-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about days fully"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "days",
+    "fully"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "G-901-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about days fully?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "days",
+    "fully"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "G-902-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about corepower lamar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "corepower",
+    "lamar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "G-902-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about corepower lamar"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "corepower",
+    "lamar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "G-902-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about corepower lamar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "corepower",
+    "lamar"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "G-903-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about apartments coworker?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "apartments",
+    "coworker"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "903"
+  ]
+ },
+ {
+  "id": "G-903-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about apartments coworker"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "apartments",
+    "coworker"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "903"
+  ]
+ },
+ {
+  "id": "G-903-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about apartments coworker?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "apartments",
+    "coworker"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "903"
+  ]
+ },
+ {
+  "id": "G-904-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about another apartments?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "another",
+    "apartments"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "904"
+  ]
+ },
+ {
+  "id": "G-904-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about another apartments"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "another",
+    "apartments"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "904"
+  ]
+ },
+ {
+  "id": "G-904-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about another apartments?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "another",
+    "apartments"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "904"
+  ]
+ },
+ {
+  "id": "G-2401-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 2013 automát?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "automát"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2401"
+  ]
+ },
+ {
+  "id": "G-2401-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 2013 automát"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "automát"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2401"
+  ]
+ },
+ {
+  "id": "G-2401-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 2013 automát?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "2013",
+    "automát"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2401"
+  ]
+ },
+ {
+  "id": "G-stale-2177",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what is the current word on 2013 carro?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spin"
+   ],
+   "final_none": [
+    "2013",
+    "apenas"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "2177"
+  ]
+ },
+ {
+  "id": "G-stale-5099",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what is the current word on página segue?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "linkedin",
+    "página"
+   ],
+   "final_none": [
+    "segue"
+   ],
+   "saved_only": false
+  },
+  "gold": [
+   "5099"
+  ]
+ },
+ {
+  "id": "G-saved-https:__example.com_austin-khao-soi",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about austin best?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Austin",
+    "East"
+   ],
+   "saved_only": true
+  },
+  "gold": [
+   "https://example.com/austin-khao-soi"
+  ]
+ },
+ {
+  "id": "G-saved-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about abductor band?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "abductor",
+    "band"
+   ],
+   "saved_only": true
+  },
+  "gold": [
+   "1"
+  ]
+ },
+ {
+  "id": "G-saved-https:__example.com_pourover",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about pour basics?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "pour",
+    "basics"
+   ],
+   "saved_only": true
+  },
+  "gold": [
+   "https://example.com/pourover"
+  ]
  }
 ]

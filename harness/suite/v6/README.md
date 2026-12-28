@@ -52,7 +52,9 @@ python3 -m lleval.gen_golden --rows suite/v6/memory.json --cases suite/v6/cases.
 ```
 
 As shipped the golden merge adds 45 cases over the fixture rows
-(105 total in `cases.json`, plus W09/W10/H11 below = 108). Generated
+(371 total in `cases.json` as shipped: 63 hand-written including W09/W10/H11, plus 308 generated;
+the fixture rows also include 80 real chat-history rows recovered from Finrod's December
+memory-eval file, snippets only — the live-store export below supersedes those when run). Generated
 final-answer expectations are keyword/name based by construction;
 spot-check before trusting a generated case that fails oddly.
 

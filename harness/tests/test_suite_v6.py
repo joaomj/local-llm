@@ -115,12 +115,12 @@ class TestGoldenAndStats(unittest.TestCase):
         from lleval.gen_golden import cases_for
         rows = json.loads((Suite6().dir / "memory.json").read_text())
         gen = cases_for(rows)
-        self.assertGreaterEqual(len(gen), 30)
+        self.assertGreaterEqual(len(gen), 200)
         self.assertEqual(gen, cases_for(rows))  # deterministic
         ids = [c["id"] for c in Suite6().cases]
         self.assertEqual(len(ids), len(set(ids)))
         golden = [c for c in Suite6().cases if c["id"].startswith("G-")]
-        self.assertGreaterEqual(len(golden), 30)
+        self.assertGreaterEqual(len(golden), 200)
 
     def test_new_web_fixtures_exist(self):
         suite = Suite6()
