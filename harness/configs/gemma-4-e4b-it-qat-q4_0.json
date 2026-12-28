@@ -15,9 +15,16 @@
     "top_k": 64
   },
   "sampling_source": "Model card, Best Practices 1. Sampling Parameters: temperature 1.0, top_p 0.95, top_k 64",
-  "chat_template_kwargs": {"enable_thinking": false},
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
   "notes": "E4B is 7.46B total (about 4B effective with per-layer embeddings), 5.15 GB at Google Q4_0 QAT, served by llama.cpp, thinking off. Control arm for the E2B tool-calling defect: same family/training style, roughly double the effective parameters. Vision/audio projectors not used; text only.",
   "ctx_size": 32768,
   "max_tokens": 4096,
-  "speed_max_tokens": 2048
+  "speed_max_tokens": 2048,
+  "finrod": {
+    "context_window": 65536,
+    "images": false,
+    "pdf": false
+  }
 }

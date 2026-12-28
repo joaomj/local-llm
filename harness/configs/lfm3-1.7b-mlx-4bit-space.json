@@ -18,5 +18,10 @@
   "chat_template_kwargs": {
     "enable_thinking": false
   },
-  "tool_turn_space": true
+  "tool_turn_space": true,
+  "finrod": {
+    "context_window": 65536,
+    "images": false,
+    "pdf": false
+  }
 }

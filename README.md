@@ -41,8 +41,12 @@ baseline's recorded metrics stand as-is, with no re-run needed. The Core AI
 E2B candidate is not downloaded yet. The Gemma E4B Unsloth sibling is
 deprioritised (same model, near-identical quant).
 
-Suite v4 is the only gate (Finrod-shaped tools under Finrod's frozen
-prompt). Suites v1–v3 were phased out 2026-12-26; their old runs keep
-their recorded checks and `report.md` files.
+The target is LFM3-1.7B MLX 4bit — making it work well enough as
+Finrod's local chatbot is the goal; Gemma candidates are not planned
+to run further. Suite v5 is the gate: a real Finrod Core (its current prompt, tools and
+trust rules, imported not copied) over fixture backends, scored on the
+replies Finrod would deliver — see `harness/suite/v5/README.md`. Suite
+v4 (frozen copies of the old Finrod) is historical, like v1–v3; old runs
+keep their recorded checks and `report.md` files.
 
 Model weights and secrets stay out of git.

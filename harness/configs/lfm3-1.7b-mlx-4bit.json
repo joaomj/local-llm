@@ -17,5 +17,10 @@
   "notes": "Liquid's 4-bit MLX weights (0.97 GB), served by mlx-vlm; 4-bit is the size Liquid's MLX guide uses for LFM3-1.7B. Thinking off, the low-latency setting; Liquid's card calls it inconsistent on reasoning-heavy tasks. 1.73B dense.",
   "chat_template_kwargs": {
     "enable_thinking": false
+  },
+  "finrod": {
+    "context_window": 65536,
+    "images": false,
+    "pdf": false
   }
 }

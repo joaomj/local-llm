@@ -1,6 +1,8 @@
 #!/bin/sh
 # Drive runs on the Mac mini from this machine.
-#   ./run.sh collect <config-id> [collect args...]   sync code, start one detached run on the Mac
+#   ./run.sh collect <config-id> [collect args...]   sync code, start one detached run on the Mac (suite v4)
+#   ./run.sh collect5 <config-id> [args...]          same, suite v5 Finrod stub (syncs Finrod too)
+#   ./run.sh queue5 <config-id>... COLLECT_ARGS=...  queue5: like queue but COLLECT5=1, session lleval-queue5
 #   ./run.sh queue <config-id>...                    sync code, download and run each config in order,
 #                                                    detached in tmux session lleval-queue on the Mac
 #                                                    (closes itself when the queue ends; nohup fallback if no tmux)
@@ -17,7 +19,26 @@ cd "$(dirname "$0")"
 # so remote checks print their answer and the caller reads it; never test a remote exit status.
 mac() { timeout 20 ssh -o BatchMode=yes -o ConnectTimeout=5 "$MAC" "$@"; }
 sync_code() { rsync -a --delete --exclude results --exclude logs --exclude .git ./ "$MAC:projects/local-llm/harness/"; }
+sync_finrod() { rsync -a --delete --exclude .venv --exclude .git --exclude __pycache__ --exclude .pytest_cache --exclude .ruff_cache ../../finrod/ "$MAC:projects/finrod/"; }
 case "${1:-}" in
+  collect5)
+    id=$2; shift 2
+    sync_code; sync_finrod
+    ts=$(date +%Y%m%d-%H%M%S)
+    mac "mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && FINROD_DIR=~/projects/finrod nohup ~/projects/finrod/.venv/bin/python -m lleval.collect5 --config configs/$id.json $* > ~/projects/local-llm/logs/collect-$id-$ts.log 2>&1 < /dev/null & echo started pid \$!"
+    echo "log: ~/projects/local-llm/logs/collect-$id-$ts.log on $MAC (Finrod venv must exist there; queue5 creates it)"
+    ;;
+  queue5)
+    shift
+    for id in "$@"; do [ -f "configs/$id.json" ] || { echo "no configs/$id.json" >&2; exit 2; }; done
+    if [ "$(mac 'kill -0 "$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null)" 2>/dev/null && echo RUNNING')" = RUNNING ]; then
+      echo "a queue is already running" >&2; exit 1
+    fi
+    sync_code; sync_finrod
+    cargs=$(printf %s "${COLLECT_ARGS:-}" | sed "s/'/'\\\\''/g")
+    mac "export PATH=\$HOME/homebrew/bin:\$PATH; mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && if command -v tmux >/dev/null 2>&1; then tmux kill-session -t lleval-queue5 2>/dev/null; tmux new-session -d -s lleval-queue5 \"COLLECT5=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1\"; else nohup env COLLECT5=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo started queue pid \$!; fi"
+    echo "tmux session lleval-queue5 on $MAC (attach: ssh -t $MAC tmux attach -t lleval-queue5)"
+    ;;
   collect)
     id=$2; shift 2
     sync_code
@@ -81,9 +102,9 @@ case "${1:-}" in
     ;;
   stop)
     # The [x] patterns keep pkill from matching this remote shell, whose command line contains the pattern.
-    mac 'export PATH="$HOME/homebrew/bin:$PATH"; tmux kill-session -t lleval-queue 2>/dev/null && echo "tmux session lleval-queue closed"
+    mac 'export PATH="$HOME/homebrew/bin:$PATH"; tmux kill-session -t lleval-queue 2>/dev/null && echo "tmux session lleval-queue closed"; tmux kill-session -t lleval-queue5 2>/dev/null && echo "tmux session lleval-queue5 closed"
       p=$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null); [ -n "$p" ] && kill -TERM "$p" 2>/dev/null && echo "queue stopped"
       pkill -TERM -f "[l]leval.collect" && echo "collect stop sent; cleanup takes about 90 s" || echo "no collect running"'
     ;;
-  *) echo "usage: $0 collect <id> [args] | queue <id>... | wait [max-min] | status | fetch | stop" >&2; exit 2 ;;
+  *) echo "usage: $0 collect <id> [args] | collect5 <id> [args] | queue <id>... | queue5 <id>... | wait [max-min] | status | fetch | stop" >&2; exit 2 ;;
 esac

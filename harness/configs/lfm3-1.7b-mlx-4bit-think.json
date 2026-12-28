@@ -17,5 +17,10 @@
   "notes": "Liquid's 4-bit MLX weights (0.97 GB), served by mlx-vlm; 4-bit is the size Liquid's MLX guide uses for LFM3-1.7B. Thinking on, as Liquid recommends; thinking time counts toward time to first token. 1.73B dense.",
   "chat_template_kwargs": {
     "enable_thinking": true
+  },
+  "finrod": {
+    "context_window": 65536,
+    "images": false,
+    "pdf": false
   }
 }

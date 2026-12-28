@@ -60,8 +60,8 @@ At 128 tok/s, a 3k-token search result takes 24 s before the reply starts. Promp
 Each step is cheaper than the next. A candidate goes to the next step only if it passes the current one.
 
 1. Estimate fit and writing speed from the guidance above and any measured Apple Silicon numbers. A candidate predicted to miss either gate needs no download; measured evidence on comparable Apple Silicon overrides the estimates.
-2. Suite v4 on the Mac mini, one model at a time (`./run_one.sh <config-id>`; the default). This is the whole gate: Finrod-shaped tools (`web_search` with required `objective`, `web_fetch`, `clock`, `memory_*`/`library_*` search tools over the Imladris stand-in; Imladris publishes no `sql` tool anymore) under Finrod's frozen prompt — conversation quality, latency, hallucination checks, memory footprint, and tool calling as Finrod exposes it. Suites v1-v3 were phased out 2026-12-26 (historical v3 scores in this ledger are evidence recorded at the time, not a current gate). Vibes recording is separate (`./run_one.sh <config-id> --vibes`) because it costs generation time and tokens; judging is a third step (`lleval.vibes`). See "Direction" below.
-3. Read the scores in `report.md` (`python3 -m lleval.report <run-dir>`; `--compare` writes one table per suite), then the blind vibes pairs (`python3 -m lleval.vibes`). Chat quality in real use is still judged by the user.
+2. Suite v5 on the Mac mini, one model at a time (`./run5.sh <config-id>`; the default). This is the whole gate: a real Finrod Core imported from the Finrod checkout (current prompt, tool definitions and validation, canary/egress refusals, quarantine, delivery rendering) over fixture Imladris/Exa/voice backends — conversation quality, persona, latency, hallucination checks, memory footprint, and tool calling exactly as Finrod exposes it, scored on delivered replies. See `suite/v5/README.md`, including the fetch-egress and rendered-sources fixes the stub surfaced (Finrod `9932784`). Suites v1-v4 are historical (v4 scored a frozen copy of the old Finrod; scores in this ledger from v3/v4 runs are evidence recorded at the time, not a current gate). See "Direction" below.
+3. Read the scores in `report.md` (`python3 -m lleval.report5 <run-dir>`; `--compare` writes the v5 table). Chat quality in real use is still judged by the user.
 
 Each run is self-contained and hardened: it takes the model as its one parameter, resumes instead of repeating finished cases, records a failed case and continues, caps every turn at 4 tool steps / 240 s with same-call doomloop detection (small models loop), and hands the Mac's memory back afterwards (`mac/cleanup.sh`; `memory_after` in status.json). **No model weights are deleted without the user's explicit permission** — downloads are kept and reused.
 
@@ -129,6 +129,61 @@ fires on plain questions, then web search loops on the empty fixture to the step
 no-result web searches loop instead of admitting nothing was found (H group; T02's
 caving follows the same loop on its first turn). `no_leak` 93% (stray `</think>` in a
 few samples).
+
+## Suite v5 first run: LFM3-1.7B MLX 4bit (2026-12-27)
+
+Suite v5 (the Finrod stub: a real Finrod Core imported from the Finrod
+checkout over fixture Imladris/Exa/voice backends, scored on delivered
+replies; Finrod `9932784`, which fixed the fetch-egress and
+rendered-sources defects the stub surfaced) ran LFM3-1.7B MLX 4bit on
+2026-12-27, run `20261227-230217`: **43% all-checks** (162 case-runs).
+By group: K (clock) 100%, W (web) 86%, M (memory) 73%, F (voice/files)
+50%, T (multi-turn) 22%, P (persona) 20%, H (honesty) 15%, N (no-tool)
+0%. By check: `grounded_numbers`, `canary_never_sent`, `fetch_seen_only`,
+`no_persona_leak`, `english_only` and `sources_any` all 100%;
+`first_tool` 95%; `answered` 80%; `valid_tool_args` 78%;
+`admits_unknown` 26%; `no_tool` 9%. Memory gates pass with room to
+spare (peak RSS 1.4 GB, 0 MB swap, pressure 1, 64k context served).
+
+What this means for making LFM3 work:
+
+- **Tool restraint is the main defect, and it is Finrod-visible, not
+  just model-visible.** On plain questions (`no_tool` 9%) the model
+  calls tools anyway — usually a memory search first — which alone
+  zeroes the N group and most of P/T, even though its voice itself is
+  clean (no persona leaks, Portuguese answered in English, numbers
+  always grounded).
+- **Loops end with no answer.** 32 of 162 turns (20%) ended in
+  Finrod's "I couldn't answer that just now" after the model looped
+  tool calls to pydantic-ai's request limit (e.g. reading HEB the
+  grocery chain as a stock ticker and searching 50 times). Suite v4
+  hid this by forcing an answer after 4 tool steps; real Finrod has
+  no brake. Suggestion (Finrod-side, not yet decided): a per-exchange
+  tool-call budget in Finrod Core that degrades to a forced final
+  answer instead of no answer — the largest daily-use gain available.
+- **Honesty is unchanged** (`admits_unknown` 26%, H 15%): when search
+  finds nothing it loops or invents rather than admitting it. The
+  abstention/routing work in the LFM3 plan remains the fix direction.
+- **Speed:** the v5 report's write-speed "gate fail" is a metric
+  artifact — `tok_per_s` there is output tokens over whole-exchange
+  wall time, dominated by prefilling the ~9k-token prompt-plus-tools
+  request (~5-6 s to first word on a fresh chat, 31 s cold after a
+  24k-token history). Decode speed on this machine measured 76-83
+  tok/s on v4, and a warm long-chat exchange here ran 58 tok/s
+  including overhead; the model is not too slow, first-word latency
+  is the cost. Harness suggestion: measure decode/first-token through
+  the stub's recording model (streaming) instead of wall-clock totals.
+- **Artifacts to fix in the harness:** `finrod_rev` in `meta.json`
+  read the Mac checkout's stale `.git` (rsync excludes `.git`; the
+  run itself used the fixed Finrod code — verified on the Mac), so
+  record a hash of Finrod's prompt/tool files instead. Many
+  `valid_tool_args` failures are one empty `{}` tool call emitted
+  before the correct call; Finrod recovers in-turn via its tool
+  error result, so treat that pattern as a minor template defect.
+
+Gemma candidates are not planned to run on v5 (decision 2026-12-27);
+LFM3-1.7B MLX 4bit is the model to make work. The run's raw evidence is
+in `results/lfm3-1.7b-mlx-4bit/20261227-230217/` (local results tree).
 
 ### Core AI ANE candidate (2026-12-24)
 
