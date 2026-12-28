@@ -7,14 +7,20 @@ branches in either project, and it changes no code outside `local-llm`.
 
 What is emulated, and where (`lleval/finrod_stub6.py`):
 
-- **Memory is one `recall` tool per scope** (`memory_recall`,
-  `library_recall`), not the eight-tool family. The harness engine
+- **Memory is a single `recall` tool** (`memory_recall`), not the
+  eight-tool family and not one tool per scope: scope is the
+  `saved_only` parameter, enforced in the harness engine below the
+  model (personal recall never returns saved rows and vice versa).
+  Taint follows the parameter — saved material taints the exchange,
+  the owner's own rows do not (a harness-side patch of Finrod's
+  prefix-based taint; drop it when Finrod taints by scope). The engine
   cleans the query server-side (filler words dropped, a synonym table,
   relative dates resolved against the frozen clock, short terms searched
   by substring) and returns wide, labelled passages. Hardcoded lists are
   deliberate here: the harness measures frozen behaviour; it does not
   serve users. (In Imladris itself the same lists are flagged provisional
-  stopgaps — see that repo's `docs/second-brain.md`.)
+  stopgaps — see that repo's `docs/second-brain.md`.) The model sees
+  exactly four tools: `clock`, `web_search`, `web_fetch`, `memory_recall`.
 - **The web layer is the envisioned wrapper**: `web_search(query)` takes
   one input (objective and result count are filled in by the wrapper;
   the Exa dump is trimmed to deduplicated, length-capped page blocks),

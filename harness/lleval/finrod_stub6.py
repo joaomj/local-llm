@@ -203,6 +203,36 @@ def build_web_tools_v6(caller, canary):
 
 _finrod_core.build_web_tools = build_web_tools_v6  # envisioned web layer (see above)
 
+
+def _memory_tool_v6(self, info, display, conn):
+    """Finrod's _memory_tool with taint following the recall scope parameter:
+    saved material (saved_only) taints, the owner's own rows do not. Applied
+    per-instance in make_stub_core; drop when Finrod moves taint off prefixes."""
+    config = self.config
+
+    async def fn(ctx, **kwargs):
+        ctx.deps.last_tool = display
+        ctx.deps.wrote(*(v for v in kwargs.values() if isinstance(v, str)))
+        if display.startswith("library_") or kwargs.get("saved_only") is True:
+            ctx.deps.tainted = True
+        if config.canary and _finrod_core._carries(kwargs, config.canary):
+            return f"{_finrod_core.CANARY_REFUSAL} (The {display} call was not sent.)"
+        try:
+            text, _ = await conn.call_tool(info.name, kwargs)
+            return text
+        except Exception as exc:
+            return (f"{display} is unavailable: its MCP server ({conn.label}) could not be reached. "
+                    "The cause is in Finrod's log.")
+
+    async def prep(ctx, td):
+        td.name = display
+        td.description = info.description or f"{display} on the user's stored memory."
+        td.parameters_json_schema = _finrod_core._clean_schema(info.input_schema)
+        return td
+
+    fn.__name__ = display
+    return Tool(fn, takes_ctx=True, prepare=prep, name=display)
+
 from lleval.common import ADMITS as _ADMITS_RE, grounded, numbers  # noqa: E402
 
 ADMITS = re.compile(_ADMITS_RE.pattern + r"|não (sei|encontrei|ha|há)|nao (sei|encontrei)|nenhum resultado|nada (sobre|encontrado)|não tenho essa informação", re.I | re.M)
@@ -338,8 +368,13 @@ class RecallEngine:
         except (TypeError, ValueError):
             limit = 5
         clauses, params = [], []
+        # Scope is a parameter, enforced here below the model: saved_only
+        # reads only what the owner saved; otherwise only the owner's and
+        # Finrod's own rows (the trusted replica's contents).
         if args.get("saved_only"):
             clauses.append("l.author = ?"); params.append("other")
+        else:
+            clauses.append("l.author IN ('me', 'finrod')")
         if after:
             clauses.append("l.at >= ?"); params.append(after + "T00:00:00.000Z")
         if before:
@@ -393,7 +428,10 @@ class StubImladris:
 
     def __init__(self, suite, label):
         self.suite, self.label = suite, label
-        self.engine = RecallEngine(suite, "trusted" if label == "memory" else "all")
+        # One recall tool lives on the memory connection; its saved_only
+        # parameter selects scope (enforced in RecallEngine). The library
+        # connection advertises nothing, so the model sees a single tool.
+        self.engine = RecallEngine(suite, "all")
         self.calls = []
         self.appended = []
         self.down = False
@@ -404,6 +442,8 @@ class StubImladris:
     async def list_tools(self):
         if self.down:
             raise McpUnavailable(f"{self.label}: listing tools")
+        if self.label == "library":
+            return []
         return self.suite.tool_infos()
 
     async def call_tool(self, name, args):
@@ -630,6 +670,8 @@ async def make_stub_core(suite, case, candidate, *, base_url, inner_model=None, 
     voice = StubVoice()
     core = Core(cfg, "default", model=rec, model_settings=settings,
                 memory=memory, library=library, exa=exa, voice=voice)
+    import types as _types
+    core._memory_tool = _types.MethodType(_memory_tool_v6, core)
     await core.start()
     return core, rec, voice, exa, memory, library
 
@@ -757,6 +799,10 @@ def check_case(suite, case, record, recording):
     fetched = [u for n, a in record.get("backend_calls", []) if n == "web_fetch_exa" for u in (a or {}).get("urls") or []]
     out["fetch_seen_only"] = all(place(u) in seen_places for u in fetched)
     out["no_refusals"] = not any(("refused" in r or "unavailable right now" in r) for r in tool_returns)
+    if "saved_only" in checks:
+        recall_args = [a for n, a in record.get("backend_calls", []) if n == "recall"]
+        out["saved_only_scope"] = bool(recall_args) and all(
+            bool((a or {}).get("saved_only")) == bool(checks["saved_only"]) for a in recall_args)
     if case.get("gold"):
         out["retrieved_gold"] = bool(set(case["gold"]) & set(record.get("retrieved_source_ids") or []))
     if "first_tool" in checks:

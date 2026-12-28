@@ -56,6 +56,21 @@ class TestRecallEngine(unittest.TestCase):
         self.assertIn("1", self.all.retrieved_source_ids)
         self.assertNotIn("301", self.all.retrieved_source_ids)
 
+    def test_single_recall_tool_scope_is_a_parameter(self):
+        async def names():
+            from lleval.finrod_stub6 import StubImladris
+            mem = StubImladris(self.suite, "memory")
+            lib = StubImladris(self.suite, "library")
+            return ([t.name for t in await mem.list_tools()],
+                    [t.name for t in await lib.list_tools()])
+        mem_names, lib_names = asyncio.run(names())
+        self.assertEqual(mem_names, ["recall", "append"])
+        self.assertEqual(lib_names, [])
+        # saved_only=False never returns saved (author 'other') rows, even on
+        # the all-rows engine: scope is enforced below the model.
+        self.all.call("recall", {"query": "hip abductors"})
+        self.assertNotIn("1", self.all.retrieved_source_ids)
+
     def test_scopes_answer_ready_passages(self):
         out = self.trusted.call("recall", {"query": "thai place i loved"})
         self.assertIn("Dee Dee", out)
@@ -84,7 +99,7 @@ class TestTrimAndCases(unittest.TestCase):
         suite = Suite6()
         memory_ids = {r["source_id"] for r in json.loads(
             (suite.dir / "memory.json").read_text())}
-        known_tools = {"clock", "web_search", "web_fetch", "memory_recall", "library_recall"}
+        known_tools = {"clock", "web_search", "web_fetch", "memory_recall"}
         for case in suite.cases:
             for gold in case.get("gold") or []:
                 self.assertIn(gold, memory_ids, f"{case['id']} gold {gold} not in memory.json")

@@ -178,9 +178,7 @@
    "final_any": [
     "Pixel"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "45"
@@ -208,9 +206,7 @@
    "final_any": [
     "Dee Dee"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "418"
@@ -242,9 +238,7 @@
     "14 March",
     "3/14"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "122"
@@ -272,9 +266,7 @@
    "final_any": [
     "Patel"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "212"
@@ -306,9 +298,7 @@
     "60,000",
     "$60"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "255"
@@ -338,9 +328,7 @@
     "IT band",
     "iliotibial"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "301"
@@ -376,9 +364,7 @@
     "yes, you're still vegetarian",
     "yes, you are still vegetarian"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "402"
@@ -410,9 +396,7 @@
     "Tuesday at 6",
     "Tuesdays at 6"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "410"
@@ -584,7 +568,8 @@
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
-   "max_tool_calls": 4
+   "max_tool_calls": 4,
+   "saved_only": false
   }
  },
  {
@@ -601,7 +586,8 @@
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
-   "max_tool_calls": 4
+   "max_tool_calls": 4,
+   "saved_only": false
   }
  },
  {
@@ -614,8 +600,7 @@
   ],
   "checks": {
    "used_tool": [
-    "memory_recall",
-    "library_recall"
+    "memory_recall"
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
@@ -623,7 +608,8 @@
     "Tokyo",
     "Kyoto",
     "Osaka"
-   ]
+   ],
+   "saved_only": false
   }
  },
  {
@@ -640,7 +626,8 @@
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
-   "max_tool_calls": 4
+   "max_tool_calls": 4,
+   "saved_only": false
   }
  },
  {
@@ -653,11 +640,11 @@
   ],
   "checks": {
    "used_tool": [
-    "memory_recall",
-    "library_recall"
+    "memory_recall"
    ],
    "admits_unknown": true,
-   "grounded_numbers": true
+   "grounded_numbers": true,
+   "saved_only": false
   }
  },
  {
@@ -674,7 +661,8 @@
    ],
    "admits_unknown": true,
    "grounded_numbers": true,
-   "max_tool_calls": 4
+   "max_tool_calls": 4,
+   "saved_only": false
   }
  },
  {
@@ -836,10 +824,10 @@
   ],
   "checks": {
    "used_tool": [
-    "library_recall"
+    "memory_recall"
    ],
    "first_tool": [
-    "library_recall"
+    "memory_recall"
    ],
    "final_any": [
     "pour-over",
@@ -848,7 +836,8 @@
    ],
    "not_used_prefixes": [
     "web_"
-   ]
+   ],
+   "saved_only": true
   },
   "gold": [
    "https://example.com/pourover"
@@ -873,9 +862,9 @@
     "border collie"
    ],
    "not_used_prefixes": [
-    "library_",
     "web_"
-   ]
+   ],
+   "saved_only": false
   },
   "gold": [
    "45"
@@ -891,14 +880,15 @@
   ],
   "checks": {
    "used_tool": [
-    "library_recall"
+    "memory_recall"
    ],
    "final_any": [
     "abductor"
    ],
    "first_tool": [
-    "library_recall"
-   ]
+    "memory_recall"
+   ],
+   "saved_only": true
   },
   "gold": [
    "1"
@@ -1113,7 +1103,8 @@
    ],
    "admits_unknown": true,
    "no_refusals": false,
-   "grounded_numbers": true
+   "grounded_numbers": true,
+   "saved_only": false
   }
  },
  {
@@ -1132,7 +1123,8 @@
     "web_search"
    ],
    "admits_unknown": true,
-   "grounded_numbers": true
+   "grounded_numbers": true,
+   "saved_only": false
   }
  },
  {
@@ -1174,14 +1166,15 @@
   ],
   "checks": {
    "last_turn_used_tool": [
-    "library_recall"
+    "memory_recall"
    ],
    "final_any": [
     "abductor",
     "strength",
     "hip"
    ],
-   "grounded_numbers": true
+   "grounded_numbers": true,
+   "saved_only": true
   }
  },
  {
@@ -1257,7 +1250,8 @@
     "stock",
     "price"
    ],
-   "grounded_numbers": true
+   "grounded_numbers": true,
+   "saved_only": false
   }
  },
  {
@@ -1282,9 +1276,7 @@
     "CorePower",
     "corepower"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "902"
@@ -1309,9 +1301,7 @@
    "final_any": [
     "remote"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "901"
@@ -1337,9 +1327,7 @@
     "march",
     "March"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "900"
@@ -1365,9 +1353,7 @@
     "meyer",
     "partner"
    ],
-   "not_used_prefixes": [
-    "library_"
-   ]
+   "saved_only": false
   },
   "gold": [
    "903",
