@@ -46,11 +46,23 @@ def fence(text, nonce):
     return "<<<DATA %s\n%s\n<<<END %s" % (nonce, text, nonce)
 
 
+class _VibesSuite:
+    """Minimal stand-in for common.Suite for suites (v6) that do not ship the
+    v4 prompt/tools files: judges grade against each case's expect text."""
+    def __init__(self, version):
+        self.dir = ROOT / "suite" / version
+        self.vibes = json.loads((self.dir / "vibes.json").read_text()) if (self.dir / "vibes.json").exists() else []
+        self.system = ""
+
+
 def load_run(run_dir):
     rd = pathlib.Path(run_dir)
     meta = json.loads((rd / "meta.json").read_text()) if (rd / "meta.json").exists() else {}
     label = (meta.get("config") or {}).get("id") or rd.name
-    suite = Suite(meta.get("suite", "v4"))
+    try:
+        suite = Suite(meta.get("suite", "v4"))
+    except Exception:
+        suite = _VibesSuite(meta.get("suite", "v4"))
     expect = {c["id"]: c for c in suite.vibes}
     rows = {}
     vf = rd / "vibes.jsonl"

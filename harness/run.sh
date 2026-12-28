@@ -43,6 +43,7 @@ case "${1:-}" in
     ;;
   collect6)
     id=$2; shift 2
+    git -C .. rev-parse HEAD > .harness_rev 2>/dev/null || echo unknown > .harness_rev
     sync_code; sync_finrod
     ts=$(date +%Y%m%d-%H%M%S)
     mac "mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && FINROD_DIR=~/projects/finrod nohup ~/projects/finrod/.venv/bin/python -m lleval.collect6 --config configs/$id.json $* > ~/projects/local-llm/logs/collect-$id-$ts.log 2>&1 < /dev/null & echo started pid \$!"
@@ -54,6 +55,7 @@ case "${1:-}" in
     if [ "$(mac 'kill -0 "$(cat ~/projects/local-llm/logs/queue.pid 2>/dev/null)" 2>/dev/null && echo RUNNING')" = RUNNING ]; then
       echo "a queue is already running" >&2; exit 1
     fi
+    git -C .. rev-parse HEAD > .harness_rev 2>/dev/null || echo unknown > .harness_rev
     sync_code; sync_finrod
     cargs=$(printf %s "${COLLECT_ARGS:-}" | sed "s/'/'\\\\''/g")
     mac "export PATH=\$HOME/homebrew/bin:\$PATH; mkdir -p ~/projects/local-llm/results ~/projects/local-llm/logs && cd ~/projects/local-llm/harness && if command -v tmux >/dev/null 2>&1; then tmux kill-session -t lleval-queue6 2>/dev/null; tmux new-session -d -s lleval-queue6 \"COLLECT6=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1\"; else nohup env COLLECT6=1 COLLECT_ARGS='$cargs' sh mac/queue.sh $* > ~/projects/local-llm/logs/queue.log 2>&1 < /dev/null & echo started queue pid \$!; fi"

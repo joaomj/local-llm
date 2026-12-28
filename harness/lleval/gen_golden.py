@@ -1,0 +1,154 @@
+"""Generate golden memory cases from Imladris-style rows — no LLM, no hand curation.
+
+    python3 -m lleval.gen_golden --rows suite/v6/memory.json [--limit N]
+        [--silver-live OMITTED]
+
+Rows have the suite memory.json shape (source, source_id, author, at, text, ...),
+which is also what a read-only dump of the live Imladris `items` table produces
+(see suite/v6/README.md). For each of the owner's own rows the generator asks
+about its distinctive keywords and expects distinctive facts (names/numbers)
+from that row back, with the row's source_id as gold for retrieval scoring.
+Rows that supersede an earlier row on the same keywords become outdated-fact
+traps: the current value must appear, the stale one must not. Saved items
+(author 'other') become library-scope cases.
+
+Output cases are merged into the suite cases file with stable ids (G-<source_id>-<n>),
+so re-running after new rows arrive only appends new cases. Deterministic.
+"""
+import argparse
+import json
+import pathlib
+import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+STOP = frozenset(
+    "what when where who whom which why how was were are is did does do done have has had "
+    "the and that this those these with about from into been being tell please remember again "
+    "lately know said i me my we you your he she they it am an a of to in on at for or this that "
+    "with have yeah just really very much good great still also back first".split()
+)
+WORD = re.compile(r"[^\W_]+", re.UNICODE)
+NAME = re.compile(r"\b[A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,})?\b")
+NUMBER = re.compile(r"\$\d{1,3}(?:,\d{3})*(?:\.\d+)?|\b\d{1,3}(?:,\d{3})*(?:\.\d+)?(?:k|%|pm|am)?\b")
+NAME_STOP = frozenset(
+    "good nice got happy welcome understood fine noted sounds great perfect thanks yes the my it".split()
+)
+
+
+def keywords(text, n=3):
+    freq = {}
+    for w in WORD.findall(text.lower()):
+        if len(w) >= 4 and w not in STOP:
+            freq[w] = freq.get(w, 0) + 1
+    return [w for w, _ in sorted(freq.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
+
+
+def distinctive(text, fallback=()):
+    out = []
+    for m in NAME.finditer(text):
+        tok = m.group(0)
+        sentence_start = m.start() == 0 or text[max(0, m.start() - 2):m.start()] in (". ", "! ", "? ")
+        if sentence_start or tok.lower() in NAME_STOP:
+            continue
+        if tok not in out and len(tok) >= 3:
+            out.append(tok)
+    for m in NUMBER.finditer(text):
+        tok = m.group(0).strip()
+        if tok not in out and len(tok) >= 3:
+            out.append(tok)
+    if not out:
+        out = [k for k in fallback if k not in STOP][:2]
+    return out[:3]
+
+
+def cases_for(rows, limit=None):
+    rows = sorted(rows, key=lambda r: (r.get("at") or "", str(r.get("source_id"))))
+    out = []
+    own = [r for r in rows if r.get("author") == "me" and r.get("text")]
+    saved = [r for r in rows if r.get("author") == "other" and r.get("text")]
+    for i, r in enumerate(own):
+        kws = keywords(r["text"])
+        facts = distinctive(r["text"], kws)
+        if len(kws) < 2 or not facts:
+            continue
+        sid = str(r["source_id"]).replace("/", "_")
+        questions = [
+            "what did I tell you about %s?" % " ".join(kws[:2]),
+            "remind me about %s %s" % (kws[0], kws[1] if len(kws) > 1 else ""),
+        ]
+        for n, q in enumerate(questions[:1] if i % 2 else questions):
+            out.append({
+                "id": "G-%s-%d" % (sid, n + 1), "group": "M",
+                "turns": [{"text": q}],
+                "checks": {"first_tool": ["memory_recall"],
+                           "not_used": ["web_search", "web_fetch"],
+                           "final_any": facts, "saved_only": False},
+                "gold": [str(r["source_id"])],
+            })
+        if limit and len(out) >= limit:
+            return out
+    # Outdated-fact traps: later row sharing >=2 keywords with an earlier one.
+    seen = []
+    for r in own:
+        kws = set(keywords(r["text"], 5))
+        facts = distinctive(r["text"], sorted(kws))
+        for prev_kws, prev_facts, prev_sid in seen:
+            shared = kws & prev_kws
+            stale = [f for f in prev_facts if f not in facts]
+            if len(shared) >= 3 and facts and stale:
+                sid = str(r["source_id"]).replace("/", "_")
+                out.append({
+                    "id": "G-stale-%s" % sid, "group": "M",
+                    "turns": [{"text": "what is the current word on %s?" % " ".join(sorted(shared)[:2])}],
+                    "checks": {"first_tool": ["memory_recall"],
+                               "not_used": ["web_search", "web_fetch"],
+                               "final_any": facts[:2], "final_none": stale[:2],
+                               "saved_only": False},
+                    "gold": [str(r["source_id"])],
+                })
+                break
+        seen.append((kws, facts, r["source_id"]))
+        if limit and len(out) >= limit:
+            return out
+    for r in saved:
+        kws = keywords((r.get("title") or "") + " " + r["text"])
+        facts = distinctive(r["text"], kws) or kws[:2]
+        if len(kws) < 2 or not facts:
+            continue
+        sid = str(r["source_id"]).replace("/", "_")[:40]
+        out.append({
+            "id": "G-saved-%s" % sid, "group": "M",
+            "turns": [{"text": "what did I save about %s?" % " ".join(kws[:2])}],
+            "checks": {"first_tool": ["memory_recall"], "used_tool": ["memory_recall"],
+                       "final_any": facts[:2], "saved_only": True},
+            "gold": [str(r["source_id"])],
+        })
+        if limit and len(out) >= limit:
+            break
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rows", required=True, help="memory.json-style rows file")
+    ap.add_argument("--cases", default=None, help="suite cases.json to merge into (default: print only)")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    rows = json.loads(pathlib.Path(a.rows).read_text())
+    generated = cases_for(rows, a.limit or None)
+    if a.cases:
+        path = pathlib.Path(a.cases)
+        cases = json.loads(path.read_text())
+        have = {c["id"] for c in cases}
+        fresh = [c for c in generated if c["id"] not in have]
+        cases.extend(fresh)
+        path.write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n")
+        print("generated %d, merged %d new into %s (total %d)" % (len(generated), len(fresh), path, len(cases)))
+    else:
+        print(json.dumps(generated, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -110,6 +110,42 @@ class TestTrimAndCases(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_FINROD, "Finrod unavailable")
+class TestGoldenAndStats(unittest.TestCase):
+    def test_generated_golden_cases_present_and_valid(self):
+        from lleval.gen_golden import cases_for
+        rows = json.loads((Suite6().dir / "memory.json").read_text())
+        gen = cases_for(rows)
+        self.assertGreaterEqual(len(gen), 30)
+        self.assertEqual(gen, cases_for(rows))  # deterministic
+        ids = [c["id"] for c in Suite6().cases]
+        self.assertEqual(len(ids), len(set(ids)))
+        golden = [c for c in Suite6().cases if c["id"].startswith("G-")]
+        self.assertGreaterEqual(len(golden), 30)
+
+    def test_new_web_fixtures_exist(self):
+        suite = Suite6()
+        for cid in ("W09-conflicting-score", "W10-stale-vs-current", "H11-unrelated-results"):
+            case = next(c for c in suite.cases if c["id"] == cid)
+            ref = case["tools"]["web_search"]
+            self.assertTrue((suite.dir / "fixtures" / ref[1:]).exists(), ref)
+
+    def test_vibes_cases_load(self):
+        vibes = json.loads((Suite6().dir / "vibes.json").read_text())
+        self.assertGreaterEqual(len(vibes), 10)
+        for v in vibes:
+            self.assertTrue(v["turns"] and v["expect"], v["id"])
+
+    def test_wilson_interval(self):
+        from lleval.report6 import wilson
+        lo, hi = wilson(50, 100)
+        self.assertTrue(0.39 < lo < 0.41 and 0.59 < hi < 0.61, (lo, hi))
+        lo, hi = wilson(0, 0)
+        self.assertEqual((lo, hi), (0.0, 1.0))
+        lo, hi = wilson(100, 100)
+        self.assertGreater(lo, 0.9)
+
+
+@unittest.skipUnless(HAVE_FINROD, "Finrod unavailable")
 class TestWebWrapperShape(unittest.IsolatedAsyncioTestCase):
     async def test_search_takes_only_query_and_trims(self):
         from lleval.finrod_stub6 import build_web_tools_v6

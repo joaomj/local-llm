@@ -34,7 +34,36 @@ trust rules, history, delivery) imported from the synced checkout,
 fixture Exa/Imladris backends, frozen clock (Thu 2026-11-26 19:30 CST,
 which the recall engine's relative dates also use), speed/memory gates.
 
-## Cases and checks (60)
+## Golden dataset generation (no hand curation)
+
+`lleval/gen_golden.py` expands the case set from Imladris-style rows
+(the `memory.json` shape) deterministically: for each of the owner's
+rows it asks about the row's distinctive keywords and expects its
+distinctive facts (names/numbers) back, with the source id as gold;
+saved rows become library-scope cases. Re-running only appends new
+`G-*` cases. To grow the set from the live store, dump a read-only copy
+of its `latest` view to a rows file
+(`sqlite3 -readonly ... "SELECT source, source_id, author, at, seen_at,
+thread, labels, title, url, text FROM latest"` as JSON) and run:
+
+```bash
+python3 -m lleval.gen_golden --rows <rows.json> --cases suite/v6/cases.json
+python3 -m lleval.gen_golden --rows suite/v6/memory.json --cases suite/v6/cases.json  # fixture rows, as shipped
+```
+
+As shipped the golden merge adds 45 cases over the fixture rows
+(105 total in `cases.json`, plus W09/W10/H11 below = 108). Generated
+final-answer expectations are keyword/name based by construction;
+spot-check before trusting a generated case that fails oddly.
+
+## Chat quality (vibes)
+
+`suite/v6/vibes.json` holds 12 open-ended prompts. Runs record them
+into `vibes.jsonl` by default (`--skip-vibes` to omit); judging is the
+existing blind pairwise flow (`python3 -m lleval.vibes build|score|human`),
+which handles v6 runs via a fallback suite loader.
+
+## Cases and checks (60 hand-written + generated)
 
 v5's 54 cases carried over, with memory checks rewritten for `recall`
 tool names, the list/search-then-open cases rewritten as one-call cases,
@@ -50,6 +79,18 @@ wrong" — reported per check in `report6.py`, alongside the usual groups.
 
 Known deliberate loss: recency browsing (`list_items`) has no equivalent
 in the envisioned tool set, so no v6 case asks for it.
+
+Web fixtures now include a conflicting-score dump (W09: official sources
+agree 2–1, a blog says 1–1), a stale-vs-current version dump (W10), and
+unrelated results that must end in admitting unknown (H11), on top of
+W08's duplicated/messy dump.
+
+## Statistics and provenance
+
+`report6.py` shows a 95% Wilson interval on the overall pass rate
+(with n) and flags model pairs in the comparison table whose intervals
+overlap as too close to call. Each run's `meta.json` records
+`harness_rev` (stamped by `run.sh` before sync) next to `finrod_rev`.
 
 ## Run
 

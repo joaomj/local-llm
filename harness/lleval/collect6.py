@@ -112,6 +112,61 @@ async def run_cases6(suite, cfg, server_url, run_dir, samples, only, deadline_s,
                 len(done), total))
 
 
+
+def harness_rev():
+    """Harness revision for provenance: run.sh stamps .harness_rev before sync
+    (the Mac copy has no .git); locally, ask git."""
+    stamp = ROOT / ".harness_rev"
+    if stamp.exists():
+        return stamp.read_text().strip() or "unknown"
+    try:
+        import subprocess
+        out = subprocess.run(["git", "-C", str(ROOT.parent), "rev-parse", "HEAD"],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return out or "unknown"
+    except Exception:
+        return "unknown"
+
+
+async def run_vibes6(suite, cfg, server_url, run_dir, samples, deadline_s, verbatim):
+    """Record vibes cases (suite/v6/vibes.json) exactly like ordinary cases;
+    judging is lleval.vibes. Rows carry a transcript in the v4 vibes shape."""
+    vibes = json.loads((suite.dir / "vibes.json").read_text()) if (suite.dir / "vibes.json").exists() else []
+    if not vibes:
+        return
+    out = run_dir / "vibes.jsonl"
+    done = set()
+    if out.exists():
+        for line in out.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if not r.get("error"):
+                    done.add((r["case"], r["sample"]))
+    for sample in range(samples):
+        for vc in vibes:
+            if (vc["id"], sample) in done:
+                continue
+            t0 = time.time()
+            case = {"id": vc["id"], "group": "V", "turns": [{"text": t} for t in vc["turns"]], "checks": {}}
+            try:
+                record = await run_case(suite, case, cfg, base_url=server_url + "/v1",
+                                        seed=2000 + sample, verbatim=verbatim, deadline_s=deadline_s)
+                transcript = []
+                for turn_text, tr in zip(vc["turns"], record["turns"]):
+                    transcript.append({"role": "user", "content": turn_text})
+                    transcript.append({"role": "assistant", "content": tr.get("delivered", "")})
+                row = {"case": vc["id"], "sample": sample, "secs": round(time.time() - t0, 1),
+                       "transcript": transcript, "stats": {"usages": record.get("usages")}}
+            except Exception as exc:  # one vibes case must not kill the run
+                log("vibes %s sample %d: ERROR %s (continuing)" % (vc["id"], sample, type(exc).__name__))
+                row = {"case": vc["id"], "sample": sample, "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                       "secs": round(time.time() - t0, 1), "transcript": []}
+            with open(out, "a") as fh:
+                fh.write(json.dumps(row, default=str) + "\n")
+            done.add((vc["id"], sample))
+            log("vibes %s sample %d: %.1fs" % (vc["id"], sample, row["secs"]))
+
+
 async def _submit_timed(suite, cfg, server_url, case, text, seed, verbatim, deadline_s, seed_store=None):
     core, rec, voice, exa, memory, library = await make_stub_core(
         suite, case, cfg, base_url=server_url + "/v1", seed=seed, verbatim=verbatim)
@@ -191,6 +246,7 @@ def main():
     ap.add_argument("--samples", type=int, default=3)
     ap.add_argument("--skip-speed", action="store_true")
     ap.add_argument("--verbatim", action="store_true", help="keep Finrod build_model settings untouched")
+    ap.add_argument("--skip-vibes", action="store_true", help="do not record vibes cases (suite/v6/vibes.json)")
     ap.add_argument("--deadline", type=int, default=240, help="per-turn deadline seconds (harness guard; Finrod has none)")
     a = ap.parse_args()
 
@@ -224,6 +280,7 @@ def main():
                 "deadline_s": a.deadline, "finrod_rev": finrod_rev(),
                 "finrod_context_window": fin.get("context_window", 65536),
                 "finrod_context_ok": int(fin.get("context_window", 65536)) >= 64000,
+                "harness_rev": harness_rev(),
                 "start_available_pct": base_free, "start_swap_mb": v4.swap_mb(),
                 "mac": v4.sh("sysctl -n machdep.cpu.brand_string hw.memsize; sw_vers -productVersion").split("\n"),
                 "server_version": version}
@@ -237,6 +294,9 @@ def main():
         eff_cfg = effective_candidate(cfg_raw, served_name)
         asyncio.run(run_cases6(suite, eff_cfg, server.url, run_dir, a.samples,
                                set(filter(None, a.only.split(","))), a.deadline, a.verbatim))
+        if not a.skip_vibes:
+            v4.write_status(run_dir, state="vibes")
+            asyncio.run(run_vibes6(suite, eff_cfg, server.url, run_dir, a.samples, a.deadline, a.verbatim))
         if not a.skip_speed:
             v4.write_status(run_dir, state="speed")
             speed = asyncio.run(run_speed6(suite, eff_cfg, server, run_dir, a.verbatim, a.deadline))
