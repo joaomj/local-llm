@@ -185,6 +185,64 @@ Gemma candidates are not planned to run on v5 (decision 2026-12-27);
 LFM3-1.7B MLX 4bit is the model to make work. The run's raw evidence is
 in `results/lfm3-1.7b-mlx-4bit/20261227-230217/` (local results tree).
 
+## Suite v6 first run: LFM3-1.7B MLX 4bit (2026-12-28)
+
+Suite v6 (the envisioned environment emulated harness-side: one
+`memory_recall` tool with a `saved_only` scope parameter, one-input
+`web_search`, single-url `web_fetch`, server-side query cleanup) ran
+LFM3-1.7B MLX 4bit on 2026-12-28, run `20261228-025213`: **26%
+all-checks** (95% CI 24-29%, n=1548; 516 cases x 3 samples). By group:
+K (clock) 100%, W (web) 90%, F (voice/files) 58%, N (no-tool) 50%,
+P (persona) 47%, M (memory) 24%, T (multi-turn) 23%, H (unknowable)
+20%. Hand-written cases pass 53%; generated memory cases are
+wording-sensitive: "what did I tell you about X?" (`-1`) 62%,
+"remind me about X" (`-2`) 34%, "do you remember that thing about
+X?" (`-3`) 4%. Gates pass: warm write 41.7 tok/s through Finrod,
+peak RSS 1.48 GB, 0 MB swap growth.
+
+Most of the gap is wiring around the model, not the model. Fixes, in
+priority order (all Finrod/Imladris-side unless noted; gains are
+rough estimates from this run's failure counts):
+
+1. **Fix the saved-vs-personal scope switch.** Saved-item cases
+   (`G-saved-*`, 30% of the suite) pass 3%: the model left
+   `saved_only` unset in ~97% of recall calls, so recall searched
+   only personal rows and the saved gold item was never returned.
+   Fix in Finrod: infer scope from the user's wording ("what did I
+   save about..."), or split recall into plainly named
+   personal/library tools. Biggest single win (~+8-10 points).
+2. **Force a memory lookup on "do you remember...?" questions.**
+   277 of 283 zero-tool memory samples are the `-3` wording; the
+   model answers from persona ("Yes, I remember...") without
+   calling recall. Fix in Finrod code: past-tense questions about
+   the user must call `memory_recall` before answering, and claims
+   of remembering without a tool return are blocked (~+10 points
+   if `-3` reaches the `-1` level).
+3. **Stop tool-call loops.** 123 runs (8%) repeated near-identical
+   searches to the 50-call cap and ended in Finrod's "I couldn't
+   answer that just now" fallback; none passed. This also drags
+   group H down. Fix in Finrod: a per-exchange tool-call budget
+   (~4-5), deduplication of repeated calls, and a forced final
+   answer (or admission of unknown) instead of the empty fallback.
+4. **Preserve the user's keywords in the recall query.** 432 memory
+   samples retrieved the wrong items because the model rewrote the
+   query into generic phrases ("Finrod note about bug, sleep")
+   dropping the user's distinctive terms. Fix in Finrod/Imladris:
+   search the user's original words alongside (or instead of) the
+   model's rewrite; the recall engine already cleans queries
+   server-side.
+5. **Answer from retrieved passages.** In ~120 cases recall returned
+   the gold item but the reply still hedged ("I don't have a record
+   of that... could you remind me?"). Fix in Finrod: when recall
+   returned passages and the draft admits ignorance, retry once
+   with the passages pinned as the answer source.
+
+Harness caveats: `final_any` is an exact-phrase check, so correct
+paraphrases fail it (e.g. "Ghibli Studio" for "Studio Ghibli");
+generated memory cases are 91% of the suite, so the 26% headline is
+mostly a memory-retrieval score, not a general quality score.
+Vibes were recorded (36 samples in `vibes.jsonl`) but not yet judged.
+
 ### Core AI ANE candidate (2026-12-24)
 
 Gemma 4 E2B through LiteRT-LM on the Apple Neural Engine (`--backend=npu`), model
