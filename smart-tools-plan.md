@@ -12,7 +12,11 @@ Imladris branch `smart-search` (commit 1801422), Finrod branch
 there is no separate Exa repo). One deliberate deviation: `web_fetch`
 kept its name (now one `url` input) so the v5 harness cases and tool
 names in stored history stay valid. Not yet deployed to the Mac mini
-or home server; v5 still stubs Imladris search (item 4).
+or home server; v5 still stubs Imladris search (item 4). Owner decision
+2026-12-28: the hardcoded cleanup lists in Imladris stay as-is for now
+(flagged provisional on that branch, commit a8ae85e) — a general,
+non-hardcoded replacement is future work there. The harness may keep
+using hardcoded logic; its job is measuring, not serving patterns.
 
 ## 1. A bigger golden dataset mined from Imladris
 
