@@ -243,6 +243,36 @@ generated memory cases are 91% of the suite, so the 26% headline is
 mostly a memory-retrieval score, not a general quality score.
 Vibes were recorded (36 samples in `vibes.jsonl`) but not yet judged.
 
+**Suite v6.1 implemented (2026-12-29, measures 1–4, harness-side only):**
+scope-free recall (no `saved_only` parameter; results labelled personal/saved,
+taint follows returned rows), verbatim user words searched alongside the
+model's query, a 6-call per-turn tool budget that withdraws tools and forces
+a final answer plus per-turn duplicate caching, and a gold-blind
+pinned-passage retry when a draft admits ignorance despite retrieved
+passages. See `suite/v6.1/README.md`; run with `./run61.sh <config-id>`,
+compare with `python3 -m lleval.report61 --compare`. Measure 5 (provenance
+gate + training) is deliberately not in v6.1.
+
+**Suite v6.1 first run: LFM3-1.7B MLX 4bit (2026-12-29)** run
+`20261229-014409`: **42% all-checks** (95% CI 40–45%, n=1548) vs v6's 26%
+(24–29%) — no interval overlap. By group: K 100%, W 83%, F 67%, M 42%
+(was 24%), H 23%, P 27%, T 17%, N 17% (small-n hand-written groups,
+9–30 samples each; treat P/T/N moves as noise-level). By check:
+`retrieved_gold` 49% → 83% is the headline; G-saved cases 3% → 39%
+(183/468); wording variants -1 62% → 70%, -2 34% → 43%, -3 ("do you
+remember…?") 4% → 15% — still the model's own recall decision failing,
+i.e. measure-5 territory. The pinned-passage retry fired 443 times
+(retried cases pass 47%); the 6-call budget capped 207 turns (9 pass —
+hard cases that previously looped to 50 calls and no answer; now they
+end in a forced best-effort answer). Memory gates pass (peak RSS
+1.37 GB, 0 swap); the write-speed "gate fail" is the known wall-clock
+metric artifact (warm scenario carries a 34k-token accumulated prompt).
+Two smoke-test refinements landed before this run: per-scope quota in
+scope-free recall (pooled top-N crowded saved gold out), and verbatim
+user words as a separate small sub-search instead of merged into the
+model query (merged generic words like "save" diluted ranking). Vibes
+recorded, not yet judged.
+
 ### Core AI ANE candidate (2026-12-24)
 
 Gemma 4 E2B through LiteRT-LM on the Apple Neural Engine (`--backend=npu`), model
