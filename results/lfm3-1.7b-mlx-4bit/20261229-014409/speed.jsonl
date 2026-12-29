@@ -1,0 +1,15 @@
+{"secs": 5.45, "prompt_tokens": 5628, "output_tokens": 152, "tok_per_s": 27.9, "scenario": "cold", "repeat": 0}
+{"secs": 18.13, "prompt_tokens": 34396, "output_tokens": 235, "tok_per_s": 13.0, "scenario": "warm", "repeat": 0}
+{"secs": 3.71, "prompt_tokens": 6475, "output_tokens": 108, "tok_per_s": 29.1, "scenario": "after_search", "repeat": 0}
+{"secs": 29.11, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 5.4, "scenario": "long_cold", "repeat": 0}
+{"secs": 2.72, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 58.1, "scenario": "long_warm", "repeat": 0}
+{"secs": 5.42, "prompt_tokens": 5628, "output_tokens": 152, "tok_per_s": 28.0, "scenario": "cold", "repeat": 1}
+{"secs": 18.14, "prompt_tokens": 34396, "output_tokens": 235, "tok_per_s": 13.0, "scenario": "warm", "repeat": 1}
+{"secs": 3.75, "prompt_tokens": 6475, "output_tokens": 108, "tok_per_s": 28.8, "scenario": "after_search", "repeat": 1}
+{"secs": 29.13, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 5.4, "scenario": "long_cold", "repeat": 1}
+{"secs": 2.71, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 58.3, "scenario": "long_warm", "repeat": 1}
+{"secs": 5.4, "prompt_tokens": 5628, "output_tokens": 152, "tok_per_s": 28.1, "scenario": "cold", "repeat": 2}
+{"secs": 18.0, "prompt_tokens": 34396, "output_tokens": 235, "tok_per_s": 13.1, "scenario": "warm", "repeat": 2}
+{"secs": 3.75, "prompt_tokens": 6475, "output_tokens": 108, "tok_per_s": 28.8, "scenario": "after_search", "repeat": 2}
+{"secs": 29.15, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 5.4, "scenario": "long_cold", "repeat": 2}
+{"secs": 2.68, "prompt_tokens": 22405, "output_tokens": 158, "tok_per_s": 59.0, "scenario": "long_warm", "repeat": 2}
