@@ -1,0 +1,45 @@
+[
+ {
+  "name": "recall",
+  "description": "Recall from the second brain in one call: ask in plain words, get wide labelled passages back (personal and saved together, each labelled), ready to answer from.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "query"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "append",
+  "description": "Append items to the store (idempotent).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array"
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false
+  }
+ }
+]

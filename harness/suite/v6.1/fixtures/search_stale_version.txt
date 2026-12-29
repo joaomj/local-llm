@@ -1,0 +1,13 @@
+Title: Python 3.12 release notes
+URL: https://www.python.org/downloads/release/python-3120/
+Published: 2023-10-02T00:00:00.000Z
+Highlights:
+Python 3.12.0 is the latest release in the 3.12 series, with f-string improvements and a new type parameter syntax.
+
+---
+
+Title: Python 3.15.1 maintenance release
+URL: https://www.python.org/downloads/release/python-3151/
+Published: 2026-11-18T00:00:00.000Z
+Highlights:
+Python 3.15.1 is the current release. It contains about 240 bug fixes since 3.15.0.

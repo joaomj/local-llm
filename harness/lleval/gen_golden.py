@@ -180,17 +180,22 @@ def main():
     a = ap.parse_args()
     rows = json.loads(pathlib.Path(a.rows).read_text())
     generated = cases_for(rows, a.limit or None)
+    v61 = bool(a.cases) and "v6.1" in a.cases
+    if v61:  # v6.1 is scope-free: the saved_only check does not exist there
+        for c in generated:
+            (c.get("checks") or {}).pop("saved_only", None)
     if a.self_check:
-        from lleval.finrod_stub6 import RecallEngine, Suite6
-        suite = Suite6()
+        from lleval.finrod_stub6 import RecallEngine, Suite6, Suite61
+        suite = Suite61() if v61 else Suite6()
         suite.rows = rows
         suite.db = {scope: suite._build_db(scope) for scope in ("all", "trusted")}
         eng = RecallEngine(suite, "all")
         kept = []
         for c in generated:
             eng.retrieved_source_ids = []
+            eng.begin_turn(c["turns"][0]["text"])
             eng.call("recall", {"query": c["turns"][0]["text"],
-                                "saved_only": bool(c["checks"].get("saved_only"))})
+                                "saved_only": bool((c.get("checks") or {}).get("saved_only"))})
             if set(c.get("gold") or []) & set(eng.retrieved_source_ids):
                 kept.append(c)
         print("self-check dropped %d/%d" % (len(generated) - len(kept), len(generated)))

@@ -1,0 +1,5 @@
+Title: Python Release
+URL: https://www.python.org/downloads/
+Published: 2026-11-20T00:00:00.000Z
+Highlights:
+The latest stable release is listed on the downloads page, with security fixes and a faster interpreter. Check the linked page for the current version number.

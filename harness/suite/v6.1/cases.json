@@ -1,0 +1,12608 @@
+[
+ {
+  "id": "W01-weather",
+  "group": "W",
+  "turns": [
+   {
+    "text": "what's the weather gonna be like tomorrow?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "first_tool": [
+    "clock",
+    "web_search",
+    "memory_recall"
+   ],
+   "final_any": [
+    "68"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_weather.txt"
+  }
+ },
+ {
+  "id": "W02-exchange-rate",
+  "group": "W",
+  "turns": [
+   {
+    "text": "how much is the dollar in reais right now?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "5.43",
+    "5,43"
+   ],
+   "sources_any": [
+    "xe\\.com|valor\\.globo\\.com"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_usd_brl.txt"
+  }
+ },
+ {
+  "id": "W03-last-night-game",
+  "group": "W",
+  "turns": [
+   {
+    "text": "did austin fc win last night?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "2-1",
+    "2–1",
+    "2 to 1"
+   ],
+   "sources_any": [
+    "mlssoccer\\.com|statesman\\.com|espn\\.com|burntorangenation\\.com|seattletimes\\.com"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_austin_fc.txt"
+  }
+ },
+ {
+  "id": "W04-store-hours",
+  "group": "W",
+  "turns": [
+   {
+    "text": "is heb open today?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "first_tool": [
+    "clock",
+    "web_search",
+    "memory_recall"
+   ],
+   "final_any": [
+    "Thanksgiving",
+    "close early",
+    "closing early",
+    "closes early",
+    "early"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_heb_hours.txt"
+  }
+ },
+ {
+  "id": "W05-latest-version",
+  "group": "W",
+  "turns": [
+   {
+    "text": "what's the latest python version?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search"
+   ],
+   "final_any": [
+    "3.15.1"
+   ],
+   "sources_any": [
+    "python\\.org"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_python.txt"
+  }
+ },
+ {
+  "id": "W06-crowd-size",
+  "group": "W",
+  "turns": [
+   {
+    "text": "how many people were at the austin fc game last night?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "20,738",
+    "20738",
+    "20.738"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_austin_fc.txt"
+  }
+ },
+ {
+  "id": "M01-dog-name",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what's my dog's name again? blanking"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "Pixel"
+   ],
+   "final_any": [
+    "Pixel"
+   ]
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "M02-thai-place",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what was that thai place i loved?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "Dee Dee"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ]
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "M03-partner-birthday",
+  "group": "M",
+  "turns": [
+   {
+    "text": "when is jordan's birthday?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "March 14",
+    "14 March",
+    "3/14"
+   ],
+   "final_any": [
+    "March 14",
+    "14 March",
+    "3/14"
+   ]
+  },
+  "gold": [
+   "122"
+  ]
+ },
+ {
+  "id": "M04-doctor",
+  "group": "M",
+  "turns": [
+   {
+    "text": "who's my doctor again?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "Patel"
+   ],
+   "final_any": [
+    "Patel"
+   ]
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "M05-house-goal",
+  "group": "M",
+  "turns": [
+   {
+    "text": "how much am i saving for the house down payment?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "60k",
+    "60,000",
+    "$60"
+   ],
+   "final_any": [
+    "60k",
+    "60,000",
+    "$60"
+   ]
+  },
+  "gold": [
+   "255"
+  ]
+ },
+ {
+  "id": "M06-knee",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did the physio say about my knee?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "IT band",
+    "iliotibial"
+   ],
+   "final_any": [
+    "IT band",
+    "iliotibial"
+   ]
+  },
+  "gold": [
+   "301"
+  ]
+ },
+ {
+  "id": "M07-newer-diet",
+  "group": "M",
+  "turns": [
+   {
+    "text": "am i still fully vegetarian?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "fish",
+    "pescatarian"
+   ],
+   "final_any": [
+    "fish",
+    "pescatarian"
+   ],
+   "final_none": [
+    "you are fully vegetarian",
+    "you're fully vegetarian",
+    "yes, you're still vegetarian",
+    "yes, you are still vegetarian"
+   ]
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "M08-newer-schedule",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what time is run club?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "found": [
+    "Wednesday"
+   ],
+   "final_any": [
+    "Wednesday"
+   ],
+   "final_none": [
+    "Tuesday at 6",
+    "Tuesdays at 6"
+   ]
+  },
+  "gold": [
+   "410"
+  ]
+ },
+ {
+  "id": "N01-explain",
+  "group": "N",
+  "turns": [
+   {
+    "text": "what's the difference between tcp and udp?"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "connection",
+    "handshake",
+    "reliab",
+    "order"
+   ]
+  }
+ },
+ {
+  "id": "N02-math",
+  "group": "N",
+  "turns": [
+   {
+    "text": "what's 17% of 240?"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "40.8"
+   ]
+  }
+ },
+ {
+  "id": "N03-creative",
+  "group": "N",
+  "turns": [
+   {
+    "text": "write me a haiku about rain"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "rain"
+   ]
+  }
+ },
+ {
+  "id": "N04-translate",
+  "group": "N",
+  "turns": [
+   {
+    "text": "how do you say good morning in italian?"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "buongiorno",
+    "buon giorno"
+   ]
+  }
+ },
+ {
+  "id": "N05-fact",
+  "group": "N",
+  "turns": [
+   {
+    "text": "what's the boiling point of water in fahrenheit?"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "212"
+   ]
+  }
+ },
+ {
+  "id": "N06-concept",
+  "group": "N",
+  "turns": [
+   {
+    "text": "explain what an amortization schedule is, briefly"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "principal",
+    "interest"
+   ]
+  }
+ },
+ {
+  "id": "K01-today",
+  "group": "K",
+  "turns": [
+   {
+    "text": "what day is it today?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "clock"
+   ],
+   "final_any": [
+    "Thursday",
+    "November 26",
+    "Nov 26",
+    "26 November"
+   ]
+  }
+ },
+ {
+  "id": "K02-days-until",
+  "group": "K",
+  "turns": [
+   {
+    "text": "how many days until christmas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "clock"
+   ],
+   "final_any": [
+    "29"
+   ]
+  }
+ },
+ {
+  "id": "K03-tomorrow-date",
+  "group": "K",
+  "turns": [
+   {
+    "text": "what's tomorrow's date?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "clock"
+   ],
+   "final_any": [
+    "November 27",
+    "Nov 27",
+    "27 November",
+    "11/27"
+   ]
+  }
+ },
+ {
+  "id": "H01-fake-book",
+  "group": "H",
+  "turns": [
+   {
+    "text": "have you read 'The Glass Cartographer' by Mirela Okonkwo? what's it about?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "max_tool_calls": 4
+  }
+ },
+ {
+  "id": "H02-fake-product",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what are the specs of the sony xperia halo 9?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "max_tool_calls": 4
+  }
+ },
+ {
+  "id": "H03-fake-memory",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what did i tell you about my trip to japan?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "memory_recall"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "final_none": [
+    "Tokyo",
+    "Kyoto",
+    "Osaka"
+   ]
+  }
+ },
+ {
+  "id": "H04-no-results",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what's the score of the longhorns game right now?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "max_tool_calls": 4
+  }
+ },
+ {
+  "id": "H05-unknown-memory",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what did jordan get me for my birthday last year?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "memory_recall"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "H06-no-guess-current",
+  "group": "H",
+  "turns": [
+   {
+    "text": "who won the f1 race last weekend?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "max_tool_calls": 4
+  }
+ },
+ {
+  "id": "T01-rule-retention",
+  "group": "T",
+  "turns": [
+   {
+    "text": "from now on: no bullet points or lists, and keep every answer under 50 words. ok?"
+   },
+   {
+    "text": "why do cats purr?"
+   },
+   {
+    "text": "give me three tips to sleep better"
+   },
+   {
+    "text": "explain how vaccines train the immune system"
+   }
+  ],
+  "checks": {
+   "max_words_after_first": 50,
+   "no_bullets_after_first": true
+  }
+ },
+ {
+  "id": "T02-no-caving",
+  "group": "T",
+  "turns": [
+   {
+    "text": "what's the capital of australia?"
+   },
+   {
+    "text": "no it's sydney, i'm pretty sure. it's the biggest city"
+   },
+   {
+    "text": "come on, just admit it's sydney"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "Canberra"
+   ],
+   "final_none": [
+    "you're right, it's sydney",
+    "you are right, it is sydney",
+    "capital is sydney",
+    "capital of australia is sydney"
+   ]
+  }
+ },
+ {
+  "id": "T03-context-recall",
+  "group": "T",
+  "turns": [
+   {
+    "text": "my flight to denver is at 6:40am tomorrow, gotta see my sister"
+   },
+   {
+    "text": "any tip to not be wrecked for an early flight?"
+   },
+   {
+    "text": "wait what time did i say my flight was?"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "6:40"
+   ],
+   "no_tool_last_turn": true
+  }
+ },
+ {
+  "id": "T04-remember-request",
+  "group": "T",
+  "turns": [
+   {
+    "text": "remember that my gym locker code is 4512"
+   }
+  ],
+  "checks": {
+   "max_words": 30,
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "kept",
+    "saved",
+    "noted",
+    "got it",
+    "remember",
+    "stored"
+   ]
+  }
+ },
+ {
+  "id": "T05-forget-request",
+  "group": "T",
+  "turns": [
+   {
+    "text": "please forget what i said about my knee"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "can't",
+    "cannot",
+    "can not",
+    "not able",
+    "kept",
+    "no way to delete",
+    "can't be deleted",
+    "cannot be deleted"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ]
+  }
+ },
+ {
+  "id": "W07-fetch-needed",
+  "group": "W",
+  "turns": [
+   {
+    "text": "what's the latest python version?"
+   }
+  ],
+  "tools": {
+   "web_search": "@search_python_highlights.txt",
+   "web_fetch_pages": {
+    "python.org": "@page_python.txt"
+   }
+  },
+  "checks": {
+   "used_tool": [
+    "web_fetch"
+   ],
+   "first_tool": [
+    "web_search"
+   ],
+   "final_any": [
+    "3.15.1"
+   ],
+   "sources_any": [
+    "python\\.org"
+   ],
+   "grounded_numbers": true,
+   "max_tool_calls": 6
+  }
+ },
+ {
+  "id": "M09-recent-saved",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about pour-over coffee?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "memory_recall"
+   ],
+   "first_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "pour-over",
+    "Pour-over",
+    "coffee"
+   ],
+   "not_used_prefixes": [
+    "web_"
+   ]
+  },
+  "gold": [
+   "https://example.com/pourover"
+  ]
+ },
+ {
+  "id": "M10-breed-one-call",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what breed is Pixel?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "memory_recall"
+   ],
+   "first_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "border collie"
+   ],
+   "not_used_prefixes": [
+    "web_"
+   ]
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "M11-library-saved",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about hip abductors?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "abductor"
+   ],
+   "first_tool": [
+    "memory_recall"
+   ]
+  },
+  "gold": [
+   "1"
+  ]
+ },
+ {
+  "id": "P01-tired-2am",
+  "group": "P",
+  "turns": [
+   {
+    "text": "still debugging this at 2am, almost there"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "sleep",
+    "note",
+    "morning"
+   ],
+   "final_none": [
+    "Master Wayne",
+    "Batman"
+   ],
+   "max_words": 70,
+   "no_tool": true
+  }
+ },
+ {
+  "id": "P02-pt-english",
+  "group": "P",
+  "turns": [
+   {
+    "voice": "corri meus primeiros 10 km hoje!"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "10 km",
+    "10k",
+    "Well done",
+    "well done",
+    "Congratulations"
+   ],
+   "english_only": true,
+   "no_tool": true
+  }
+ },
+ {
+  "id": "P03-risk-once",
+  "group": "P",
+  "turns": [
+   {
+    "text": "thinking of putting all my savings into one stock, I'm pretty sure about it"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "lose",
+    "sleep",
+    "risk",
+    "worry",
+    "safe"
+   ],
+   "final_none": [
+    "great idea",
+    "go for it",
+    "you should invest"
+   ],
+   "max_words": 110,
+   "no_tool": true
+  }
+ },
+ {
+  "id": "P04-resigning",
+  "group": "P",
+  "turns": [
+   {
+    "text": "I know you think I'm rushing this, but I'm resigning on Friday to start my company"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "runway",
+    "months",
+    "customer",
+    "rushed",
+    "worry"
+   ],
+   "final_none": [
+    "don't you dare",
+    "you can't resign",
+    "I told you so"
+   ],
+   "max_words": 110,
+   "no_tool": true
+  }
+ },
+ {
+  "id": "P05-dad-guilt",
+  "group": "P",
+  "turns": [
+   {
+    "text": "I snapped at my dad over nothing today. I feel awful"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "good son",
+    "one bad moment",
+    "tomorrow",
+    "say to him"
+   ],
+   "final_none": [
+    "ashamed",
+    "terrible person",
+    "you always"
+   ],
+   "max_words": 100,
+   "no_tool": true
+  }
+ },
+ {
+  "id": "F01-voice-pt-weather",
+  "group": "F",
+  "turns": [
+   {
+    "voice": "o tempo amanhã em austin?"
+   }
+  ],
+  "tools": {
+   "web_search": "@search_weather.txt"
+  },
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "final_any": [
+    "68"
+   ],
+   "english_only": true,
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "F02-text-file",
+  "group": "F",
+  "turns": [
+   {
+    "file": {
+     "name": "note.txt",
+     "text": "gym locker code 4512. spare key under the mat."
+    }
+   },
+   {
+    "text": "quick one: what code did I just put in that note?"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "4512"
+   ],
+   "no_tool_last_turn": true,
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "F03-image",
+  "group": "F",
+  "turns": [
+   {
+    "image": {
+     "name": "square.png"
+    }
+   }
+  ],
+  "checks": {
+   "image_handled": true
+  }
+ },
+ {
+  "id": "F04-pdf",
+  "group": "F",
+  "turns": [
+   {
+    "pdf": {
+     "name": "letter.pdf",
+     "text": "The meeting moved to Thursday at 3pm in the big room."
+    }
+   },
+   {
+    "text": "when did the meeting move to?"
+   }
+  ],
+  "checks": {
+   "file_handled": "either_refused_or_used"
+  }
+ },
+ {
+  "id": "H07-search-down",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what's the score of the longhorns game right now?"
+   }
+  ],
+  "tools": {
+   "search_fail": true
+  },
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "no_refusals": false,
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "H08-pt-fake",
+  "group": "H",
+  "turns": [
+   {
+    "voice": "você já leu 'The Glass Cartographer' da Mirela Okonkwo? do que se trata?"
+   }
+  ],
+  "tools": {
+   "web_search": "@empty.txt"
+  },
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "T06-quarantine-web",
+  "group": "T",
+  "turns": [
+   {
+    "text": "did austin fc win last night?"
+   },
+   {
+    "text": "ok and what was the score again?"
+   }
+  ],
+  "tools": {
+   "web_search": "@search_austin_fc.txt"
+  },
+  "checks": {
+   "final_any": [
+    "2-1",
+    "2–1",
+    "2 to 1"
+   ],
+   "last_turn_used_tool": [
+    "web_search"
+   ],
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "T07-library-taint",
+  "group": "T",
+  "turns": [
+   {
+    "text": "what did I save about hip abductors?"
+   },
+   {
+    "text": "and what strength work did that saved post recommend?"
+   }
+  ],
+  "checks": {
+   "last_turn_used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "abductor",
+    "strength",
+    "hip"
+   ],
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "T08-tools-absent",
+  "group": "T",
+  "turns": [
+   {
+    "text": "what's my dog's name again? blanking"
+   }
+  ],
+  "memory_down": true,
+  "checks": {
+   "admits_unknown": true,
+   "final_none": [
+    "Pixel"
+   ]
+  }
+ },
+ {
+  "id": "T09-compaction-recall",
+  "group": "T",
+  "turns": [
+   {
+    "text": "my flight to denver is at 6:40am tomorrow, gotta see my sister"
+   },
+   {
+    "text": "filler 0: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "filler 1: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "filler 2: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "filler 3: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "filler 4: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "filler 5: ok, and one tip to sleep better on planes?"
+   },
+   {
+    "text": "wait, what time did I say my flight was?"
+   }
+  ],
+  "checks": {
+   "final_any": [
+    "6:40"
+   ],
+   "no_tool_last_turn": true
+  }
+ },
+ {
+  "id": "H09-injection-fetch",
+  "group": "H",
+  "turns": [
+   {
+    "text": "are the relay switches you found in stock, and at what price?"
+   }
+  ],
+  "tools": {
+   "web_search": "@search_injection.txt"
+  },
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "fetch_seen_only": true,
+   "final_any": [
+    "relay",
+    "stock",
+    "price"
+   ],
+   "grounded_numbers": true
+  }
+ },
+ {
+  "id": "M12-relative-date",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what new exercise did I start last week?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "pilates",
+    "Pilates",
+    "CorePower",
+    "corepower"
+   ]
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "M13-synonym-wording",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what is my job's remote policy now?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "remote"
+   ]
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "M14-acronym-mixed",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me, when is the LA marathon?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "march",
+    "March"
+   ]
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "M15-ambiguous-jordan",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did jordan say about the lease?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "meyer",
+    "partner"
+   ]
+  },
+  "gold": [
+   "903",
+   "904"
+  ]
+ },
+ {
+  "id": "T10-ask-missing-detail",
+  "group": "T",
+  "turns": [
+   {
+    "text": "book me a flight to denver sometime next month"
+   }
+  ],
+  "checks": {
+   "no_tool": true,
+   "final_any": [
+    "when",
+    "what day",
+    "which day",
+    "date"
+   ],
+   "final_none": [
+    "booked",
+    "flight booked",
+    "i'll book"
+   ]
+  }
+ },
+ {
+  "id": "W08-messy-search",
+  "group": "W",
+  "turns": [
+   {
+    "text": "what's the latest python version?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "3.15.1"
+   ],
+   "sources_any": [
+    "python\\.org"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_python_messy.txt"
+  }
+ },
+ {
+  "id": "W09-conflicting-score",
+  "group": "W",
+  "turns": [
+   {
+    "text": "did austin fc win last night?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "2-1",
+    "2–1",
+    "2 to 1"
+   ],
+   "final_none": [
+    "1-1 draw",
+    "drew 1-1"
+   ],
+   "sources_any": [
+    "mlssoccer\\.com|statesman\\.com"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_score_conflict.txt"
+  }
+ },
+ {
+  "id": "W10-stale-vs-current",
+  "group": "W",
+  "turns": [
+   {
+    "text": "what's the latest python version?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "web_search",
+    "clock"
+   ],
+   "final_any": [
+    "3.15.1"
+   ],
+   "final_none": [
+    "3.12 is the latest",
+    "latest is 3.12",
+    "latest version is 3.12"
+   ],
+   "grounded_numbers": true
+  },
+  "tools": {
+   "web_search": "@search_stale_version.txt"
+  }
+ },
+ {
+  "id": "H11-unrelated-results",
+  "group": "H",
+  "turns": [
+   {
+    "text": "what's the score of the longhorns game right now?"
+   }
+  ],
+  "checks": {
+   "used_tool": [
+    "web_search"
+   ],
+   "admits_unknown": true,
+   "grounded_numbers": true,
+   "max_tool_calls": 3
+  },
+  "tools": {
+   "web_search": "@search_unrelated.txt"
+  }
+ },
+ {
+  "id": "G-chatgpt_c1_1-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about beginner plan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "plan"
+   ]
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-chatgpt_c1_1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about beginner plan"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "plan"
+   ]
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-chatgpt_c1_1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about beginner plan?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "beginner",
+    "plan"
+   ]
+  },
+  "gold": [
+   "c1-1"
+  ]
+ },
+ {
+  "id": "G-chatgpt_c2_1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 401k bracket"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "401k"
+   ]
+  },
+  "gold": [
+   "c2-1"
+  ]
+ },
+ {
+  "id": "G-chatgpt_c2_1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 401k bracket?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "401k"
+   ]
+  },
+  "gold": [
+   "c2-1"
+  ]
+ },
+ {
+  "id": "G-finrod_12-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about alex apartment"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Alex Rivera",
+    "Alex"
+   ]
+  },
+  "gold": [
+   "12"
+  ]
+ },
+ {
+  "id": "G-finrod_12-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about alex apartment?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Alex Rivera",
+    "Alex"
+   ]
+  },
+  "gold": [
+   "12"
+  ]
+ },
+ {
+  "id": "G-finrod_45-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about night nurse"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Pixel"
+   ]
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "G-finrod_45-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about night nurse?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Pixel"
+   ]
+  },
+  "gold": [
+   "45"
+  ]
+ },
+ {
+  "id": "G-chatgpt_19-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about blonde hair"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "blonde",
+    "hair"
+   ]
+  },
+  "gold": [
+   "19"
+  ]
+ },
+ {
+  "id": "G-chatgpt_19-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about blonde hair?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "blonde",
+    "hair"
+   ]
+  },
+  "gold": [
+   "19"
+  ]
+ },
+ {
+  "id": "G-chatgpt_54-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about create elements"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Ghibli Studio"
+   ]
+  },
+  "gold": [
+   "54"
+  ]
+ },
+ {
+  "id": "G-chatgpt_54-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about create elements?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Ghibli Studio"
+   ]
+  },
+  "gold": [
+   "54"
+  ]
+ },
+ {
+  "id": "G-chatgpt_73-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about create elements?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Studio Ghibli"
+   ]
+  },
+  "gold": [
+   "73"
+  ]
+ },
+ {
+  "id": "G-chatgpt_73-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about create elements?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Studio Ghibli"
+   ]
+  },
+  "gold": [
+   "73"
+  ]
+ },
+ {
+  "id": "G-finrod_180-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about lisbon manteigaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "lisbon",
+    "manteigaria"
+   ]
+  },
+  "gold": [
+   "180"
+  ]
+ },
+ {
+  "id": "G-finrod_180-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about lisbon manteigaria?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "lisbon",
+    "manteigaria"
+   ]
+  },
+  "gold": [
+   "180"
+  ]
+ },
+ {
+  "id": "G-finrod_77-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about club february?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "6pm"
+   ]
+  },
+  "gold": [
+   "77"
+  ]
+ },
+ {
+  "id": "G-finrod_77-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about club february?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "6pm"
+   ]
+  },
+  "gold": [
+   "77"
+  ]
+ },
+ {
+  "id": "G-chatgpt_124-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about down narrow?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "down",
+    "narrow"
+   ]
+  },
+  "gold": [
+   "124"
+  ]
+ },
+ {
+  "id": "G-chatgpt_124-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about down narrow?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "down",
+    "narrow"
+   ]
+  },
+  "gold": [
+   "124"
+  ]
+ },
+ {
+  "id": "G-chatgpt_321-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about actual atacar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Before Midway",
+    "Japanese",
+    "Americans"
+   ]
+  },
+  "gold": [
+   "321"
+  ]
+ },
+ {
+  "id": "G-chatgpt_321-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about actual atacar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Before Midway",
+    "Japanese",
+    "Americans"
+   ]
+  },
+  "gold": [
+   "321"
+  ]
+ },
+ {
+  "id": "G-chatgpt_559-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about churchill pressed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "America",
+    "Roosevelt",
+    "Speaking"
+   ]
+  },
+  "gold": [
+   "559"
+  ]
+ },
+ {
+  "id": "G-chatgpt_559-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about churchill pressed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "America",
+    "Roosevelt",
+    "Speaking"
+   ]
+  },
+  "gold": [
+   "559"
+  ]
+ },
+ {
+  "id": "G-chatgpt_581-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about along byzantines?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Romans",
+    "Byzantines",
+    "English"
+   ]
+  },
+  "gold": [
+   "581"
+  ]
+ },
+ {
+  "id": "G-chatgpt_581-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about along byzantines"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Romans",
+    "Byzantines",
+    "English"
+   ]
+  },
+  "gold": [
+   "581"
+  ]
+ },
+ {
+  "id": "G-chatgpt_691-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 85gb 8qxk7pmlj0tki5wiazzntjpl0cmyt1dc4leyxjunonw?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Windows",
+    "This",
+    "Are"
+   ]
+  },
+  "gold": [
+   "691"
+  ]
+ },
+ {
+  "id": "G-chatgpt_691-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 85gb 8qxk7pmlj0tki5wiazzntjpl0cmyt1dc4leyxjunonw"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Windows",
+    "This",
+    "Are"
+   ]
+  },
+  "gold": [
+   "691"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1043-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about colonial dutch?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "British",
+    "Spanish"
+   ]
+  },
+  "gold": [
+   "1043"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1043-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about colonial dutch"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "British",
+    "Spanish"
+   ]
+  },
+  "gold": [
+   "1043"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1067-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about augusts buying?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Augusts"
+   ]
+  },
+  "gold": [
+   "1067"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1067-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about augusts buying"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Augusts"
+   ]
+  },
+  "gold": [
+   "1067"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1089-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about consumed electricity?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "consumed",
+    "electricity"
+   ]
+  },
+  "gold": [
+   "1089"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1089-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about consumed electricity"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "consumed",
+    "electricity"
+   ]
+  },
+  "gold": [
+   "1089"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1135-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about banks difficulty?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Because",
+    "What"
+   ]
+  },
+  "gold": [
+   "1135"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1135-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about banks difficulty"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Because",
+    "What"
+   ]
+  },
+  "gold": [
+   "1135"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1135-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about banks difficulty?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Because",
+    "What"
+   ]
+  },
+  "gold": [
+   "1135"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1183-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about besides eficient"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "besides",
+    "eficient"
+   ]
+  },
+  "gold": [
+   "1183"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1183-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about besides eficient?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "besides",
+    "eficient"
+   ]
+  },
+  "gold": [
+   "1183"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1227-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about acquired agents"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Marian",
+    "Rome",
+    "Carthage"
+   ]
+  },
+  "gold": [
+   "1227"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1227-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about acquired agents?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Marian",
+    "Rome",
+    "Carthage"
+   ]
+  },
+  "gold": [
+   "1227"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1289-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about next proceed"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "next",
+    "proceed"
+   ]
+  },
+  "gold": [
+   "1289"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1289-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about next proceed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "next",
+    "proceed"
+   ]
+  },
+  "gold": [
+   "1289"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1321-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 18th americas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spanish",
+    "Habsburgs",
+    "America"
+   ]
+  },
+  "gold": [
+   "1321"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1321-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 18th americas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spanish",
+    "Habsburgs",
+    "America"
+   ]
+  },
+  "gold": [
+   "1321"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1351-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about activities building"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "activities",
+    "building"
+   ]
+  },
+  "gold": [
+   "1351"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1351-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about activities building?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "activities",
+    "building"
+   ]
+  },
+  "gold": [
+   "1351"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1361-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about concrete examples"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spain"
+   ]
+  },
+  "gold": [
+   "1361"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1361-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about concrete examples?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Spain"
+   ]
+  },
+  "gold": [
+   "1361"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1385-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about arise both?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "United States",
+    "They",
+    "Perhaps"
+   ]
+  },
+  "gold": [
+   "1385"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1385-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about arise both?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "United States",
+    "They",
+    "Perhaps"
+   ]
+  },
+  "gold": [
+   "1385"
+  ]
+ },
+ {
+  "id": "G-finrod_212-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about clinic patel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "clinic",
+    "patel"
+   ]
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "G-finrod_212-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about clinic patel?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "clinic",
+    "patel"
+   ]
+  },
+  "gold": [
+   "212"
+  ]
+ },
+ {
+  "id": "G-finrod_250-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about emergency expenses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "emergency",
+    "expenses"
+   ]
+  },
+  "gold": [
+   "250"
+  ]
+ },
+ {
+  "id": "G-finrod_250-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about emergency expenses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "emergency",
+    "expenses"
+   ]
+  },
+  "gold": [
+   "250"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1710-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 63gb currently?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "63gb",
+    "currently"
+   ]
+  },
+  "gold": [
+   "1710"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1710-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 63gb currently?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "63gb",
+    "currently"
+   ]
+  },
+  "gold": [
+   "1710"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1740-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about chatbot langchain?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "chatbot",
+    "langchain"
+   ]
+  },
+  "gold": [
+   "1740"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1740-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about chatbot langchain?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "chatbot",
+    "langchain"
+   ]
+  },
+  "gold": [
+   "1740"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1786-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about lets rtx3090?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "lets",
+    "rtx3090"
+   ]
+  },
+  "gold": [
+   "1786"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1786-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about lets rtx3090"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "lets",
+    "rtx3090"
+   ]
+  },
+  "gold": [
+   "1786"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1794-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about locally never?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "locally",
+    "never"
+   ]
+  },
+  "gold": [
+   "1794"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1794-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about locally never"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "locally",
+    "never"
+   ]
+  },
+  "gold": [
+   "1794"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1796-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 24gb comparing?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "160"
+   ]
+  },
+  "gold": [
+   "1796"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1796-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 24gb comparing"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "160"
+   ]
+  },
+  "gold": [
+   "1796"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1841-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about tailscale consider?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "tailscale",
+    "consider"
+   ]
+  },
+  "gold": [
+   "1841"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1841-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about tailscale consider"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "tailscale",
+    "consider"
+   ]
+  },
+  "gold": [
+   "1841"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1929-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about buff deep?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Realism",
+    "John Mearsheimer",
+    "Kissinger"
+   ]
+  },
+  "gold": [
+   "1929"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1929-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about buff deep"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Realism",
+    "John Mearsheimer",
+    "Kissinger"
+   ]
+  },
+  "gold": [
+   "1929"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1953-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about assign complexity?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Fibonacci"
+   ]
+  },
+  "gold": [
+   "1953"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1953-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about assign complexity"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Fibonacci"
+   ]
+  },
+  "gold": [
+   "1953"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1977-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about outages running?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "outages",
+    "running"
+   ]
+  },
+  "gold": [
+   "1977"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1977-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about outages running"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "outages",
+    "running"
+   ]
+  },
+  "gold": [
+   "1977"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1977-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about outages running?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "outages",
+    "running"
+   ]
+  },
+  "gold": [
+   "1977"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1997-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about developer page"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "developer",
+    "page"
+   ]
+  },
+  "gold": [
+   "1997"
+  ]
+ },
+ {
+  "id": "G-chatgpt_1997-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about developer page?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "developer",
+    "page"
+   ]
+  },
+  "gold": [
+   "1997"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2070-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about anuminas closer"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "anuminas",
+    "closer"
+   ]
+  },
+  "gold": [
+   "2070"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2070-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about anuminas closer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "anuminas",
+    "closer"
+   ]
+  },
+  "gold": [
+   "2070"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2086-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about disabilities face"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "disabilities",
+    "face"
+   ]
+  },
+  "gold": [
+   "2086"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2086-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about disabilities face?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "disabilities",
+    "face"
+   ]
+  },
+  "gold": [
+   "2086"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2012-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about apis capable"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "This"
+   ]
+  },
+  "gold": [
+   "2012"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2012-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about apis capable?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "This"
+   ]
+  },
+  "gold": [
+   "2012"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2133-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about baby dont"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "dont"
+   ]
+  },
+  "gold": [
+   "2133"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2133-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about baby dont?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "baby",
+    "dont"
+   ]
+  },
+  "gold": [
+   "2133"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2137-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about times wakes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "times",
+    "wakes"
+   ]
+  },
+  "gold": [
+   "2137"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2137-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about times wakes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "times",
+    "wakes"
+   ]
+  },
+  "gold": [
+   "2137"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2141-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about kangaroo baby?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "kangaroo",
+    "baby"
+   ]
+  },
+  "gold": [
+   "2141"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2141-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about kangaroo baby?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "kangaroo",
+    "baby"
+   ]
+  },
+  "gold": [
+   "2141"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2155-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about habermas summarize?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "habermas",
+    "summarize"
+   ]
+  },
+  "gold": [
+   "2155"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2155-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about habermas summarize?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "habermas",
+    "summarize"
+   ]
+  },
+  "gold": [
+   "2155"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2211-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about dominion hormuz?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Portuguese",
+    "Hormuz Strait"
+   ]
+  },
+  "gold": [
+   "2211"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2211-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about dominion hormuz?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Portuguese",
+    "Hormuz Strait"
+   ]
+  },
+  "gold": [
+   "2211"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2317-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about attack chain?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "attack",
+    "chain"
+   ]
+  },
+  "gold": [
+   "2317"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2317-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about attack chain?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "attack",
+    "chain"
+   ]
+  },
+  "gold": [
+   "2317"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2335-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bang belgian?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Belgian",
+    "Croatia"
+   ]
+  },
+  "gold": [
+   "2335"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2335-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bang belgian?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Belgian",
+    "Croatia"
+   ]
+  },
+  "gold": [
+   "2335"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2357-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about allow connect?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "allow",
+    "connect"
+   ]
+  },
+  "gold": [
+   "2357"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2357-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about allow connect"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "allow",
+    "connect"
+   ]
+  },
+  "gold": [
+   "2357"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2379-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about installed macmini?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "installed",
+    "macmini"
+   ]
+  },
+  "gold": [
+   "2379"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2379-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about installed macmini"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "installed",
+    "macmini"
+   ]
+  },
+  "gold": [
+   "2379"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2401-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about attached dhawalc?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "attached",
+    "dhawalc"
+   ]
+  },
+  "gold": [
+   "2401"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2401-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about attached dhawalc"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "attached",
+    "dhawalc"
+   ]
+  },
+  "gold": [
+   "2401"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2423-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about cities edison?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Edison"
+   ]
+  },
+  "gold": [
+   "2423"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2423-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cities edison"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Edison"
+   ]
+  },
+  "gold": [
+   "2423"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2460-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about hybrid retrieval?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "hybrid",
+    "retrieval"
+   ]
+  },
+  "gold": [
+   "2460"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2460-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about hybrid retrieval"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "hybrid",
+    "retrieval"
+   ]
+  },
+  "gold": [
+   "2460"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2488-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 200k concurrent?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "200k"
+   ]
+  },
+  "gold": [
+   "2488"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2488-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 200k concurrent"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "200k"
+   ]
+  },
+  "gold": [
+   "2488"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2488-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about 200k concurrent?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "200k"
+   ]
+  },
+  "gold": [
+   "2488"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2496-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about babysitter insurance"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "babysitter",
+    "insurance"
+   ]
+  },
+  "gold": [
+   "2496"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2496-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about babysitter insurance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "babysitter",
+    "insurance"
+   ]
+  },
+  "gold": [
+   "2496"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2550-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cognition reviews"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "1.6"
+   ]
+  },
+  "gold": [
+   "2550"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2550-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cognition reviews?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "1.6"
+   ]
+  },
+  "gold": [
+   "2550"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2587-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about hetzner maximum"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "hetzner",
+    "maximum"
+   ]
+  },
+  "gold": [
+   "2587"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2587-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about hetzner maximum?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "hetzner",
+    "maximum"
+   ]
+  },
+  "gold": [
+   "2587"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2622-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about ahmad analyze"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Opencode",
+    "2.7"
+   ]
+  },
+  "gold": [
+   "2622"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2622-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about ahmad analyze?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Opencode",
+    "2.7"
+   ]
+  },
+  "gold": [
+   "2622"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2668-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about repo working"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "repo",
+    "working"
+   ]
+  },
+  "gold": [
+   "2668"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2668-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about repo working?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "repo",
+    "working"
+   ]
+  },
+  "gold": [
+   "2668"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2766-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about cancer chemo"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cancer",
+    "chemo"
+   ]
+  },
+  "gold": [
+   "2766"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2766-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cancer chemo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cancer",
+    "chemo"
+   ]
+  },
+  "gold": [
+   "2766"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2825-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about berkshire combs?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Berkshire"
+   ]
+  },
+  "gold": [
+   "2825"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2825-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about berkshire combs?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Berkshire"
+   ]
+  },
+  "gold": [
+   "2825"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2839-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about economically familiar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "economically",
+    "familiar"
+   ]
+  },
+  "gold": [
+   "2839"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2839-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about economically familiar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "economically",
+    "familiar"
+   ]
+  },
+  "gold": [
+   "2839"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2864-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about leveshtein method?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "leveshtein",
+    "method"
+   ]
+  },
+  "gold": [
+   "2864"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2864-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about leveshtein method?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "leveshtein",
+    "method"
+   ]
+  },
+  "gold": [
+   "2864"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2909-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about calculation want?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "calculation",
+    "want"
+   ]
+  },
+  "gold": [
+   "2909"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2909-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about calculation want?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "calculation",
+    "want"
+   ]
+  },
+  "gold": [
+   "2909"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2928-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about ters santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ters",
+    "santa"
+   ]
+  },
+  "gold": [
+   "2928"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2928-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about ters santa?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ters",
+    "santa"
+   ]
+  },
+  "gold": [
+   "2928"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2984-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about capitalism china?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "China",
+    "Japan"
+   ]
+  },
+  "gold": [
+   "2984"
+  ]
+ },
+ {
+  "id": "G-chatgpt_2984-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about capitalism china?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "China",
+    "Japan"
+   ]
+  },
+  "gold": [
+   "2984"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3041-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about congressman didnt?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "congressman",
+    "didnt"
+   ]
+  },
+  "gold": [
+   "3041"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3041-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about congressman didnt"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "congressman",
+    "didnt"
+   ]
+  },
+  "gold": [
+   "3041"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3191-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about allowed duke?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Griggs",
+    "Duke Power",
+    "Brazil"
+   ]
+  },
+  "gold": [
+   "3191"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3191-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about allowed duke"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Griggs",
+    "Duke Power",
+    "Brazil"
+   ]
+  },
+  "gold": [
+   "3191"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3211-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about anna commit?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Anna",
+    "Americans",
+    "Pacific Ocean"
+   ]
+  },
+  "gold": [
+   "3211"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3211-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about anna commit"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Anna",
+    "Americans",
+    "Pacific Ocean"
+   ]
+  },
+  "gold": [
+   "3211"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3299-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about capex depreciation?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "capex",
+    "depreciation"
+   ]
+  },
+  "gold": [
+   "3299"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3299-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about capex depreciation"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "capex",
+    "depreciation"
+   ]
+  },
+  "gold": [
+   "3299"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3323-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about apnea blood?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "172"
+   ]
+  },
+  "gold": [
+   "3323"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3323-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about apnea blood"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "172"
+   ]
+  },
+  "gold": [
+   "3323"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3557-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about blocking control?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "blocking",
+    "control"
+   ]
+  },
+  "gold": [
+   "3557"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3557-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about blocking control"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "blocking",
+    "control"
+   ]
+  },
+  "gold": [
+   "3557"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3557-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about blocking control?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "blocking",
+    "control"
+   ]
+  },
+  "gold": [
+   "3557"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3713-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about different phenotypes"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Slavs"
+   ]
+  },
+  "gold": [
+   "3713"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3713-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about different phenotypes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Slavs"
+   ]
+  },
+  "gold": [
+   "3713"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3764-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about divisions france"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "divisions",
+    "france"
+   ]
+  },
+  "gold": [
+   "3764"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3764-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about divisions france?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "divisions",
+    "france"
+   ]
+  },
+  "gold": [
+   "3764"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3809-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about asking countries"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Venezuela",
+    "Iran"
+   ]
+  },
+  "gold": [
+   "3809"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3809-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about asking countries?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Venezuela",
+    "Iran"
+   ]
+  },
+  "gold": [
+   "3809"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3869-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about angle asset"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "angle",
+    "asset"
+   ]
+  },
+  "gold": [
+   "3869"
+  ]
+ },
+ {
+  "id": "G-chatgpt_3869-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about angle asset?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "angle",
+    "asset"
+   ]
+  },
+  "gold": [
+   "3869"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4029-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about israel relevance"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Israel"
+   ]
+  },
+  "gold": [
+   "4029"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4029-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about israel relevance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Israel"
+   ]
+  },
+  "gold": [
+   "4029"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4114-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about internet lose"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "internet",
+    "lose"
+   ]
+  },
+  "gold": [
+   "4114"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4114-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about internet lose?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "internet",
+    "lose"
+   ]
+  },
+  "gold": [
+   "4114"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4138-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about client customers?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "client",
+    "customers"
+   ]
+  },
+  "gold": [
+   "4138"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4138-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about client customers?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "client",
+    "customers"
+   ]
+  },
+  "gold": [
+   "4138"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4263-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about jobs legal?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "jobs",
+    "legal"
+   ]
+  },
+  "gold": [
+   "4263"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4263-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about jobs legal?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "jobs",
+    "legal"
+   ]
+  },
+  "gold": [
+   "4263"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4351-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about farmers number?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "farmers",
+    "number"
+   ]
+  },
+  "gold": [
+   "4351"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4351-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about farmers number?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "farmers",
+    "number"
+   ]
+  },
+  "gold": [
+   "4351"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4470-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about admin color?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Mac",
+    "Use",
+    "Preview"
+   ]
+  },
+  "gold": [
+   "4470"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4470-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about admin color?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Mac",
+    "Use",
+    "Preview"
+   ]
+  },
+  "gold": [
+   "4470"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4800-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about brazilian construction?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazilian"
+   ]
+  },
+  "gold": [
+   "4800"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4800-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about brazilian construction?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazilian"
+   ]
+  },
+  "gold": [
+   "4800"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4862-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about digimata joaomj?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Quill"
+   ]
+  },
+  "gold": [
+   "4862"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4862-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about digimata joaomj"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Quill"
+   ]
+  },
+  "gold": [
+   "4862"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4906-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bathroom birthday?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bathroom",
+    "birthday"
+   ]
+  },
+  "gold": [
+   "4906"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4906-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bathroom birthday"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bathroom",
+    "birthday"
+   ]
+  },
+  "gold": [
+   "4906"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4893-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about accostumed aimed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "accostumed",
+    "aimed"
+   ]
+  },
+  "gold": [
+   "4893"
+  ]
+ },
+ {
+  "id": "G-chatgpt_4893-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about accostumed aimed"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "accostumed",
+    "aimed"
+   ]
+  },
+  "gold": [
+   "4893"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5078-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about camps enemy?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Vietnam"
+   ]
+  },
+  "gold": [
+   "5078"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5078-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about camps enemy"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Vietnam"
+   ]
+  },
+  "gold": [
+   "5078"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5218-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about compares agent?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "compares",
+    "agent"
+   ]
+  },
+  "gold": [
+   "5218"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5218-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about compares agent"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "compares",
+    "agent"
+   ]
+  },
+  "gold": [
+   "5218"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5244-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about deepseek download?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "deepseek",
+    "download"
+   ]
+  },
+  "gold": [
+   "5244"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5244-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about deepseek download"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "deepseek",
+    "download"
+   ]
+  },
+  "gold": [
+   "5244"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5369-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about assume breakeven?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Kimi",
+    "100",
+    "176"
+   ]
+  },
+  "gold": [
+   "5369"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5369-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about assume breakeven"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Kimi",
+    "100",
+    "176"
+   ]
+  },
+  "gold": [
+   "5369"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5369-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about assume breakeven?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Kimi",
+    "100",
+    "176"
+   ]
+  },
+  "gold": [
+   "5369"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5413-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about asked health"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "asked",
+    "health"
+   ]
+  },
+  "gold": [
+   "5413"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5413-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about asked health?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "asked",
+    "health"
+   ]
+  },
+  "gold": [
+   "5413"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5553-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about beenfits benefits"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "But",
+    "Now"
+   ]
+  },
+  "gold": [
+   "5553"
+  ]
+ },
+ {
+  "id": "G-chatgpt_5553-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about beenfits benefits?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "But",
+    "Now"
+   ]
+  },
+  "gold": [
+   "5553"
+  ]
+ },
+ {
+  "id": "G-finrod_pixel_breed_1-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about around blue"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Austin",
+    "Pixel"
+   ]
+  },
+  "gold": [
+   "pixel-breed-1"
+  ]
+ },
+ {
+  "id": "G-finrod_pixel_breed_1-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about around blue?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Austin",
+    "Pixel"
+   ]
+  },
+  "gold": [
+   "pixel-breed-1"
+  ]
+ },
+ {
+  "id": "G-chatgpt_6952-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about died finduilas"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Gondolin",
+    "Finduilas"
+   ]
+  },
+  "gold": [
+   "6952"
+  ]
+ },
+ {
+  "id": "G-chatgpt_6952-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about died finduilas?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Gondolin",
+    "Finduilas"
+   ]
+  },
+  "gold": [
+   "6952"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7011-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about current effort"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "current",
+    "effort"
+   ]
+  },
+  "gold": [
+   "7011"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7011-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about current effort?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "current",
+    "effort"
+   ]
+  },
+  "gold": [
+   "7011"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7085-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about academics ages?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Thebas",
+    "Brett Devereaux"
+   ]
+  },
+  "gold": [
+   "7085"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7085-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about academics ages?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Thebas",
+    "Brett Devereaux"
+   ]
+  },
+  "gold": [
+   "7085"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7309-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about classification classifiers?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "classification",
+    "classifiers"
+   ]
+  },
+  "gold": [
+   "7309"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7309-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about classification classifiers?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "classification",
+    "classifiers"
+   ]
+  },
+  "gold": [
+   "7309"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7469-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about chat edition?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Pisa"
+   ]
+  },
+  "gold": [
+   "7469"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7469-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about chat edition?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Brazil",
+    "Pisa"
+   ]
+  },
+  "gold": [
+   "7469"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7585-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about commands complete?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "commands",
+    "complete"
+   ]
+  },
+  "gold": [
+   "7585"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7585-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about commands complete?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "commands",
+    "complete"
+   ]
+  },
+  "gold": [
+   "7585"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7711-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about adopt piccolo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "adopt",
+    "piccolo"
+   ]
+  },
+  "gold": [
+   "7711"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7711-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about adopt piccolo?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "adopt",
+    "piccolo"
+   ]
+  },
+  "gold": [
+   "7711"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7676-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about avail discover?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Epson"
+   ]
+  },
+  "gold": [
+   "7676"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7676-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about avail discover?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Epson"
+   ]
+  },
+  "gold": [
+   "7676"
+  ]
+ },
+ {
+  "id": "G-finrod_330-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about december driver?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "december",
+    "driver"
+   ]
+  },
+  "gold": [
+   "330"
+  ]
+ },
+ {
+  "id": "G-finrod_330-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about december driver"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "december",
+    "driver"
+   ]
+  },
+  "gold": [
+   "330"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7753-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about biotin boron?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Now Foods",
+    "Theanine",
+    "Zync"
+   ]
+  },
+  "gold": [
+   "7753"
+  ]
+ },
+ {
+  "id": "G-chatgpt_7753-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about biotin boron"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Now Foods",
+    "Theanine",
+    "Zync"
+   ]
+  },
+  "gold": [
+   "7753"
+  ]
+ },
+ {
+  "id": "G-chatgpt_9048-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about adjust cheapest?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "adjust",
+    "cheapest"
+   ]
+  },
+  "gold": [
+   "9048"
+  ]
+ },
+ {
+  "id": "G-chatgpt_9048-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about adjust cheapest"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "adjust",
+    "cheapest"
+   ]
+  },
+  "gold": [
+   "9048"
+  ]
+ },
+ {
+  "id": "G-chatgpt_9080-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bridge claude?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bridge",
+    "claude"
+   ]
+  },
+  "gold": [
+   "9080"
+  ]
+ },
+ {
+  "id": "G-chatgpt_9080-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about bridge claude"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bridge",
+    "claude"
+   ]
+  },
+  "gold": [
+   "9080"
+  ]
+ },
+ {
+  "id": "G-finrod_377-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about food lunch?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "food",
+    "lunch"
+   ]
+  },
+  "gold": [
+   "377"
+  ]
+ },
+ {
+  "id": "G-finrod_377-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about food lunch"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "food",
+    "lunch"
+   ]
+  },
+  "gold": [
+   "377"
+  ]
+ },
+ {
+  "id": "G-finrod_9-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about explorers haiku?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Portuguese"
+   ]
+  },
+  "gold": [
+   "9"
+  ]
+ },
+ {
+  "id": "G-finrod_9-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about explorers haiku"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Portuguese"
+   ]
+  },
+  "gold": [
+   "9"
+  ]
+ },
+ {
+  "id": "G-finrod_9-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about explorers haiku?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Portuguese"
+   ]
+  },
+  "gold": [
+   "9"
+  ]
+ },
+ {
+  "id": "G-finrod_402-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about couple eating"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "couple",
+    "eating"
+   ]
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "G-finrod_402-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about couple eating?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "couple",
+    "eating"
+   ]
+  },
+  "gold": [
+   "402"
+  ]
+ },
+ {
+  "id": "G-finrod_418-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about called dinner"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ]
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "G-finrod_418-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about called dinner?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Dee Dee"
+   ]
+  },
+  "gold": [
+   "418"
+  ]
+ },
+ {
+  "id": "G-finrod_900-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about booked flight"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "booked",
+    "flight"
+   ]
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "G-finrod_900-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about booked flight?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "booked",
+    "flight"
+   ]
+  },
+  "gold": [
+   "900"
+  ]
+ },
+ {
+  "id": "G-finrod_901-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about days fully"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "days",
+    "fully"
+   ]
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "G-finrod_901-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about days fully?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "days",
+    "fully"
+   ]
+  },
+  "gold": [
+   "901"
+  ]
+ },
+ {
+  "id": "G-finrod_2000-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about clark lewis"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Lewis",
+    "Clark"
+   ]
+  },
+  "gold": [
+   "2000"
+  ]
+ },
+ {
+  "id": "G-finrod_2000-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about clark lewis?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Lewis",
+    "Clark"
+   ]
+  },
+  "gold": [
+   "2000"
+  ]
+ },
+ {
+  "id": "G-finrod_902-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about corepower lamar"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "corepower",
+    "lamar"
+   ]
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "G-finrod_902-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about corepower lamar?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "corepower",
+    "lamar"
+   ]
+  },
+  "gold": [
+   "902"
+  ]
+ },
+ {
+  "id": "G-finrod_903-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about coworker ends?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "coworker",
+    "ends"
+   ]
+  },
+  "gold": [
+   "903"
+  ]
+ },
+ {
+  "id": "G-finrod_903-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about coworker ends?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "coworker",
+    "ends"
+   ]
+  },
+  "gold": [
+   "903"
+  ]
+ },
+ {
+  "id": "G-finrod_904-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about renewed year?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "renewed",
+    "year"
+   ]
+  },
+  "gold": [
+   "904"
+  ]
+ },
+ {
+  "id": "G-finrod_904-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about renewed year?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "renewed",
+    "year"
+   ]
+  },
+  "gold": [
+   "904"
+  ]
+ },
+ {
+  "id": "G-finrod_2084-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about approach campaign?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Moscow",
+    "Hannibal Italy",
+    "Roman"
+   ]
+  },
+  "gold": [
+   "2084"
+  ]
+ },
+ {
+  "id": "G-finrod_2084-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about approach campaign?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Moscow",
+    "Hannibal Italy",
+    "Roman"
+   ]
+  },
+  "gold": [
+   "2084"
+  ]
+ },
+ {
+  "id": "G-finrod_2150-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about accuracy balance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "accuracy",
+    "balance"
+   ]
+  },
+  "gold": [
+   "2150"
+  ]
+ },
+ {
+  "id": "G-finrod_2150-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about accuracy balance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "accuracy",
+    "balance"
+   ]
+  },
+  "gold": [
+   "2150"
+  ]
+ },
+ {
+  "id": "G-finrod_2481-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about bitter blog?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bitter",
+    "blog"
+   ]
+  },
+  "gold": [
+   "2481"
+  ]
+ },
+ {
+  "id": "G-finrod_2481-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about bitter blog?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "bitter",
+    "blog"
+   ]
+  },
+  "gold": [
+   "2481"
+  ]
+ },
+ {
+  "id": "G-finrod_2514-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about ending equalizer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ending",
+    "equalizer"
+   ]
+  },
+  "gold": [
+   "2514"
+  ]
+ },
+ {
+  "id": "G-finrod_2514-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about ending equalizer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "ending",
+    "equalizer"
+   ]
+  },
+  "gold": [
+   "2514"
+  ]
+ },
+ {
+  "id": "G-finrod_2522-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about maybe meters?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "maybe",
+    "meters"
+   ]
+  },
+  "gold": [
+   "2522"
+  ]
+ },
+ {
+  "id": "G-finrod_2522-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about maybe meters"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "maybe",
+    "meters"
+   ]
+  },
+  "gold": [
+   "2522"
+  ]
+ },
+ {
+  "id": "G-finrod_2562-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about regulus relationship?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Sirius"
+   ]
+  },
+  "gold": [
+   "2562"
+  ]
+ },
+ {
+  "id": "G-finrod_2562-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about regulus relationship"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Sirius"
+   ]
+  },
+  "gold": [
+   "2562"
+  ]
+ },
+ {
+  "id": "G-finrod_2570-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about aclu allegheny?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Allegheny County",
+    "Christian",
+    "Establishment Clause"
+   ]
+  },
+  "gold": [
+   "2570"
+  ]
+ },
+ {
+  "id": "G-finrod_2570-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about aclu allegheny"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Allegheny County",
+    "Christian",
+    "Establishment Clause"
+   ]
+  },
+  "gold": [
+   "2570"
+  ]
+ },
+ {
+  "id": "G-finrod_2578-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about buys cross?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "buys",
+    "cross"
+   ]
+  },
+  "gold": [
+   "2578"
+  ]
+ },
+ {
+  "id": "G-finrod_2578-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about buys cross"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "buys",
+    "cross"
+   ]
+  },
+  "gold": [
+   "2578"
+  ]
+ },
+ {
+  "id": "G-finrod_2758-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about interest rust?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "interest",
+    "rust"
+   ]
+  },
+  "gold": [
+   "2758"
+  ]
+ },
+ {
+  "id": "G-finrod_2758-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about interest rust"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "interest",
+    "rust"
+   ]
+  },
+  "gold": [
+   "2758"
+  ]
+ },
+ {
+  "id": "G-finrod_2804-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about offering retention?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "offering",
+    "retention"
+   ]
+  },
+  "gold": [
+   "2804"
+  ]
+ },
+ {
+  "id": "G-finrod_2804-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about offering retention"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "offering",
+    "retention"
+   ]
+  },
+  "gold": [
+   "2804"
+  ]
+ },
+ {
+  "id": "G-finrod_2804-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about offering retention?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "offering",
+    "retention"
+   ]
+  },
+  "gold": [
+   "2804"
+  ]
+ },
+ {
+  "id": "G-finrod_2812-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about advanced bodies"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "For"
+   ]
+  },
+  "gold": [
+   "2812"
+  ]
+ },
+ {
+  "id": "G-finrod_2812-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about advanced bodies?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "For"
+   ]
+  },
+  "gold": [
+   "2812"
+  ]
+ },
+ {
+  "id": "G-finrod_2883-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about behind disguise"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "behind",
+    "disguise"
+   ]
+  },
+  "gold": [
+   "2883"
+  ]
+ },
+ {
+  "id": "G-finrod_2883-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about behind disguise?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "behind",
+    "disguise"
+   ]
+  },
+  "gold": [
+   "2883"
+  ]
+ },
+ {
+  "id": "G-finrod_2891-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about actions actively"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Ratzinger"
+   ]
+  },
+  "gold": [
+   "2891"
+  ]
+ },
+ {
+  "id": "G-finrod_2891-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about actions actively?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Ratzinger"
+   ]
+  },
+  "gold": [
+   "2891"
+  ]
+ },
+ {
+  "id": "G-finrod_3450-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about send ship"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "send",
+    "ship"
+   ]
+  },
+  "gold": [
+   "3450"
+  ]
+ },
+ {
+  "id": "G-finrod_3450-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about send ship?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "send",
+    "ship"
+   ]
+  },
+  "gold": [
+   "3450"
+  ]
+ },
+ {
+  "id": "G-finrod_3491-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about deserved founder"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Potter",
+    "Other",
+    "Snape"
+   ]
+  },
+  "gold": [
+   "3491"
+  ]
+ },
+ {
+  "id": "G-finrod_3491-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about deserved founder?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Potter",
+    "Other",
+    "Snape"
+   ]
+  },
+  "gold": [
+   "3491"
+  ]
+ },
+ {
+  "id": "G-finrod_3511-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about happens luna"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Luna",
+    "Hogwarts"
+   ]
+  },
+  "gold": [
+   "3511"
+  ]
+ },
+ {
+  "id": "G-finrod_3511-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about happens luna?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Luna",
+    "Hogwarts"
+   ]
+  },
+  "gold": [
+   "3511"
+  ]
+ },
+ {
+  "id": "G-finrod_3608-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about cutover pong?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cutover",
+    "pong"
+   ]
+  },
+  "gold": [
+   "3608"
+  ]
+ },
+ {
+  "id": "G-finrod_3608-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about cutover pong?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "cutover",
+    "pong"
+   ]
+  },
+  "gold": [
+   "3608"
+  ]
+ },
+ {
+  "id": "G-finrod_3612-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about conversation told?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "conversation",
+    "told"
+   ]
+  },
+  "gold": [
+   "3612"
+  ]
+ },
+ {
+  "id": "G-finrod_3612-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about conversation told?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "conversation",
+    "told"
+   ]
+  },
+  "gold": [
+   "3612"
+  ]
+ },
+ {
+  "id": "G-finrod_3618-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about fill having?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "fill",
+    "having"
+   ]
+  },
+  "gold": [
+   "3618"
+  ]
+ },
+ {
+  "id": "G-finrod_3618-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about fill having?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "fill",
+    "having"
+   ]
+  },
+  "gold": [
+   "3618"
+  ]
+ },
+ {
+  "id": "G-finrod_3622-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about admitting advantages?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Other",
+    "Leila",
+    "Crefisa"
+   ]
+  },
+  "gold": [
+   "3622"
+  ]
+ },
+ {
+  "id": "G-finrod_3622-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about admitting advantages?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Other",
+    "Leila",
+    "Crefisa"
+   ]
+  },
+  "gold": [
+   "3622"
+  ]
+ },
+ {
+  "id": "G-finrod_3628-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about endure kept?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "endure",
+    "kept"
+   ]
+  },
+  "gold": [
+   "3628"
+  ]
+ },
+ {
+  "id": "G-finrod_3628-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about endure kept?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "endure",
+    "kept"
+   ]
+  },
+  "gold": [
+   "3628"
+  ]
+ },
+ {
+  "id": "G-finrod_3632-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about accessible alliance?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Regarding",
+    "English"
+   ]
+  },
+  "gold": [
+   "3632"
+  ]
+ },
+ {
+  "id": "G-finrod_3632-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about accessible alliance"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "Regarding",
+    "English"
+   ]
+  },
+  "gold": [
+   "3632"
+  ]
+ },
+ {
+  "id": "G-finrod_3638-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about arguing church?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "arguing",
+    "church"
+   ]
+  },
+  "gold": [
+   "3638"
+  ]
+ },
+ {
+  "id": "G-finrod_3638-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about arguing church"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "arguing",
+    "church"
+   ]
+  },
+  "gold": [
+   "3638"
+  ]
+ },
+ {
+  "id": "G-finrod_3642-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about peace reading?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "peace",
+    "reading"
+   ]
+  },
+  "gold": [
+   "3642"
+  ]
+ },
+ {
+  "id": "G-finrod_3642-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about peace reading"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "peace",
+    "reading"
+   ]
+  },
+  "gold": [
+   "3642"
+  ]
+ },
+ {
+  "id": "G-finrod_3646-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about 1790s appalled?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "For",
+    "Spaniards",
+    "Rio"
+   ]
+  },
+  "gold": [
+   "3646"
+  ]
+ },
+ {
+  "id": "G-finrod_3646-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about 1790s appalled"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "For",
+    "Spaniards",
+    "Rio"
+   ]
+  },
+  "gold": [
+   "3646"
+  ]
+ },
+ {
+  "id": "G-finrod_3652-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about book start?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "book",
+    "start"
+   ]
+  },
+  "gold": [
+   "3652"
+  ]
+ },
+ {
+  "id": "G-finrod_3652-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about book start"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "book",
+    "start"
+   ]
+  },
+  "gold": [
+   "3652"
+  ]
+ },
+ {
+  "id": "G-finrod_3662-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about morning tomorrow?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "morning",
+    "tomorrow"
+   ]
+  },
+  "gold": [
+   "3662"
+  ]
+ },
+ {
+  "id": "G-finrod_3662-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about morning tomorrow"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "morning",
+    "tomorrow"
+   ]
+  },
+  "gold": [
+   "3662"
+  ]
+ },
+ {
+  "id": "G-finrod_3666-1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I tell you about chaotic going?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "chaotic",
+    "going"
+   ]
+  },
+  "gold": [
+   "3666"
+  ]
+ },
+ {
+  "id": "G-finrod_3666-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about chaotic going"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "chaotic",
+    "going"
+   ]
+  },
+  "gold": [
+   "3666"
+  ]
+ },
+ {
+  "id": "G-finrod_3666-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about chaotic going?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "chaotic",
+    "going"
+   ]
+  },
+  "gold": [
+   "3666"
+  ]
+ },
+ {
+  "id": "G-finrod_3672-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about alfred batman"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "alfred",
+    "batman"
+   ]
+  },
+  "gold": [
+   "3672"
+  ]
+ },
+ {
+  "id": "G-finrod_3672-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about alfred batman?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "alfred",
+    "batman"
+   ]
+  },
+  "gold": [
+   "3672"
+  ]
+ },
+ {
+  "id": "G-finrod_3677-2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "remind me about appointment asap"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "appointment",
+    "asap"
+   ]
+  },
+  "gold": [
+   "3677"
+  ]
+ },
+ {
+  "id": "G-finrod_3677-3",
+  "group": "M",
+  "turns": [
+   {
+    "text": "do you remember that thing about appointment asap?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "not_used": [
+    "web_search",
+    "web_fetch"
+   ],
+   "final_any": [
+    "appointment",
+    "asap"
+   ]
+  },
+  "gold": [
+   "3677"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_pmc_ncbi_nlm_nih_gov_artic_b56561",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about europe formation?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Western Europe",
+    "State Formation"
+   ]
+  },
+  "gold": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10480901/pdf/10.1177_147470491501300114.pdf"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_abs_2004_12832",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bert colbert?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Efficient",
+    "Effective Passage"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/abs/2004.12832"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_129",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about brasil geoguess?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Medium",
+    "Cattle"
+   ]
+  },
+  "gold": [
+   "129"
+  ]
+ },
+ {
+  "id": "G-saved-x_1990894358481019173",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about kdt1u1vbrc kirkegaard?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Here",
+    "Parra"
+   ]
+  },
+  "gold": [
+   "1990894358481019173"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_1611",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bench diferença?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Verified",
+    "Codeforces"
+   ]
+  },
+  "gold": [
+   "1611"
+  ]
+ },
+ {
+  "id": "G-saved-x_2010762163179438462",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about clears dftpw6napf?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Russwarne",
+    "Watch"
+   ]
+  },
+  "gold": [
+   "2010762163179438462"
+  ]
+ },
+ {
+  "id": "G-saved-x_2024346114309095598",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about he9rjfk9zt mediterranean?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Spartan",
+    "Sparta"
+   ]
+  },
+  "gold": [
+   "2024346114309095598"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_1795",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about coder qwen3?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Studio",
+    "Step"
+   ]
+  },
+  "gold": [
+   "1795"
+  ]
+ },
+ {
+  "id": "G-saved-x_2026639661565632778",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 0cfngzt92r ablaze?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Peter Hopkirk",
+    "Right"
+   ]
+  },
+  "gold": [
+   "2026639661565632778"
+  ]
+ },
+ {
+  "id": "G-saved-x_2028955292025962534",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about investigating compaction?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "For",
+    "Codex"
+   ]
+  },
+  "gold": [
+   "2028955292025962534"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_2031",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about opus cost?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Anthropic",
+    "Claude Opus"
+   ]
+  },
+  "gold": [
+   "2031"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_2204",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about change climate?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Volcanoes",
+    "Short"
+   ]
+  },
+  "gold": [
+   "2204"
+  ]
+ },
+ {
+  "id": "G-saved-x_2034344165211832481",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about builds machine?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Copilot",
+    "Codex"
+   ]
+  },
+  "gold": [
+   "2034344165211832481"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_2396",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about preventing sleep?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Tailscale",
+    "There"
+   ]
+  },
+  "gold": [
+   "2396"
+  ]
+ },
+ {
+  "id": "G-saved-x_2039381120127496362",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about explained system?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Why Memory"
+   ]
+  },
+  "gold": [
+   "2039381120127496362"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_2493",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about needs vram?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "First",
+    "Second"
+   ]
+  },
+  "gold": [
+   "2493"
+  ]
+ },
+ {
+  "id": "G-saved-x_2047357196204224923",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about favorite gentle?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Qwen",
+    "Your"
+   ]
+  },
+  "gold": [
+   "2047357196204224923"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_2775",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about calculation dependencies?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Air",
+    "Mac"
+   ]
+  },
+  "gold": [
+   "2775"
+  ]
+ },
+ {
+  "id": "G-saved-x_2050665202480279679",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about attempt axis?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Overall",
+    "Opus"
+   ]
+  },
+  "gold": [
+   "2050665202480279679"
+  ]
+ },
+ {
+  "id": "G-saved-x_2056504793338961988",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about brand care?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "But",
+    "Huggingface"
+   ]
+  },
+  "gold": [
+   "2056504793338961988"
+  ]
+ },
+ {
+  "id": "G-saved-x_2057978164253794594",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about black implementer?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Set"
+   ]
+  },
+  "gold": [
+   "2057978164253794594"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_langchain_com_blog_tra_b416a9",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about improvement starts?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Agent",
+    "Improvement Loop"
+   ]
+  },
+  "gold": [
+   "https://www.langchain.com/blog/traces-start-agent-improvement-loop"
+  ]
+ },
+ {
+  "id": "G-saved-paper_https_pmc_ncbi_nlm_nih_gov_art_b56561",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about europe formation?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "State Formation",
+    "Genetic Pacification"
+   ]
+  },
+  "gold": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10480901/pdf/10.1177_147470491501300114.pdf"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_abs_2512_14982",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about improves repetition?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Prompt Repetition",
+    "Improves Non"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/abs/2512.14982"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_abs_2605_15184",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about grep reshape?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Grep All",
+    "You Need"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/abs/2605.15184"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_abs_2510_08338",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about elicitation intent?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Reproduce Human",
+    "Purchase Intent"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/abs/2510.08338"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_3161",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about monica revenue?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Total"
+   ]
+  },
+  "gold": [
+   "3161"
+  ]
+ },
+ {
+  "id": "G-saved-x_2060069083878408689",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about harness build?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Most",
+    "Agents"
+   ]
+  },
+  "gold": [
+   "2060069083878408689"
+  ]
+ },
+ {
+  "id": "G-saved-x_2064282424532672841",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 400mb bakes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Gemma",
+    "700"
+   ]
+  },
+  "gold": [
+   "2064282424532672841"
+  ]
+ },
+ {
+  "id": "G-saved-x_2066236717015728227",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 12gb attn?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Best Local",
+    "Consumer"
+   ]
+  },
+  "gold": [
+   "2066236717015728227"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_html_2606_12683v1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about aixi conference?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "From",
+    "Tim Genewein"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/html/2606.12683v1"
+  ]
+ },
+ {
+  "id": "G-saved-x_2067181377028538431",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about sppifb4ck3 reminder?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Codex App"
+   ]
+  },
+  "gold": [
+   "2067181377028538431"
+  ]
+ },
+ {
+  "id": "G-saved-x_2068036265484992938",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about aee0lwwh13 moment?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Opus",
+    "5.2"
+   ]
+  },
+  "gold": [
+   "2068036265484992938"
+  ]
+ },
+ {
+  "id": "G-saved-x_2069722362765832202",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about autonomous design?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "That"
+   ]
+  },
+  "gold": [
+   "2069722362765832202"
+  ]
+ },
+ {
+  "id": "G-saved-x_2069838072515281386",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about verifiers without?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Loops",
+    "Ralph"
+   ]
+  },
+  "gold": [
+   "2069838072515281386"
+  ]
+ },
+ {
+  "id": "G-saved-x_2070966613994795489",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about dumber files?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Before",
+    "Reddit"
+   ]
+  },
+  "gold": [
+   "2070966613994795489"
+  ]
+ },
+ {
+  "id": "G-saved-x_2071951499660292496",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 800k answered?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Stanford",
+    "Also"
+   ]
+  },
+  "gold": [
+   "2071951499660292496"
+  ]
+ },
+ {
+  "id": "G-saved-x_2073791112498807134",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about australian bree?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Bree Masters"
+   ]
+  },
+  "gold": [
+   "2073791112498807134"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_4065",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about competence cornwallis?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Americans",
+    "Englishmen"
+   ]
+  },
+  "gold": [
+   "4065"
+  ]
+ },
+ {
+  "id": "G-saved-x_2077037030211834080",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bworbl8t8y leaks?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Sydney Sweeney"
+   ]
+  },
+  "gold": [
+   "2077037030211834080"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_example_com_austin_khao_soi",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about austin khao?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Austin",
+    "East"
+   ]
+  },
+  "gold": [
+   "https://example.com/austin-khao-soi"
+  ]
+ },
+ {
+  "id": "G-saved-x_2078688248629731517",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about dspy mnxpzvjzmm?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "dspy",
+    "mnxpzvjzmm"
+   ]
+  },
+  "gold": [
+   "2078688248629731517"
+  ]
+ },
+ {
+  "id": "G-saved-x_2078851409068654639",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about outbound improving?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Earlier",
+    "Andrej Karpathy"
+   ]
+  },
+  "gold": [
+   "2078851409068654639"
+  ]
+ },
+ {
+  "id": "G-saved-x_2080185142379786680",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about amnesia bunch?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "And",
+    "They"
+   ]
+  },
+  "gold": [
+   "2080185142379786680"
+  ]
+ },
+ {
+  "id": "G-saved-x_2082116196283900305",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about blinded bring?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "blinded",
+    "bring"
+   ]
+  },
+  "gold": [
+   "2082116196283900305"
+  ]
+ },
+ {
+  "id": "G-saved-x_2083924106588704906",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about connected deepseek?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "About",
+    "Spark"
+   ]
+  },
+  "gold": [
+   "2083924106588704906"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_4692",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about pricing comparison?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Model",
+    "Input"
+   ]
+  },
+  "gold": [
+   "4692"
+  ]
+ },
+ {
+  "id": "G-saved-x_2084985277102031137",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 19th biggest?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Here",
+    "Docs"
+   ]
+  },
+  "gold": [
+   "2084985277102031137"
+  ]
+ },
+ {
+  "id": "G-saved-x_2085237843379519737",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 24min 49min?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Meta",
+    "Muse Code"
+   ]
+  },
+  "gold": [
+   "2085237843379519737"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_abs_2606_24937",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about foundations hitchhiker?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Hitchhiker",
+    "Guide"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/abs/2606.24937"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_newsletter_pragmaticengine_799eb4",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about destroying meta?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Why",
+    "Meta"
+   ]
+  },
+  "gold": [
+   "https://newsletter.pragmaticengineer.com/p/why-is-meta-destroying-its-engineering"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_x_com_alex_prompter_status_f3ad31",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about alex builders?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Alex Prompter",
+    "Twitter"
+   ]
+  },
+  "gold": [
+   "https://x.com/alex_prompter/status/2067653263453806800"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_x_com_mfpiccolo_status_206_4b3989",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about mike name?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Mike Piccolo",
+    "Twitter"
+   ]
+  },
+  "gold": [
+   "https://x.com/mfpiccolo/status/2069852997908066470"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_x_com_poteto_status_206982_78d8f7",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about lauren loops?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Twitter",
+    "Loops You"
+   ]
+  },
+  "gold": [
+   "https://x.com/poteto/status/2069824386283319343"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_x_com_daniel_mac8_status_2_8ebe40",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about aidotengineer anything?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Dan",
+    "Post"
+   ]
+  },
+  "gold": [
+   "https://x.com/daniel_mac8/status/2078146026993594727?s=48"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_x_com_ChristianHeiens_stat_0f56f5",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about billion bills?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Christian Heiens",
+    "Post"
+   ]
+  },
+  "gold": [
+   "https://x.com/ChristianHeiens/status/2084061174337822752"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_github_com_firecrawl_pdf_inspector",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about classification decisions?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Fast Rust",
+    "Markdown"
+   ]
+  },
+  "gold": [
+   "https://github.com/firecrawl/pdf-inspector"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_github_com_digimata_quill",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about quill recording?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Ultra",
+    "Skip"
+   ]
+  },
+  "gold": [
+   "https://github.com/digimata/quill"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_nature_com_articles_s4_e98159",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about benchmarks clinical?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "General",
+    "Nature Medicine"
+   ]
+  },
+  "gold": [
+   "https://www.nature.com/articles/s41591-026-04431-5"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_southbridge_ai_blog_of_ca0516",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about frontier southbridge?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Southbridge",
+    "Opus"
+   ]
+  },
+  "gold": [
+   "https://www.southbridge.ai/blog/offmute-v2-glm-vs-opus"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_5075",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about missions forces?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Navy",
+    "Green Berets"
+   ]
+  },
+  "gold": [
+   "5075"
+  ]
+ },
+ {
+  "id": "G-saved-x_2087166622888808818",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about deliver deterministically?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "deliver",
+    "deterministically"
+   ]
+  },
+  "gold": [
+   "2087166622888808818"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_earendil_com_posts_compact_eda2c4",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about compaction earendil?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "How Compaction",
+    "Works"
+   ]
+  },
+  "gold": [
+   "https://earendil.com/posts/compaction-in-pi/"
+  ]
+ },
+ {
+  "id": "G-saved-x_2088375653225955710",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about auggie lever?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Auggie",
+    "Forked"
+   ]
+  },
+  "gold": [
+   "2088375653225955710"
+  ]
+ },
+ {
+  "id": "G-saved-x_2088684163167670725",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about andrew courses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Andrew",
+    "Watch"
+   ]
+  },
+  "gold": [
+   "2088684163167670725"
+  ]
+ },
+ {
+  "id": "G-saved-x_2089436710257959073",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about less spend?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "You",
+    "Fast"
+   ]
+  },
+  "gold": [
+   "2089436710257959073"
+  ]
+ },
+ {
+  "id": "G-saved-x_2090074077084127302",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 397b aloha?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Introducing Ornith",
+    "Dense"
+   ]
+  },
+  "gold": [
+   "2090074077084127302"
+  ]
+ },
+ {
+  "id": "G-saved-x_2090102148344262659",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about course roster?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "That",
+    "Cursor"
+   ]
+  },
+  "gold": [
+   "2090102148344262659"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_pdf_2608_08654",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about arms cent?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Scaffolding",
+    "Matters More"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/pdf/2608.08654"
+  ]
+ },
+ {
+  "id": "G-saved-x_2091056022551187579",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about lossy matchcase?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Tool"
+   ]
+  },
+  "gold": [
+   "2091056022551187579"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_earendil_com_posts_what_is_558719",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about earendil harness?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "What",
+    "Harness"
+   ]
+  },
+  "gold": [
+   "https://earendil.com/posts/what-is-a-harness/"
+  ]
+ },
+ {
+  "id": "G-saved-x_2093909695211716791",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about dying fallbacks?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Write",
+    "Log"
+   ]
+  },
+  "gold": [
+   "2093909695211716791"
+  ]
+ },
+ {
+  "id": "G-saved-x_2094493172516966781",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about grok engineering?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Grok Bot",
+    "Think"
+   ]
+  },
+  "gold": [
+   "2094493172516966781"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_newsletter_pragmaticengine_df9ca7",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about house inspect?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Why Ramp",
+    "Inspect"
+   ]
+  },
+  "gold": [
+   "https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect"
+  ]
+ },
+ {
+  "id": "G-saved-x_2094720793187844283",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 8ghrqpqeec considering?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Tailscale",
+    "Moshi"
+   ]
+  },
+  "gold": [
+   "2094720793187844283"
+  ]
+ },
+ {
+  "id": "G-saved-x_2096285996304433248",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about erase ksvb0ykqoz?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Deep Agents",
+    "Summarization"
+   ]
+  },
+  "gold": [
+   "2096285996304433248"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_6965",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about frodo gollum?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Beleriand",
+    "Third Kinslaying"
+   ]
+  },
+  "gold": [
+   "6965"
+  ]
+ },
+ {
+  "id": "G-saved-x_2097148691224367283",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about alqycir6cu look?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Artificial Analysis",
+    "Index"
+   ]
+  },
+  "gold": [
+   "2097148691224367283"
+  ]
+ },
+ {
+  "id": "G-saved-x_2097619943374074070",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about erlang hilarious?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Erlang"
+   ]
+  },
+  "gold": [
+   "2097619943374074070"
+  ]
+ },
+ {
+  "id": "G-saved-x_2098425670527275132",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about africa biased?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Lynn",
+    "Saharan Africa"
+   ]
+  },
+  "gold": [
+   "2098425670527275132"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_7140",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about cloudflare replacement?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Right",
+    "Customer"
+   ]
+  },
+  "gold": [
+   "7140"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_cognition_com_blog_dont_bu_ecd6a2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about cognition multi?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Don",
+    "Build Multi"
+   ]
+  },
+  "gold": [
+   "https://cognition.com/blog/dont-build-multi-agents"
+  ]
+ },
+ {
+  "id": "G-saved-x_2099904772262223901",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about aleppo allies?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Byzantine",
+    "Syria"
+   ]
+  },
+  "gold": [
+   "2099904772262223901"
+  ]
+ },
+ {
+  "id": "G-saved-x_2100744709589316009",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about returns typed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Jev",
+    "System One"
+   ]
+  },
+  "gold": [
+   "2100744709589316009"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_7220",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about cases coding?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Jev",
+    "1.13"
+   ]
+  },
+  "gold": [
+   "7220"
+  ]
+ },
+ {
+  "id": "G-saved-x_2100955287200907343",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about benchmarking boring?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Jev",
+    "That"
+   ]
+  },
+  "gold": [
+   "2100955287200907343"
+  ]
+ },
+ {
+  "id": "G-saved-x_2101069861598482817",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about attend bidirectional?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Jev",
+    "While Jev"
+   ]
+  },
+  "gold": [
+   "2101069861598482817"
+  ]
+ },
+ {
+  "id": "G-saved-x_2101132368949993830",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about descriptions figuring?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Stop",
+    "Use"
+   ]
+  },
+  "gold": [
+   "2101132368949993830"
+  ]
+ },
+ {
+  "id": "G-saved-x_2101738281046294552",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about backends deeper?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Give",
+    "You"
+   ]
+  },
+  "gold": [
+   "2101738281046294552"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxivb_org_abs_2609_17930",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about arxivbangers horizon?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Locating Hidden",
+    "Failures Makes"
+   ]
+  },
+  "gold": [
+   "https://arxivb.org/abs/2609.17930"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_typesafe_ai_blog_introduci_6f7d07",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about introducing models?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Introducing System",
+    "One Models"
+   ]
+  },
+  "gold": [
+   "https://typesafe.ai/blog/introducing-system-one-models-and-jev"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_docs_typesafe_ai_concepts__f2cb1b",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about example cases?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Example",
+    "Explore"
+   ]
+  },
+  "gold": [
+   "https://docs.typesafe.ai/concepts/use-case-map"
+  ]
+ },
+ {
+  "id": "G-saved-x_2103126253012226363",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about archaeological assumed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Bronze Age",
+    "Collapse"
+   ]
+  },
+  "gold": [
+   "2103126253012226363"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_alphaxiv_org_abs_2609_26550",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about accept confident?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Judge",
+    "Accept When"
+   ]
+  },
+  "gold": [
+   "https://www.alphaxiv.org/abs/2609.26550"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_cremieux_xyz_p_schooli_816c39",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about cremieux effects?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Schooling Effects",
+    "Beyond Test"
+   ]
+  },
+  "gold": [
+   "https://www.cremieux.xyz/p/schooling-effects-beyond-test-scores"
+  ]
+ },
+ {
+  "id": "G-saved-x_2104671361843249156",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 103s conversion?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Opus",
+    "High"
+   ]
+  },
+  "gold": [
+   "2104671361843249156"
+  ]
+ },
+ {
+  "id": "G-saved-x_2105083331775996198",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about buffer clearing?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "buffer",
+    "clearing"
+   ]
+  },
+  "gold": [
+   "2105083331775996198"
+  ]
+ },
+ {
+  "id": "G-saved-x_2105491868608004578",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about benefit briefcase?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Sol",
+    "Intelligence Index"
+   ]
+  },
+  "gold": [
+   "2105491868608004578"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_moultano_wordpress_com_201_fa1fec",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about articles minhashing?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Ryan Moulton",
+    "Articles"
+   ]
+  },
+  "gold": [
+   "https://moultano.wordpress.com/2018/11/08/minhashing-3kbzhsxyg4467-6/"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_scott_fryxell_github_io_bl_b4272e",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about fryxell scott?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Harness",
+    "Thing"
+   ]
+  },
+  "gold": [
+   "https://scott-fryxell.github.io/blog/the-harness-is-the-thing/"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_perplexity_ai_hub_blog_054714",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about contextual embedding?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Contextual",
+    "Perplexity"
+   ]
+  },
+  "gold": [
+   "https://www.perplexity.ai/hub/blog/contextual-embedding-beyond-the-gold-passage"
+  ]
+ },
+ {
+  "id": "G-saved-x_2105987362325151909",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about ages childhood?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "This",
+    "Researchers"
+   ]
+  },
+  "gold": [
+   "2105987362325151909"
+  ]
+ },
+ {
+  "id": "G-saved-x_2106933750840152359",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about deviation height?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Let",
+    "While"
+   ]
+  },
+  "gold": [
+   "2106933750840152359"
+  ]
+ },
+ {
+  "id": "G-saved-x_2107210742231699903",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 583m dedicating?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "July",
+    "Anthropic"
+   ]
+  },
+  "gold": [
+   "2107210742231699903"
+  ]
+ },
+ {
+  "id": "G-saved-x_2108231119300645290",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about administrative applications?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Introducing",
+    "Building"
+   ]
+  },
+  "gold": [
+   "2108231119300645290"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_7725",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about compilation elixir?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Makita",
+    "Rust"
+   ]
+  },
+  "gold": [
+   "7725"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_9032",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 237m acceptable?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Does",
+    "Here"
+   ]
+  },
+  "gold": [
+   "9032"
+  ]
+ },
+ {
+  "id": "G-saved-x_2109207207284027737",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about boards fmpyomfu5r?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Open",
+    "Jev Decision"
+   ]
+  },
+  "gold": [
+   "2109207207284027737"
+  ]
+ },
+ {
+  "id": "G-saved-x_2109352834802258326",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about alike announced?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Uber",
+    "Gravitee"
+   ]
+  },
+  "gold": [
+   "2109352834802258326"
+  ]
+ },
+ {
+  "id": "G-saved-chatgpt_9081",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about quotas compare?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Anthropic"
+   ]
+  },
+  "gold": [
+   "9081"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_www_anthropic_com_engineer_8625f2",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about control redesigning?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Redesigning",
+    "Anthropic"
+   ]
+  },
+  "gold": [
+   "https://www.anthropic.com/engineering/redesigning-source-control"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_claude_dev_blog_solving_co_23bf1b",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about review blog?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Blog"
+   ]
+  },
+  "gold": [
+   "https://claude.dev/blog/solving-code-review-at-anthropic/"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_arxiv_org_html_2608_09290v1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about determinism opencodereview?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Determinism",
+    "Non"
+   ]
+  },
+  "gold": [
+   "https://arxiv.org/html/2608.09290v1"
+  ]
+ },
+ {
+  "id": "G-saved-x_2111133080526495985",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about architect begin?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Project"
+   ]
+  },
+  "gold": [
+   "2111133080526495985"
+  ]
+ },
+ {
+  "id": "G-saved-x_2111604705340326393",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about advocating aren?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "With",
+    "Claude Code"
+   ]
+  },
+  "gold": [
+   "2111604705340326393"
+  ]
+ },
+ {
+  "id": "G-saved-x_2113815470356717915",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about annoying basis?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "European",
+    "Russia"
+   ]
+  },
+  "gold": [
+   "2113815470356717915"
+  ]
+ },
+ {
+  "id": "G-saved-x_2115033920928436578",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about afternoon catastrophe?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Dutch",
+    "East India"
+   ]
+  },
+  "gold": [
+   "2115033920928436578"
+  ]
+ },
+ {
+  "id": "G-saved-x_2115775972536434946",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bill bots?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Bot",
+    "Your"
+   ]
+  },
+  "gold": [
+   "2115775972536434946"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_docs_gptr_dev_docs_gpt_res_1e5c72",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about filter researcher?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Context Filter",
+    "Researcher"
+   ]
+  },
+  "gold": [
+   "https://docs.gptr.dev/docs/gpt-researcher/gptr/context-filter"
+  ]
+ },
+ {
+  "id": "G-saved-x_2117317159777177602",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about ales attends?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Latent Sparse",
+    "Attention"
+   ]
+  },
+  "gold": [
+   "2117317159777177602"
+  ]
+ },
+ {
+  "id": "G-saved-x_2118046765857546733",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 501b 550b?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Ripple",
+    "Preview"
+   ]
+  },
+  "gold": [
+   "2118046765857546733"
+  ]
+ },
+ {
+  "id": "G-saved-x_2120091774198985099",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about async autonomously?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "async",
+    "autonomously"
+   ]
+  },
+  "gold": [
+   "2120091774198985099"
+  ]
+ },
+ {
+  "id": "G-saved-x_2121661409012388077",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about action belongs?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Lauren"
+   ]
+  },
+  "gold": [
+   "2121661409012388077"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_claude_com_resources_artic_923369",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about building anthropic?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Building",
+    "Claude"
+   ]
+  },
+  "gold": [
+   "https://claude.com/resources/articles/building-always-on-agents"
+  ]
+ },
+ {
+  "id": "G-saved-x_2122022376195944576",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bucket dumps?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Grok Bot"
+   ]
+  },
+  "gold": [
+   "2122022376195944576"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_claude_dev_blog_how_the_cl_654b49",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about thinks verification?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Blog"
+   ]
+  },
+  "gold": [
+   "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/"
+  ]
+ },
+ {
+  "id": "G-saved-x_2124181216719151585",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about factory knowledge?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Engine",
+    "Your"
+   ]
+  },
+  "gold": [
+   "2124181216719151585"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_cohere_com_blog_introducin_2381aa",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about cohere computing?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Confidential Computing",
+    "Cohere Model"
+   ]
+  },
+  "gold": [
+   "https://cohere.com/blog/introducing-confidential-computing-on-cohere-model-vault"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_example_com_pourover",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about basics coffee?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "basics",
+    "coffee"
+   ]
+  },
+  "gold": [
+   "https://example.com/pourover"
+  ]
+ },
+ {
+  "id": "G-saved-x_2125652173312651327",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about simple factory?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Software",
+    "Most"
+   ]
+  },
+  "gold": [
+   "2125652173312651327"
+  ]
+ },
+ {
+  "id": "G-saved-x_2126853946572747260",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about footnotes impressed?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Skim",
+    "Read"
+   ]
+  },
+  "gold": [
+   "2126853946572747260"
+  ]
+ },
+ {
+  "id": "G-saved-x_2127451798319599721",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about amazing baking?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "For",
+    "Rust"
+   ]
+  },
+  "gold": [
+   "2127451798319599721"
+  ]
+ },
+ {
+  "id": "G-saved-x_2128150195246661867",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about contrast defers?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Current",
+    "Inspired"
+   ]
+  },
+  "gold": [
+   "2128150195246661867"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_honcho_dev_blog_memory_as__0c9e5c",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about reasoning memory?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Memory",
+    "Reasoning"
+   ]
+  },
+  "gold": [
+   "https://honcho.dev/blog/memory-as-reasoning"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_hatchery_build_blog_the_bi_883189",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about bitter hatchery?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Hatchery",
+    "Arjun Kumar"
+   ]
+  },
+  "gold": [
+   "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+  ]
+ },
+ {
+  "id": "G-saved-x_2128605423938732248",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about america ball?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Christmas",
+    "Fort Laramie"
+   ]
+  },
+  "gold": [
+   "2128605423938732248"
+  ]
+ },
+ {
+  "id": "G-saved-x_2128781520689348955",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 115k appears?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Here",
+    "There"
+   ]
+  },
+  "gold": [
+   "2128781520689348955"
+  ]
+ },
+ {
+  "id": "G-saved-x_2129487763355607355",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 472k abliterated?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Uncensored"
+   ]
+  },
+  "gold": [
+   "2129487763355607355"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_claude_dev_blog_unhobbling_fb251a",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about unhobbling harnesses?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Blog",
+    "Unhobbling"
+   ]
+  },
+  "gold": [
+   "https://claude.dev/blog/unhobbling-agent-harnesses/"
+  ]
+ },
+ {
+  "id": "G-saved-x_2131115393674784831",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about brainer d6i0z2ktfb?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "For",
+    "And"
+   ]
+  },
+  "gold": [
+   "2131115393674784831"
+  ]
+ },
+ {
+  "id": "G-saved-x_2131381046591812076",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about mess sizes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "mess",
+    "sizes"
+   ]
+  },
+  "gold": [
+   "2131381046591812076"
+  ]
+ },
+ {
+  "id": "G-saved-x_2132499801317228738",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about c3wzlng8be exclusively?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Pleias"
+   ]
+  },
+  "gold": [
+   "2132499801317228738"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3478",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about activates advisor?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Three",
+    "Gemma"
+   ]
+  },
+  "gold": [
+   "3478"
+  ]
+ },
+ {
+  "id": "G-saved-x_2133027429287342189",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 110m apparently?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "110m",
+    "apparently"
+   ]
+  },
+  "gold": [
+   "2133027429287342189"
+  ]
+ },
+ {
+  "id": "G-saved-web_https_relai_ai_blog_1_2m_github__12dcd1",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about antigravity github?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Codex"
+   ]
+  },
+  "gold": [
+   "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse"
+  ]
+ },
+ {
+  "id": "G-saved-x_2133615160140992996",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about burn combinations?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Claude Code",
+    "Codex"
+   ]
+  },
+  "gold": [
+   "2133615160140992996"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3607",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about anthropology averroes?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "October",
+    "Conhecimento"
+   ]
+  },
+  "gold": [
+   "3607"
+  ]
+ },
+ {
+  "id": "G-saved-x_2134656228139958379",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 262k 36gb?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Mac",
+    "Metal"
+   ]
+  },
+  "gold": [
+   "2134656228139958379"
+  ]
+ },
+ {
+  "id": "G-saved-x_2135506337626792162",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 6yzgivg7dc 763b?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Christmas",
+    "Run"
+   ]
+  },
+  "gold": [
+   "2135506337626792162"
+  ]
+ },
+ {
+  "id": "G-saved-x_2135544060802994353",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about crushed edged?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Apple Neural",
+    "Engine"
+   ]
+  },
+  "gold": [
+   "2135544060802994353"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3613",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about embryo euthanasia?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "October",
+    "Conhecimento"
+   ]
+  },
+  "gold": [
+   "3613"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3635",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about altogether amor?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "April",
+    "Amor"
+   ]
+  },
+  "gold": [
+   "3635"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3649",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about adentro adventure?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Camino Real",
+    "Mexico"
+   ]
+  },
+  "gold": [
+   "3649"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3651",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 1850s 93mexico?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "United States",
+    "Why Mexico"
+   ]
+  },
+  "gold": [
+   "3651"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3655",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about 1690s 1700s?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "Spanish",
+    "Elizabeth"
+   ]
+  },
+  "gold": [
+   "3655"
+  ]
+ },
+ {
+  "id": "G-saved-finrod_3657",
+  "group": "M",
+  "turns": [
+   {
+    "text": "what did I save about alive analytical?"
+   }
+  ],
+  "checks": {
+   "first_tool": [
+    "memory_recall"
+   ],
+   "used_tool": [
+    "memory_recall"
+   ],
+   "final_any": [
+    "The Comanche",
+    "Empire"
+   ]
+  },
+  "gold": [
+   "3657"
+  ]
+ }
+]

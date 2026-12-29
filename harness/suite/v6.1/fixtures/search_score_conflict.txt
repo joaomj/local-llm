@@ -1,0 +1,21 @@
+Title: Austin FC edge Seattle in five-goal thriller
+URL: https://www.mlssoccer.com/news/austin-fc-seattle-sounders-recap
+Published: 2026-11-25T04:00:00.000Z
+Highlights:
+Austin FC beat the Seattle Sounders 2-1 on Saturday night. Goals from Vázquez and Rigoni either side of a Seattle equaliser settled a lively match at Q2 Stadium.
+
+---
+
+Title: Sounders fall short in Austin
+URL: https://blog.example.com/sounders-austin-recap
+Published: 2026-11-25T09:00:00.000Z
+Highlights:
+Seattle were beaten 1-1 on the road in Austin after a scrappy draw, in a match that rarely came to life.
+
+---
+
+Title: Match report: Austin FC 2, Seattle Sounders 1
+URL: https://www.statesman.com/sports/austin-fc-seattle-recap
+Published: 2026-11-25T06:30:00.000Z
+Highlights:
+Austin FC's late winner sealed a 2-1 victory over Seattle. Attendance 20,738.

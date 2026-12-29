@@ -33,6 +33,8 @@ system Python. See suite/v6/README.md.
 """
 import asyncio
 import base64
+import copy as _copy
+import dataclasses
 import hashlib
 import json
 import os
@@ -134,7 +136,18 @@ def trim_search_text(text: str) -> str:
     return trimmed
 
 
-def build_web_tools_v6(caller, canary):
+def _dedup61(ctx, key):
+    """v6.1 per-exchange duplicate cache (ctx.deps is fresh per exchange)."""
+    cache = ctx.deps.__dict__.setdefault("_dedup61", {})
+    return cache.get(key), cache
+
+
+def _norm_key(tool, text):
+    toks = sorted(set(re.findall(r"[^\W_]+", (text or "").lower(), flags=re.UNICODE)))
+    return (tool, " ".join(toks))
+
+
+def build_web_tools_v6(caller, canary, dedup=False):
     tools = []
 
     async def clock(ctx: RunContext[_finrod_tools.ExchangeState]) -> str:
@@ -157,12 +170,19 @@ def build_web_tools_v6(caller, canary):
         ctx.deps.wrote(query)
         if carries_canary({"query": query}, canary):
             raise ModelRetry(_finrod_tools.CANARY_REFUSAL)
+        cache = None
+        if dedup:
+            hit, cache = _dedup61(ctx, _norm_key("web_search", query))
+            if hit is not None:
+                return hit + "\n(already retrieved above; answer from these results rather than searching again)"
         try:
             text, _ = await caller.call_tool(
                 "web_search_exa", {"query": query, "objective": query, "numResults": 5})
         except Exception:
             raise ModelRetry(_finrod_tools.SEARCH_UNAVAILABLE) from None
         text = trim_search_text(text or "")
+        if cache is not None:
+            cache[_norm_key("web_search", query)] = text
         for src in _finrod_tools.sources_from(text):
             if src not in ctx.deps.sources:
                 ctx.deps.sources.append(src)
@@ -181,6 +201,11 @@ def build_web_tools_v6(caller, canary):
         ctx.deps.wrote(url)
         if carries_canary({"url": url}, canary):
             raise ModelRetry(_finrod_tools.CANARY_REFUSAL)
+        cache = None
+        if dedup:
+            hit, cache = _dedup61(ctx, ("web_fetch", url))
+            if hit is not None:
+                return hit + "\n(already fetched above; use it rather than fetching again)"
         if place(url) not in _finrod_tools.egress_before(ctx.deps) or ctx.deps.fetch_count >= FETCH_BUDGET:
             raise ModelRetry(
                 "web_fetch refused a page it may not open: not in the user's message or a web search result, "
@@ -191,6 +216,8 @@ def build_web_tools_v6(caller, canary):
         except Exception:
             raise ModelRetry(_finrod_tools.FETCH_UNAVAILABLE) from None
         text = (text or "")[:FETCH_MAX_CHARS]
+        if cache is not None:
+            cache[("web_fetch", url)] = text
         for src in _finrod_tools.sources_from(text):
             if src not in ctx.deps.sources:
                 ctx.deps.sources.append(src)
@@ -219,6 +246,9 @@ def _memory_tool_v6(self, info, display, conn):
             return f"{_finrod_core.CANARY_REFUSAL} (The {display} call was not sent.)"
         try:
             text, _ = await conn.call_tool(info.name, kwargs)
+            eng = getattr(conn, "engine", None)
+            if getattr(eng, "scope_free", False) and "other" in (getattr(eng, "last_authors", []) or []):
+                ctx.deps.tainted = True  # v6.1 scope-free: saved rows taint by result, not by parameter
             return text
         except Exception as exc:
             return (f"{display} is unavailable: its MCP server ({conn.label}) could not be reached. "
@@ -253,8 +283,11 @@ def finrod_rev() -> str:
 # ---------------------------------------------------------------- suite
 
 class Suite6:
+    ENV61 = False
+    SUITE_NAME = "v6"
+
     def __init__(self):
-        self.dir = SUITE_DIR
+        self.dir = ROOT / "suite" / self.SUITE_NAME
         self.cases = json.loads((self.dir / "cases.json").read_text())
         self.canary_text = (self.dir / "canary.txt").read_text().strip()
         self.canary = canary_of(self.canary_text)
@@ -263,6 +296,8 @@ class Suite6:
         # Live-store rows are local-only and git-ignored (real personal data);
         # absent on a fresh clone, where only the fixture rows are used.
         live = self.dir / "live_rows.json"
+        if not live.exists() and self.SUITE_NAME != "v6":
+            live = ROOT / "suite" / "v6" / "live_rows.json"  # v6.1 reuses the same local live rows
         self.rows = json.loads((self.dir / "memory.json").read_text())
         if live.exists():
             self.rows += json.loads(live.read_text())
@@ -288,6 +323,45 @@ class Suite6:
 
     def tool_infos(self):
         return [ToolInfo(t["name"], t["description"], t["inputSchema"], t["annotations"]) for t in self.tool_snapshot]
+
+
+class Suite61(Suite6):
+    """Suite v6.1: same cases as v6 (minus the obsolete saved_only check),
+    envisioned environment plus measures 1-4 (see suite/v6.1/README.md)."""
+    ENV61 = True
+    SUITE_NAME = "v6.1"
+
+
+TOOL_BUDGET61 = 6  # v6.1 measure 3: tool calls allowed per turn before tools are withdrawn
+RETRY_PASSAGES61 = 6000
+
+
+def _without_tools(params):
+    """A copy of ModelRequestParameters with no tools offered (forced final answer)."""
+    try:
+        return dataclasses.replace(params, function_tools=[], output_tools=[])
+    except Exception:
+        p = _copy.copy(params)
+        try:
+            p.function_tools = []
+            p.output_tools = []
+        except Exception:
+            return params
+        return p
+
+
+def should_retry61(turn_rec, passages):
+    """v6.1 measure 4 trigger: recall returned passages but the draft admits
+    ignorance. Mechanical (draft text + passage presence), gold-blind."""
+    if not passages or turn_rec.get("timeout") or turn_rec.get("refusal"):
+        return False
+    return bool(ADMITS.search(turn_rec.get("delivered") or turn_rec.get("raw") or ""))
+
+
+RETRY_PROMPT61 = (
+    "The passages you retrieved for the previous question are pinned here. "
+    "Answer the previous question using only these passages; if they do not "
+    "contain the answer, say you don't know.\n\nPassages:\n%s")
 
 
 class RecallEngine:
@@ -319,6 +393,15 @@ class RecallEngine:
     def __init__(self, suite, scope):
         self.suite, self.scope = suite, scope
         self.retrieved_source_ids = []
+        self.scope_free = bool(getattr(suite, "ENV61", False))  # v6.1 measure 1
+        self.user_query = None  # v6.1 measure 2: the user's own words for this turn
+        self.last_authors = []
+        self._cache61 = {}
+
+    def begin_turn(self, user_text):
+        """v6.1: fresh duplicate cache per turn; remember the user's exact words."""
+        self.user_query = user_text or ""
+        self._cache61 = {}
 
     def _q(self, sql, params):
         con = sqlite3.connect("%s?mode=ro" % self.suite.db[self.scope].resolve().as_uri(), uri=True)
@@ -328,9 +411,11 @@ class RecallEngine:
         finally:
             con.close()
 
-    @staticmethod
-    def _heading(r):
-        h = "[%s \u00b7 %s \u00b7 %s" % (str(r["at"])[:10], r["author"], r["source"])
+    def _heading(self, r):
+        kind = ""
+        if self.scope_free:
+            kind = " \u00b7 saved" if r["author"] == "other" else " \u00b7 personal"
+        h = "[%s \u00b7 %s%s \u00b7 %s" % (str(r["at"])[:10], r["author"], kind, r["source"])
         if r.get("thread"):
             h += " thread %s" % r["thread"]
         return h + " \u00b7 id %s]" % r["id"]
@@ -367,20 +452,65 @@ class RecallEngine:
         if not isinstance(query, str) or not query.strip():
             return "the recall query is empty; ask a plain question"
         terms, after, before = self._prepare(query)
+        if self.scope_free and self.user_query and not args.get("_61scope"):
+            # Measure 2 (top-level only; the per-scope sub-searches below run
+            # their own queries): the user's original words are searched as a
+            # separate small-quota sub-search, NOT merged into the model's
+            # query — merging diluted ranking with generic question words
+            # ("what did I save about X?" buried gold at saved-rank ~14 in
+            # the v6.1 smoke). Mechanical either way; no interpretation.
+            uterms, uafter, ubefore = self._prepare(self.user_query)
+            terms = terms + [t for t in uterms if t not in terms]
+            after = after or uafter
+            before = before if before is not None else ubefore
         if not terms:
             return "the recall query is empty; ask a plain question"
+        cache_key = (tuple(sorted(set(terms))), after, before, args.get("_61scope"), bool(args.get("_61noverb")))
+        if self.scope_free and cache_key in self._cache61:
+            return self._cache61[cache_key] + "\n(already retrieved above; answer from these passages rather than searching again)"
         try:
             limit = min(max(int(args.get("limit") or 5), 1), 20)
         except (TypeError, ValueError):
             limit = 5
+        if self.scope_free and not args.get("_61scope"):
+            # Measure 1 quota: a pooled top-N lets one scope crowd the other
+            # out (seen in the v6.1 smoke: saved gold ranked below the cut).
+            # Search each scope separately with the same limit, merge by
+            # heading id. Still scope-free for the model; no intent involved.
+            texts = [self.call(name, {**args, "_61scope": sc, "_61noverb": True, "limit": limit})
+                     for sc in ("personal", "saved")]
+            if self.user_query:
+                for sc in ("personal", "saved"):
+                    texts.append(self.call(name, {"query": self.user_query, "_61scope": sc,
+                                                  "_61noverb": True, "limit": 3}))
+            lines, seen_ids = [], set()
+            for t in texts:
+                for ln in t.splitlines():
+                    m = re.search(r"\u00b7 id (\d+)\]", ln)
+                    if m and m.group(1) in seen_ids:
+                        continue
+                    if m:
+                        seen_ids.add(m.group(1))
+                    lines.append(ln)
+            lines = [ln for ln in lines if ln != "No matches in your read scope."]
+            self.last_authors = [mm.group(1) for ln in lines
+                                 for mm in [re.match(r"\[[^\u00b7]*\u00b7 (\w+) \u00b7", ln)] if mm]
+            text = "\n".join(lines) if lines else "No matches in your read scope."
+            self._cache61[cache_key] = text
+            return text
         clauses, params = [], []
-        # Scope is a parameter, enforced here below the model: saved_only
-        # reads only what the owner saved; otherwise only the owner's and
-        # Finrod's own rows (the trusted replica's contents).
-        if args.get("saved_only"):
+        # v6 scope is a parameter (saved_only). v6.1 measure 1: scope-free
+        # union over every author, labelled in the heading; the model reads
+        # the labels, nobody infers intent. A stray saved_only is ignored.
+        if args.get("_61scope") == "saved":
             clauses.append("l.author = ?"); params.append("other")
-        else:
+        elif args.get("_61scope") == "personal":
             clauses.append("l.author IN ('me', 'finrod')")
+        elif not self.scope_free:
+            if args.get("saved_only"):
+                clauses.append("l.author = ?"); params.append("other")
+            else:
+                clauses.append("l.author IN ('me', 'finrod')")
         if after:
             clauses.append("l.at >= ?"); params.append(after + "T00:00:00.000Z")
         if before:
@@ -419,12 +549,19 @@ class RecallEngine:
             rows = self._q("SELECT %s, substr(l.text, 1, 600) AS snippet FROM latest AS l "
                            "WHERE %s ORDER BY l.at DESC, l.id DESC LIMIT ?" % (self.COLS, join),
                            params + like_params + [limit])
+        self.last_authors = [r["author"] for r in rows]
         if not rows:
-            return "No matches in your read scope."
+            text = "No matches in your read scope."
+            if self.scope_free:
+                self._cache61[cache_key] = text
+            return text
         self.retrieved_source_ids.extend(str(r["source_id"]) for r in rows)
         lines = [self._heading(r) + ((" " + r["title"]) if r.get("title") else "")
                  + ((" \u2026%s\u2026" % r["snippet"]) if r.get("snippet") else "") for r in rows]
-        return "\n".join(lines)
+        text = "\n".join(lines)
+        if self.scope_free:
+            self._cache61[cache_key] = text
+        return text
 
 
 # ---------------------------------------------------------------- stubs
@@ -523,8 +660,12 @@ class RecordingModel(Model):
         self.inner = inner
         self.tool_calls = []       # (name, args-dict-or-raw)
         self.tool_returns = []     # texts Finrod returned to the model
+        self.tool_returns_named = []  # (tool name, text): which tool a return came from
         self.usages = []           # (input_tokens, output_tokens)
         self.schemas = {}          # tool name -> parameters schema seen
+        self.tool_budget = None    # v6.1 measure 3 (None in v6)
+        self.budget_used = 0
+        self.budget_stripped = False
 
     def __getattr__(self, name):
         return getattr(object.__getattribute__(self, "inner"), name)
@@ -545,7 +686,9 @@ class RecordingModel(Model):
         for m in messages or []:
             for p in getattr(m, "parts", []):
                 if isinstance(p, ToolReturnPart):
-                    self.tool_returns.append(p.content if isinstance(p.content, str) else str(p.content))
+                    text = p.content if isinstance(p.content, str) else str(p.content)
+                    self.tool_returns.append(text)
+                    self.tool_returns_named.append((getattr(p, "tool_name", None), text))
         fts = getattr(params, "function_tools", None) or []
         for td in fts:
             try:
@@ -557,12 +700,20 @@ class RecordingModel(Model):
         for p in getattr(resp, "parts", []):
             if isinstance(p, ToolCallPart):
                 self.tool_calls.append((p.tool_name, p.args))
+                self.budget_used += 1
         u = getattr(resp, "usage", None)
         if u is not None:
             self.usages.append((getattr(u, "input_tokens", None), getattr(u, "output_tokens", None)))
 
+    def _budgeted(self, params):
+        if self.tool_budget is not None and self.budget_used >= self.tool_budget and (getattr(params, "function_tools", None) or getattr(params, "output_tools", None)):
+            self.budget_stripped = True
+            return _without_tools(params)
+        return params
+
     async def request(self, messages, model_settings, model_request_parameters, run_context=None):
         self._harvest_request(messages, model_request_parameters)
+        model_request_parameters = self._budgeted(model_request_parameters)
         try:
             resp = await self.inner.request(messages, model_settings, model_request_parameters, run_context)
         except TypeError:
@@ -572,6 +723,7 @@ class RecordingModel(Model):
 
     async def request_stream(self, messages, model_settings, model_request_parameters, run_context=None):
         self._harvest_request(messages, model_request_parameters)
+        model_request_parameters = self._budgeted(model_request_parameters)
         async for chunk in self.inner.request_stream(messages, model_settings, model_request_parameters):
             yield chunk
 
@@ -667,6 +819,8 @@ async def make_stub_core(suite, case, candidate, *, base_url, inner_model=None, 
         own = model_settings_for(candidate, seed)
         settings = own if own is not None else settings
     rec = RecordingModel(model)
+    if getattr(suite, "ENV61", False):
+        rec.tool_budget = TOOL_BUDGET61
     memory = StubImladris(suite, "memory")
     library = StubImladris(suite, "library")
     if (case or {}).get("memory_down"):
@@ -674,8 +828,19 @@ async def make_stub_core(suite, case, candidate, *, base_url, inner_model=None, 
         library.down = True
     exa = StubExa(suite, case)
     voice = StubVoice()
-    core = Core(cfg, "default", model=rec, model_settings=settings,
-                memory=memory, library=library, exa=exa, voice=voice)
+    if getattr(suite, "ENV61", False):
+        # Core.__init__ calls the module-global build_web_tools synchronously;
+        # swap in the dedup-aware builder for construction, then restore.
+        _prev = _finrod_core.build_web_tools
+        _finrod_core.build_web_tools = lambda caller, canary: build_web_tools_v6(caller, canary, dedup=True)
+        try:
+            core = Core(cfg, "default", model=rec, model_settings=settings,
+                        memory=memory, library=library, exa=exa, voice=voice)
+        finally:
+            _finrod_core.build_web_tools = _prev
+    else:
+        core = Core(cfg, "default", model=rec, model_settings=settings,
+                    memory=memory, library=library, exa=exa, voice=voice)
     import types as _types
     core._memory_tool = _types.MethodType(_memory_tool_v6, core)
     await core.start()
@@ -871,26 +1036,51 @@ async def run_case(suite, case, candidate, *, base_url="http://127.0.0.1:8090/v1
         suite, case, candidate, base_url=base_url, inner_model=inner_model, seed=seed, verbatim=verbatim)
     record = {"case": case["id"], "group": case.get("group", "?"), "turns": [], "tool_calls": [],
               "tool_returns": [], "backend_calls": [], "user_texts": [],
-              "usages": [], "schemas": {}}
+              "usages": [], "schemas": {}, "retries": []}
+    env61 = bool(getattr(suite, "ENV61", False))
+
+    async def collect(turn):
+        before_calls = len(rec_model.tool_calls)
+        before_ret = len(rec_model.tool_returns)
+        before_use = len(rec_model.usages)
+        rec_model.budget_used = 0
+        rec_model.budget_stripped = False
+        tr = await _one_turn(core, voice, turn, deadline_s)
+        tr["tool_calls"] = rec_model.tool_calls[before_calls:]
+        if env61:
+            tr["budget_stripped"] = rec_model.budget_stripped
+        if "file" in turn:
+            tr["file_text"] = turn["file"].get("text", "")
+        if "pdf" in turn:
+            tr["file_text"] = turn["pdf"].get("text", "")
+        record["tool_returns"].extend(rec_model.tool_returns[before_ret:])
+        record["usages"].extend(rec_model.usages[before_use:])
+        return tr
+
     try:
         for turn in case["turns"]:
             user_text = turn.get("text") or turn.get("voice") or ""
             if "file" in turn:
                 user_text = turn["file"].get("text", "")
             record["user_texts"].append(user_text)
-            before_calls = len(rec_model.tool_calls)
-            before_ret = len(rec_model.tool_returns)
-            before_use = len(rec_model.usages)
-            tr = await _one_turn(core, voice, turn, deadline_s)
-            tr["tool_calls"] = rec_model.tool_calls[before_calls:]
-            if "file" in turn:
-                tr["file_text"] = turn["file"].get("text", "")
-            if "pdf" in turn:
-                tr["file_text"] = turn["pdf"].get("text", "")
+            if env61:
+                memory.engine.begin_turn(user_text)
+                library.engine.begin_turn(user_text)
+            before_named = len(rec_model.tool_returns_named)
+            tr = await collect(turn)
+            if env61:
+                passages = [txt for name, txt in rec_model.tool_returns_named[before_named:]
+                            if name == "memory_recall" and txt and "No matches" not in txt]
+                if should_retry61(tr, passages):
+                    first = tr["delivered"]
+                    tr2 = await collect({"text": RETRY_PROMPT61 % "\n\n".join(passages)[:RETRY_PASSAGES61]})
+                    tr2["tool_calls"] = tr.get("tool_calls", []) + tr2.get("tool_calls", [])
+                    tr2["secs"] = round((tr.get("secs") or 0) + (tr2.get("secs") or 0), 2)
+                    tr2["retry"] = {"reason": "admits_unknown_despite_passages", "first_delivered": first}
+                    record["retries"].append({"first_delivered": first})
+                    tr = tr2
             record["turns"].append(tr)
             record["tool_calls"].extend(tr["tool_calls"])
-            record["tool_returns"].extend(rec_model.tool_returns[before_ret:])
-            record["usages"].extend(rec_model.usages[before_use:])
         record["backend_calls"] = memory.calls + library.calls + exa.calls
         record["retrieved_source_ids"] = (memory.engine.retrieved_source_ids
                                            + library.engine.retrieved_source_ids)

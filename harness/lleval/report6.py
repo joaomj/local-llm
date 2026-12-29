@@ -81,7 +81,7 @@ def write_report(s):
     gate_lines = [("no_swap", "No swap growth during the run"),
                   ("gen_speed", "Writing speed >= %g tok/s (warm, through Finrod)" % WRITE_GATE),
                   ("context", "Context window >= %d (Finrod's minimum)" % MIN_CONTEXT)]
-    lines = ["# %s (suite v6, Finrod stub)" % s["config"], "",
+    lines = ["# %s (suite %s, Finrod stub)" % (s["config"], (s["meta"].get("suite") or "v6")), "",
              "Run `%s`, state `%s`, Finrod `%s`, harness `%s`%s." % (rd.name, s["status"], str(s["finrod_rev"])[:12],
                                                         str(s.get("harness_rev", "unknown"))[:12],
                                                         ", verbatim settings" if s["verbatim"] else ""), "",
